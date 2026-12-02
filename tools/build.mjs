@@ -1,0 +1,25 @@
+// Yayın öncesi: ses dizinini ve service worker önbellek listesini üretir.
+// Kullanım: node tools/build.mjs
+import { readdirSync, statSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { createHash } from "node:crypto";
+
+const APP = new URL("../app/", import.meta.url).pathname;
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+const rel = (p) => relative(APP, p).split(sep).join("/");
+
+// 1) Paketlenmiş ses dosyaları dizini
+const audio = walk(join(APP, "assets/audio")).filter((p) => /\.(mp3|m4a|aac|wav)$/i.test(p)).map((p) => rel(p).replace(/^assets\/audio\//, "")).sort();
+writeFileSync(join(APP, "content/audio-index.json"), JSON.stringify({ files: audio }, null, 0) + "\n");
+
+// 2) Önbellek listesi (sürüm = tüm dosyaların özeti)
+const SKIP = new Set(["sw.js", "precache-manifest.js"]);
+const files = walk(APP).map(rel).filter((f) => !SKIP.has(f) && !/(^|\/)(README|\.)/.test(f) && !/LICENSE/.test(f)).sort();
+const h = createHash("sha256");
+for (const f of files) h.update(f).update(readFileSync(join(APP, f)));
+h.update(readFileSync(join(APP, "sw.js")));
+const version = h.digest("hex").slice(0, 12);
+writeFileSync(join(APP, "precache-manifest.js"),
+  `// Otomatik üretildi: node tools/build.mjs\nself.PRECACHE = ${JSON.stringify({ version, files: ["./", ...files] }, null, 1)};\n`);
+const bytes = files.reduce((s, f) => s + statSync(join(APP, f)).size, 0);
+console.log(`precache: ${files.length} dosya, ${(bytes / 1024).toFixed(0)} KB, sürüm ${version}; ses dosyası: ${audio.length}`);

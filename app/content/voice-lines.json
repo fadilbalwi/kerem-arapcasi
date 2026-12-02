@@ -1,0 +1,19 @@
+{
+  "_note": "Avatarın sabit cümleleri (Suriye Arapçası). {name} çocuğun adıyla değişir. Ses dosyası: assets/audio/lines/<key>.mp3. Hepsi Suriyeli kontrolcü onayı bekliyor.",
+  "lines": {
+    "welcome":       {"text":"مرحبا يا {name}!", "say":"مَرْحَبا يا {name}!"},
+    "lets_play":     {"text":"يلا نلعب!", "say":"يَلّا نِلْعَب!"},
+    "great":         {"text":"شاطر يا {name}!", "say":"شاطِر يا {name}!"},
+    "bravo":         {"text":"برافو عليك!", "say":"برافو عَلَيك!"},
+    "excellent":     {"text":"ممتاز!", "say":"مُمْتاز!"},
+    "try_again":     {"text":"جرّب مرة تانية!", "say":"جَرِّب مَرّة تانْية!"},
+    "no_problem":    {"text":"مو مشكلة، خلينا نجرب سوا!", "say":"مو مُشْكِلة، خَلّينا نْجَرِّب سَوا!"},
+    "today_learned": {"text":"اليوم تعلّمنا أشياء جديدة!", "say":"اليوم تْعَلَّمْنا أَشْيا جْديدة!"},
+    "soon":          {"text":"قريباً!", "say":"قَريباً!"},
+    "where_letter":  {"text":"وين حرف {letter}؟", "say":"وين حَرْف {letter}؟"},
+    "draw_letter":   {"text":"يلا نرسم حرف {letter}", "say":"يَلّا نِرْسُم حَرْف {letter}"},
+    "round_done":    {"text":"خلصنا! برافو عليك!", "say":"خَلَّصْنا! برافو عَلَيك!"}
+  },
+  "praise": ["great","bravo","excellent"],
+  "encourage": ["try_again","no_problem"]
+}

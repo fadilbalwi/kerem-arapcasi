@@ -1,0 +1,33 @@
+{
+  "_note": "28 Arapça harf. Harf adları standart Arapça; örnek kelimeler Suriye günlük dilinde. review=needs_native_review olan kayıtlar Suriyeli bir kontrolcü onaylayana kadar taslaktır.",
+  "letters": [
+    {"id":"L01","char":"ا","name_tr":"Elif","name_ar":"ألف","say_name":"أَلِفْ","sound":"أَ","joins":false,"word":{"ar":"أرنب","vowelled":"أَرْنَب","tr":"Tavşan","emoji":"🐇"},"review":"needs_native_review"},
+    {"id":"L02","char":"ب","name_tr":"Be","name_ar":"باء","say_name":"بَاءْ","sound":"بَ","joins":true,"word":{"ar":"بطة","vowelled":"بَطّة","tr":"Ördek","emoji":"🦆"},"review":"needs_native_review"},
+    {"id":"L03","char":"ت","name_tr":"Te","name_ar":"تاء","say_name":"تَاءْ","sound":"تَ","joins":true,"word":{"ar":"تفاحة","vowelled":"تُفّاحة","tr":"Elma","emoji":"🍎"},"review":"needs_native_review"},
+    {"id":"L04","char":"ث","name_tr":"Se","name_ar":"ثاء","say_name":"ثَاءْ","sound":"ثَ","joins":true,"word":{"ar":"ثعلب","vowelled":"ثَعْلَب","tr":"Tilki","emoji":"🦊"},"review":"needs_native_review"},
+    {"id":"L05","char":"ج","name_tr":"Cim","name_ar":"جيم","say_name":"جِيمْ","sound":"جَ","joins":true,"word":{"ar":"جمل","vowelled":"جَمَل","tr":"Deve","emoji":"🐫"},"review":"needs_native_review"},
+    {"id":"L06","char":"ح","name_tr":"Ha","name_ar":"حاء","say_name":"حَاءْ","sound":"حَ","joins":true,"word":{"ar":"حصان","vowelled":"حْصان","tr":"At","emoji":"🐴"},"review":"needs_native_review"},
+    {"id":"L07","char":"خ","name_tr":"Hı","name_ar":"خاء","say_name":"خَاءْ","sound":"خَ","joins":true,"word":{"ar":"خروف","vowelled":"خَروف","tr":"Koyun","emoji":"🐑"},"review":"needs_native_review"},
+    {"id":"L08","char":"د","name_tr":"Dal","name_ar":"دال","say_name":"دَالْ","sound":"دَ","joins":false,"word":{"ar":"دب","vowelled":"دُبّ","tr":"Ayı","emoji":"🐻"},"review":"needs_native_review"},
+    {"id":"L09","char":"ذ","name_tr":"Zel","name_ar":"ذال","say_name":"ذَالْ","sound":"ذَ","joins":false,"word":{"ar":"ذرة","vowelled":"ذُرة","tr":"Mısır","emoji":"🌽"},"review":"needs_native_review"},
+    {"id":"L10","char":"ر","name_tr":"Ra","name_ar":"راء","say_name":"رَاءْ","sound":"رَ","joins":false,"word":{"ar":"ريشة","vowelled":"ريشة","tr":"Tüy","emoji":"🪶"},"review":"needs_native_review"},
+    {"id":"L11","char":"ز","name_tr":"Ze","name_ar":"زاي","say_name":"زَايْ","sound":"زَ","joins":false,"word":{"ar":"زرافة","vowelled":"زَرافة","tr":"Zürafa","emoji":"🦒"},"review":"needs_native_review"},
+    {"id":"L12","char":"س","name_tr":"Sin","name_ar":"سين","say_name":"سِينْ","sound":"سَ","joins":true,"word":{"ar":"سمكة","vowelled":"سَمَكة","tr":"Balık","emoji":"🐟"},"review":"needs_native_review"},
+    {"id":"L13","char":"ش","name_tr":"Şın","name_ar":"شين","say_name":"شِينْ","sound":"شَ","joins":true,"word":{"ar":"شمس","vowelled":"شَمْس","tr":"Güneş","emoji":"☀️"},"review":"needs_native_review"},
+    {"id":"L14","char":"ص","name_tr":"Sad","name_ar":"صاد","say_name":"صَادْ","sound":"صَ","joins":true,"word":{"ar":"صوص","vowelled":"صوص","tr":"Civciv","emoji":"🐥"},"review":"needs_native_review"},
+    {"id":"L15","char":"ض","name_tr":"Dad","name_ar":"ضاد","say_name":"ضَادْ","sound":"ضَ","joins":true,"word":{"ar":"ضفدع","vowelled":"ضِفْدَع","tr":"Kurbağa","emoji":"🐸"},"review":"needs_native_review"},
+    {"id":"L16","char":"ط","name_tr":"Tı","name_ar":"طاء","say_name":"طَاءْ","sound":"طَ","joins":true,"word":{"ar":"طيارة","vowelled":"طَيّارة","tr":"Uçak","emoji":"✈️"},"review":"needs_native_review"},
+    {"id":"L17","char":"ظ","name_tr":"Zı","name_ar":"ظاء","say_name":"ظَاءْ","sound":"ظَ","joins":true,"word":{"ar":"ظرف","vowelled":"ظَرْف","tr":"Zarf","emoji":"✉️"},"review":"needs_native_review"},
+    {"id":"L18","char":"ع","name_tr":"Ayn","name_ar":"عين","say_name":"عَيْنْ","sound":"عَ","joins":true,"word":{"ar":"عصفور","vowelled":"عُصْفور","tr":"Kuş","emoji":"🐦"},"review":"needs_native_review"},
+    {"id":"L19","char":"غ","name_tr":"Ğayn","name_ar":"غين","say_name":"غَيْنْ","sound":"غَ","joins":true,"word":{"ar":"غيمة","vowelled":"غَيْمة","tr":"Bulut","emoji":"☁️"},"review":"needs_native_review"},
+    {"id":"L20","char":"ف","name_tr":"Fe","name_ar":"فاء","say_name":"فَاءْ","sound":"فَ","joins":true,"word":{"ar":"فيل","vowelled":"فيل","tr":"Fil","emoji":"🐘"},"review":"needs_native_review"},
+    {"id":"L21","char":"ق","name_tr":"Kaf","name_ar":"قاف","say_name":"قَافْ","sound":"قَ","joins":true,"word":{"ar":"قمر","vowelled":"قَمَر","tr":"Ay","emoji":"🌙"},"review":"needs_native_review"},
+    {"id":"L22","char":"ك","name_tr":"Kef","name_ar":"كاف","say_name":"كَافْ","sound":"كَ","joins":true,"word":{"ar":"كلب","vowelled":"كَلْب","tr":"Köpek","emoji":"🐶"},"review":"needs_native_review"},
+    {"id":"L23","char":"ل","name_tr":"Lam","name_ar":"لام","say_name":"لَامْ","sound":"لَ","joins":true,"word":{"ar":"ليمونة","vowelled":"لَيْمونة","tr":"Limon","emoji":"🍋"},"review":"needs_native_review"},
+    {"id":"L24","char":"م","name_tr":"Mim","name_ar":"ميم","say_name":"مِيمْ","sound":"مَ","joins":true,"word":{"ar":"موزة","vowelled":"مَوْزة","tr":"Muz","emoji":"🍌"},"review":"needs_native_review"},
+    {"id":"L25","char":"ن","name_tr":"Nun","name_ar":"نون","say_name":"نُونْ","sound":"نَ","joins":true,"word":{"ar":"نحلة","vowelled":"نَحْلة","tr":"Arı","emoji":"🐝"},"review":"needs_native_review"},
+    {"id":"L26","char":"ه","name_tr":"He","name_ar":"هاء","say_name":"هَاءْ","sound":"هَ","joins":true,"word":{"ar":"هدية","vowelled":"هَدِيّة","tr":"Hediye","emoji":"🎁"},"review":"needs_native_review"},
+    {"id":"L27","char":"و","name_tr":"Vav","name_ar":"واو","say_name":"وَاوْ","sound":"وَ","joins":false,"word":{"ar":"وردة","vowelled":"وَرْدة","tr":"Gül","emoji":"🌹"},"review":"needs_native_review"},
+    {"id":"L28","char":"ي","name_tr":"Ye","name_ar":"ياء","say_name":"يَاءْ","sound":"يَ","joins":true,"word":{"ar":"يقطين","vowelled":"يَقْطين","tr":"Bal kabağı","emoji":"🎃"},"review":"needs_native_review"}
+  ]
+}

@@ -1,126 +1,127 @@
-# Kerem Arabic 2.0 – Geliştirme Planı ve İlerleme
+# Kerem Arapçası 2.0 – Geliştirme Planı ve İlerleme
 
 Bu dosya projenin kalıcı planıdır. Her aşamanın sonunda güncellenir.
 
 | Aşama | Konu | Durum |
 |---|---|---|
 | 1 | Mevcut proje analizi, yedek, yol haritası | **Tamamlandı** (2 Aralık 2026) |
-| 2 | Temel altyapı (PWA, RTL arayüz, veri modeli, yerel depolama, ses altyapısı) | Başlatılamadı: K1–K4 kararları bekleniyor |
-| 3 | Eğitim sistemi (1.000 kelime, 10 seviye, alfabe, tekrar motoru) | Bekliyor |
-| 4 | 20 oyun (ortak oyun motoru) | Bekliyor |
-| 5 | Kerem'in dünyası (avatar, şehir, rozetler) | Bekliyor |
+| 2 | Temel altyapı: PWA, Arapça RTL arayüz, navigasyon, veri modeli, yerel depolama, ses altyapısı | **Büyük ölçüde tamamlandı** (2 Aralık 2026). Açık: yayın adresi, gerçek ses dosyaları, gerçek iPhone testi |
+| 3 | Eğitim sistemi (1.000 kelime, 10 seviye, seviye belirleme, harekeler, ders motoru) | Bekliyor. Tekrar algoritması Aşama 2'de hazırlandı. |
+| 4 | 20 oyun (ortak oyun motoru) | Bekliyor. Oyun 12 (Harf avı) hazır. |
+| 5 | Kerem'in dünyası (avatar, şehir, rozetler) | Bekliyor. Geçici avatar var. |
 | 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | Bekliyor |
-| 7 | Ebeveyn paneli | Bekliyor |
-| 8 | İnternetsiz çalışma ve optimizasyon | Bekliyor |
-| 9 | Son testler | Bekliyor |
+| 7 | Ebeveyn paneli | Kısmen. PIN, harf istatistikleri, ayarlar, yedek hazır. |
+| 8 | İnternetsiz çalışma ve optimizasyon | Kısmen. Çevrimdışı çalışma ve yedekleme hazır ve test edildi. |
+| 9 | Son testler | Bekliyor. Otomatik test altyapısı hazır. |
 
 ---
 
-## 1. Mevcut proje analizi
+## 1. Mevcut proje analizi (Aşama 1)
 
-### 1.1 Bulunan projeler
+### 1.1 Kapsam
 
-Hesapta Kerem ile ilgili üç sayfa var. Yalnızca biri Arapça eğitim uygulaması:
+Bu proje yalnızca **Kerem Arapçası** (harf uygulaması, claude.ai/artifact/DiC46D49cXXc8bT346zCzc) üzerinedir. Hesaptaki diğer Kerem sayfaları ayrı konulardır ve bu projeye dahil değildir.
 
-| Sayfa | Ne olduğu | Bu projeyle ilişkisi |
+### 1.2 Başlangıçtaki mimari (v3)
+
+- Tek HTML dosyası (358 satır, 23 KB), saf JavaScript, claude.ai sayfası olarak yayında.
+- 28 harf ve örnek kelimeler kodun içine gömülü.
+- `localStorage`'da görülen harfler ve yıldız sayısı.
+- Ses: claude.ai `tts` sesi, yoksa cihazın Arapça sesi.
+- Arayüz Türkçe.
+
+### 1.3 Korunan özellikler
+
+Harf ızgarası ve harf kartı, dört yazılış biçimi, sesli dinleme, parmakla harf çizme, harf bulma oyunu, yıldızlar. Hepsi yeni yapıya taşındı (bkz. Aşama 2).
+
+### 1.4 Teknik değerlendirme
+
+- claude.ai sayfası internetsiz çalışamaz, mikrofon kullanamaz ve iPhone'a uygulama olarak eklenemez. Bu yüzden uygulama **kendi adresinde yayınlanan bir PWA**'ya taşındı.
+- Güvenlik ilkesi: Aile fotoğrafları, ses kayıtları ve ilerleme yalnızca cihazda saklanır. Sunucuya hiçbir kişisel veri gitmez. Seslendirme servisi kullanılırsa anahtar uygulamaya konmaz; sesler önceden üretilip dosya olarak paketlenir.
+
+### 1.5 Yedek
+
+- v3: `legacy/kerem-arapcasi-v3.html` (SHA-256 `13b573b3…c33d`). claude.ai'deki eski sayfa değiştirilmedi, çalışmaya devam ediyor.
+
+---
+
+## 2. Aşama 2 – Yapılanlar
+
+**Teknoloji:** Saf JavaScript (ES modülleri), bağımlılık yok, derleme aracı yok. Bakımı ve yayınlaması kolay.
+
+| Modül | Dosya | Durum |
 |---|---|---|
-| **Kerem Arapçası** (claude.ai/artifact/DiC46D49cXXc8bT346zCzc) | 28 harf öğreten tek sayfalık uygulama | **Geliştirilecek mevcut uygulama** |
-| KEREM 4.0 (claude.ai/artifact/HYUdr2S9LGuN5q1cS863ey) | Doğum günü partisi uygulaması (misafir girişi, bilgi yarışması, hafıza oyunu, tebrik defteri, fotoğraf albümü, zaman kapsülü) | Eğitim uygulaması değil. Hafıza oyunu, ses kaydı ve PIN'li yönetici paneli fikirleri yeniden kullanılabilir. |
-| Kerem 4 Yaşında (claude.ai/artifact/UuytB5eQv4Z6AuBJmJA66U) | Doğum günü kutlama sayfası (pasta, balon) | İlgisiz. Balon patlatma animasyonu Oyun 5'te referans olabilir. |
+| Offline Storage | `app/js/core/db.js` | IndexedDB (ayarlar, öğe istatistikleri, olay günlüğü). Kalıcı depolama izni isteniyor. IndexedDB yoksa uygulama çökmez, panelde uyarı çıkar. |
+| Audio Manager | `app/js/core/audio.js` | Sıra: paketlenmiş ses dosyası, sonra cihazın Arapça sesi, sonra sessiz. Normal ve yavaş hız. Eksik sesler panelde listelenir. |
+| İçerik | `app/content/*.json`, `app/js/core/content.js` | Harfler, menü ve avatar cümleleri koddan ayrıldı. Açılışta doğrulanıyor. |
+| Spaced Repetition Engine | `app/js/engines/srs.js` | 0–6 kutu (aynı oturum, 1, 3, 7, 14, 30, 60 gün). Yanlışta 2 kutu geri. Aynı gün içinde en fazla 1 kutu ilerleme. "İyi biliniyor" için 2 gün ve 2 oyun türü gerekir. |
+| Progress Tracker | `app/js/engines/progress.js` | Gösterim, doğru, yanlış, oyun ve beceri bazında sonuçlar, son çalışma, sonraki tekrar, kullanım süresi. |
+| Backup and Restore | `app/js/core/backup.js` | JSON yedek. iPhone'da "Dosyalar'a Kaydet". Geri yüklemeden önce doğrulama ve onay adımı. |
+| Arayüz | `app/js/screens/*`, `app/styles/app.css` | Tamamen Arapça ve RTL. Açılış ekranı (iPhone'da sesin açılması için tek dokunuş), 10 menülü ana ekran, "kaldığın yer" kartı, harfler, harf kartı, oyunlar. |
+| Ebeveyn paneli | `app/js/screens/parent.js` | 1,5 sn basılı tutarak giriş, 4 haneli PIN (cihazda SHA-256 ile saklanır). Özet, harf tablosu, ayarlar (ses hızı, efekt, animasyon), yedek, içerik durumu. |
+| Çevrimdışı | `app/sw.js`, `tools/build.mjs` | Tüm dosyalar ilk açılışta önbelleğe alınıyor, sürüm değişince eski önbellek siliniyor. |
+| Yazı tipleri | `app/assets/fonts/` | Baloo Bhaijaan 2 (arayüz) ve Noto Naskh Arabic (harfler). Cihazda paketli, OFL lisanslı. |
 
-### 1.2 Kerem Arapçası: mimari
+**Ana menü:** 10 bölümün hepsi görünüyor. Şu an açık olanlar: **حروفي** (Harflerim) ve **ألعابي** (Oyunlarım: Harf avı, Harf çizme). Diğer 8 bölüm kilit simgesiyle görünüyor; dokununca avatar "قريباً" diyor. Bunlar **tamamlanmış sayılmaz**.
 
-- **Teknoloji:** Tek HTML dosyası (358 satır, 23 KB). Saf JavaScript, framework yok, derleme adımı yok.
-- **Barındırma:** claude.ai Artifact sayfası. Sürüm geçmişi claude.ai'de tutuluyor (v1–v3).
-- **Veri:** 28 harf, kod içine gömülü bir dizi. Her harfte harf, Türkçe ad, Arapça ad, örnek kelime, Türkçe anlam, emoji, bağlanma bilgisi var. Harekeli ad ve kelime listesi ayrı dizilerde tutuluyor.
-- **Depolama:** `localStorage` içinde tek anahtar (`elifba`): görülen harfler ve yıldız sayısı.
-- **Ses:** Önce claude.ai'nin `tts` sesi, yoksa cihazın Arapça sesi. Efektler Web Audio ile üretiliyor.
-- **Arayüz dili:** Türkçe. Harf ızgarası RTL, sayfanın geri kalanı LTR.
+**Harf içeriğindeki değişiklikler:**
+- Arayüz Türkçeden Arapçaya çevrildi. Biçim etiketleri: لحالو / بالأول / بالنص / بالآخر.
+- Her harfe "harf sesi" eklendi (بَ gibi).
+- Bazı örnek kelimeler Suriye günlük diline göre değişti: أرنب, صوص, طيارة, عصفور, كلب, ليمونة, موزة, يقطين.
+- 28 kaydın tamamı "uzman onayı bekliyor" olarak işaretli.
 
-### 1.3 Çalışan özellikler (korunacak)
+### Aşama 2 test sonuçları (2 Aralık 2026)
 
-1. 28 harf ızgarası ve harf kartı: büyük harf, Arapça ve Türkçe ad, dört yazılış biçimi (bağlanmayan 6 harf doğru işaretli).
-2. Harf ve örnek kelime için sesli dinleme (harekeli metinle doğru telaffuz).
-3. Parmakla harf çizme tahtası (zorunlu değil, eğlence amaçlı kalabilir).
-4. 10 soruluk "harfi bul" oyunu (yanlışta ceza yok, tekrar deneme var).
-5. Yıldız ödülü ve cihazda ilerleme kaydı.
-
-### 1.4 Gereksinimlere göre eksikler
-
-| Gereksinim | Mevcut durum |
+| Test | Sonuç |
 |---|---|
-| Tamamen Arapça, sesli navigasyon | Yok. Arayüz Türkçe. |
-| 1.000 kelime, 20 kategori, 10 seviye | Yok. Sadece 28 örnek kelime var. |
-| Suriye lehçesi | Yok. Kelimeler standart Arapça. |
-| Seviye belirleme, akıllı tekrar | Yok |
-| 20 oyun | 1 oyun var |
-| Avatar, şehir, rozetler | Yok. Sadece yıldız sayacı var. |
-| Hikâye, şarkı, aile bölümü | Yok |
-| Mikrofonla tekrar | Yok. Artifact sayfası mikrofona erişemiyor (bkz. 1.5). |
-| Ebeveyn paneli (PIN, istatistik, yedek) | Yok |
-| İnternetsiz çalışma | Yok. Sayfa claude.ai üzerinden açılıyor. |
-| Kaliteli, tutarlı ses | Kısmi. Ses cihaza ve tarayıcıya göre değişiyor, iPhone'da yapay ses kullanılıyor. |
+| İçerik doğrulama (`npm run check`) | Geçti |
+| Tekrar algoritması birim testleri (10 test) | 10/10 geçti |
+| Uçtan uca testler (iPhone 13 ekranı, Chromium; 35 kontrol) | 35/35 geçti |
 
-### 1.5 Teknik değerlendirme
+Uçtan uca testin kontrol ettikleri:
+- RTL ve Arapça sayfa, 10 menü, yerel yazı tipleri, kilitli bölümlerin davranışı.
+- 28 harf, harf biçimlerinin doğruluğu, ses dosyası yokken çökmeme.
+- Harf avı: 2 seçenekle başlama, iki yanlıştan sonra ipucu, doğru ve yanlış sayılarının ve yıldızların gerçek cevaplarla birebir eşleşmesi.
+- Uygulama kapatılıp açılınca ilerlemenin korunması.
+- Ebeveyn paneli: uzun basmayla giriş, PIN, istatistiklerin gerçek veriyle aynı olması.
+- Yedek alma, tüm verileri silme, geri yükleme ve bozuk dosyanın reddi.
+- İnternet kesikken açılış, harfler, çizim ve yazı tipleri.
+- 320, 375, 390 ve 430 px genişliklerde yatay taşma olmaması.
+- Tüm düğmelerin en az 44 px olması, konsol hatası olmaması.
 
-**Mevcut platform yeni hedefleri taşıyamaz.** claude.ai Artifact sayfası tanıtım ve deneme için iyi, ancak:
+Testler sırasında bulunan ve düzeltilen hata: Çocuk çok hızlı art arda dokunursa yanlış cevap "ilk denemede doğru" sayılıp fazladan yıldız veriliyordu.
 
-- Service worker çalışmıyor, bu yüzden **internetsiz kullanım mümkün değil**.
-- Mikrofon kaydına izin yok. Bu da **konuşma egzersizini engelliyor**.
-- iPhone'da ana ekrana gerçek uygulama gibi eklenemiyor, claude.ai'ye giriş gerektiriyor.
-- `localStorage` ve `tts` sesi iPhone'da güvenilir değil (`tts` Safari'de ve mobil uygulamada yok).
-
-**Performans:** Mevcut sayfa hafif (23 KB) ve hızlı. 1.000 kelime, görseller ve seslerle toplam boyut 150–300 MB olabilir. Bu yüzden içerik ilk kurulumda paketler halinde indirilip cihazda saklanmalı.
-
-**Güvenlik:**
-- Mevcut sayfa hiçbir kişisel veri toplamıyor, dış servise veri göndermiyor. Sorun yok.
-- Aile fotoğrafları ve ses kayıtları için kural: **yalnızca cihazda (IndexedDB) saklanacak**, sunucuya hiç yüklenmeyecek. Yedek dosyası ebeveynin kendi cihazında kalacak.
-- Seslendirme servisi kullanılırsa API anahtarı uygulamada değil, yalnızca sesleri üretme aşamasında kullanılacak. Uygulama hazır ses dosyalarıyla çalışacak.
-
-**Karar gerektiren tutarsızlık:** Doğum günü uygulamasında isim **كرم** (Karam/Kerem) yazılmış, yeni brifte **كريم** (Karim/Kerim). Bunlar farklı isimler. Seslendirmeye başlamadan netleşmeli (K3).
-
-### 1.6 Yedekleme
-
-- Mevcut uygulamanın v3 kopyası: `legacy/kerem-arapcasi-v3.html` (SHA-256 `13b573b3…c33d`).
-- claude.ai sürüm geçmişi (v1–v3) korunuyor. Mevcut sayfa değiştirilmedi.
-- Proje klasörü yerel git deposu olarak başlatıldı. **Bu bulut oturumu geçicidir.** Kalıcı olması için bir GitHub deposuna gönderilmesi gerekiyor (K1).
+**Test edilemeyenler:**
+- Gerçek iPhone ve Safari: "Ana ekrana ekle", iOS'un depolama davranışı, ses çalma izinleri.
+- Ses kalitesi: Henüz ses dosyası yok, yalnızca cihazın Arapça sesi kullanılıyor.
 
 ---
 
-## 2. Aşama 2'ye başlamadan gereken kararlar
+## 3. Bekleyen kararlar
 
-| No | Karar | Önerim | Neden |
-|---|---|---|---|
-| K1 | Platform ve barındırma | **iPhone'a eklenen PWA**, özel GitHub deposu + ücretsiz statik barındırma (Cloudflare Pages veya Netlify) | İnternetsiz çalışır, mikrofon kullanır, ana ekrandan açılır. Native iOS uygulaması Mac, Xcode ve yıllık 99 USD Apple geliştirici hesabı ister; bu aşamada gereksiz. |
-| K2 | Seslendirme | **Karma model:** (a) Avatarın yaklaşık 60 sabit cümlesi ve harf sesleri Suriyeli bir yakın veya öğretmen tarafından kaydedilir. (b) 1.000 kelime, örnek cümle ve hikâyeler Microsoft Azure'un Suriye Arapçası nöral sesleriyle (ar-SY) bir kez üretilip uygulamaya paketlenir. | Suriye lehçesine özel, lisanslı ve kaliteli **hazır çocuk sesi bildiğim kadarıyla yok**. Azure'un ar-SY sesleri yetişkin sesi ama gerçek Suriye lehçesi. Tahmini metin hacmi yaklaşık 150.000 karakter; ücretsiz kotaya sığması beklenir. Fiyat ve ses listesi hesap açılırken doğrulanmalı. **Ücretli servis olduğu için onayınız gerekli.** |
-| K3 | İsmin yazılışı | كرم mi, كريم mi? | Tüm sesli mesajlar ("شاطر يا ...") buna göre üretilecek. |
-| K4 | Dil uzmanı | Suriyeli bir kişi her 100 kelimelik paketi kontrol etsin | Lehçe içeriğini tek başıma "doğrulanmış" sayamam. Her kelimede "uzman onayı bekliyor" işareti olacak. |
+| No | Karar | Durum |
+|---|---|---|
+| K1 | Platform | PWA ile ilerlendi (önerilen). Yayın için GitHub deposu ve ücretsiz barındırma gerekiyor. |
+| K2 | Seslendirme | **Onayınızı bekliyor.** Önerim: Avatar cümleleri ve harfleri Suriyeli bir yakınınız kaydeder. Kelime ve hikâyeler Azure'un Suriye Arapçası (ar-SY) nöral sesiyle bir kez üretilir. Lisanslı Suriye lehçesi çocuk sesi bildiğim kadarıyla yok. Azure ücretli bir servis, ama tahmini hacim ücretsiz kotaya sığabilir; hesap açılırken doğrulanmalı. |
+| K3 | İsmin yazılışı | Brifteki **كريم** kullanıldı. Türkçedeki "Kerem"in Arapça karşılığı genelde **كرم**'dir. Değiştirmek için `app/js/config.js` içinde tek satır yeterli. Ses kaydından önce netleşmeli. |
+| K4 | Suriyeli içerik kontrolcüsü | Bekliyor. 1.000 kelime 100'lük paketlerle kontrol edilecek. |
 
 ---
 
-## 3. Hedef mimari
-
-**Teknoloji:** Mevcut uygulama gibi saf JavaScript (ES modülleri) + Vite derleme + Workbox service worker. Framework eklemiyorum: mevcut kod sade ve hızlı, çocuk uygulaması için ağır bir kütüphaneye gerek yok.
+## 4. Hedef mimari (Aşama 3 ve sonrası)
 
 ```
-kerem-arabic/
-  app/                 Uygulama kodu
-    core/              Depolama, ses yöneticisi, olay sistemi, yönlendirme
-    engines/           vocabulary, lesson, game, alphabet, srs, story, city, achievements, family, progress
-    games/             20 oyun (her biri ortak oyun motorunu kullanır)
-    ui/                Ortak bileşenler (kart, buton, avatar, kutlama)
-    parent/            Ebeveyn paneli (PIN korumalı, ayrı bölüm)
-  content/             Kod dışı içerik (JSON)
-    words/             20 kategori dosyası
-    letters.json  stories/  songs/  levels.json  badges.json  city.json  voice-lines.json
-  assets/              Görseller ve sesler (içerik paketleri)
-  tools/               İçerik doğrulama ve ses üretim betikleri
-  tests/               Otomatik testler
-  legacy/              Eski sürüm yedeği
-  docs/PLAN.md         Bu dosya
+app/
+  js/core/       depolama, ses, içerik, ayarlar, yedek          (hazır)
+  js/engines/    srs, progress (hazır) · vocabulary, lesson, game, story, city, achievements, family (gelecek)
+  js/screens/    ekranlar
+  content/       words/<kategori>.json, levels.json, stories/, songs/, badges.json, city.json
+  assets/        fonts (hazır), icons (hazır), audio, images
+tools/           build, serve, içerik doğrulama, simge üretimi
+tests/           birim ve uçtan uca testler
 ```
 
-**Kelime kaydı (örnek):**
+**Kelime kaydı (Aşama 3):**
 
 ```json
 {
@@ -129,58 +130,60 @@ kerem-arabic/
   "image": "animals/cat.svg", "audio": "words/w0101.mp3",
   "sentence": { "ar": "البسّة عم تشرب حليب", "audio": "sent/w0101.mp3", "tr": "Kedi süt içiyor" },
   "related": ["w0102"], "games": ["find-picture", "memory", "balloon"],
-  "review": { "status": "needs_native_review" }
+  "review": "needs_native_review"
 }
 ```
 
-İlerleme verisi içerikten ayrı tutulur (IndexedDB). İçerik güncellenince öğrenme geçmişi kaybolmaz.
+İlerleme verisi içerikten ayrı tutulur. Bir kelimenin görseli veya sesi değişince tüm oyunlar yenisini kullanır, öğrenme geçmişi korunur.
 
-**Akıllı tekrar:** Her kelimenin 0–6 arası bir kutusu var. Kutular sırasıyla aynı oturum, 1, 3, 7, 14, 30 ve 60 güne karşılık gelir. Doğru cevap kelimeyi bir kutu ileri, yanlış cevap iki kutu geri götürür. "İyi biliniyor" durumu için en az 2 farklı gün ve 2 farklı oyun türünde doğru cevap gerekir. Günlük ders karışımı: yaklaşık %30 yeni, %40 zayıf, %30 eski kelime.
+**Depolama riski:** iOS, ana ekrana eklenmiş PWA verisini genelde korur ama garanti vermez. Ebeveyn panelinde tek dokunuşla yedek alınabiliyor. Bir sonraki adımda haftalık yedek hatırlatması eklenecek.
 
-**Depolama güvenliği:** IndexedDB + `navigator.storage.persist()` isteği. iOS, ana ekrana eklenmiş PWA verisini genelde korur, ancak garanti vermez. Bu yüzden ebeveyn panelinde **tek dokunuşla yedek dosyası** alınacak, haftalık yedek hatırlatması olacak.
+**Boyut:** Şu an 274 KB. 1.000 kelimenin sesi ve görselleriyle 100–200 MB beklenir. Bu içerik seviye paketleri halinde indirilip önbelleğe alınacak (Aşama 8).
 
 ---
 
-## 4. Yol haritası
+## 5. Yol haritası
 
 | Aşama | Teslimat | Bağımlılık |
 |---|---|---|
-| 2 | PWA iskeleti, Arapça RTL ana ekran (10 menü, sesli simgeler), IndexedDB, ses yöneticisi (normal ve yavaş hız, eksik ses yedeği), mevcut 28 harfin yeni yapıya taşınması | K1 |
-| 3 | 1.000 kelimelik Suriye Arapçası taslağı (100'lük paketler), 10 seviye, seviye belirleme oyunu, tekrar motoru, harekeler | K4 (kontrol) |
-| 4 | Ortak oyun motoru ve 20 oyun. Zorluk 2'den 4 seçeneğe çıkar, süre sınırı ve ceza yok. | Aşama 3 |
-| 5 | Avatar (SVG, 6–8 duygu durumu), 20 yapılı şehir, 40 rozet, 10 kupa | K3, avatar referansı |
-| 6 | 50 hikâye metni, 20 şarkı sözü ve basit melodi, aile bölümü | K2, aile materyalleri |
-| 7 | PIN'li ebeveyn paneli, grafikler, haftalık ve aylık rapor, dışa aktarma | Aşama 3–4 |
-| 8–9 | İnternetsiz test, boyut optimizasyonu, regresyon testleri | Tümü |
+| 3 | 1.000 kelimelik Suriye Arapçası taslağı (100'lük paketler), 10 seviye, seviye belirleme oyunu, ders motoru, harekeler, "كلماتي" ve "المراجعة" bölümleri | K4 (kontrol) |
+| 4 | Ortak oyun motoru ve 20 oyun. Zorluk 2'den 4 seçeneğe çıkar, süre ve ceza yok. | Aşama 3 |
+| 5 | Kerem'e özel avatar (duygu durumları, kıyafetler), 20 yapılı şehir, 40 rozet, 10 kupa | K3, avatar referansı |
+| 6 | 50 hikâye, 20 şarkı sözü ve basit melodi, aile bölümü, seslendirmeler | K2, aile materyalleri |
+| 7 | Haftalık ve aylık raporlar, kategori ve oyun analizi | Aşama 3–4 |
+| 8–9 | İçerik paketleri, boyut optimizasyonu, gerçek iPhone testleri | Tümü |
 
 **Açık sınırlar:**
-- **Görseller:** Somut isimlerin büyük kısmı açık lisanslı bir ikon setiyle (OpenMoji, CC BY-SA 4.0) karşılanabilir. Fiiller, sıfatlar ve duygular için özel çizim gerekecek. Önce kapsama oranını ölçüp raporlayacağım.
-- **Şarkılar:** Söz ve basit melodi üretebilirim. Profesyonel, şarkı söylenen kayıt için bir insan sesi veya lisanslı müzik gerekir.
-- **iPhone testi:** Testleri iPhone boyutlarında Safari ile uyumlu tarayıcı motorunda yapacağım. Gerçek iPhone'daki son kontrolü sizin yapmanız gerekecek.
+- **Görseller:** Somut isimlerin çoğu açık lisanslı ikon setiyle (OpenMoji, CC BY-SA 4.0) karşılanabilir. Fiiller, sıfatlar ve duygular için özel çizim gerekir.
+- **Şarkılar:** Söz ve basit melodi üretebilirim. Şarkı söylenen kayıt için insan sesi veya lisanslı müzik gerekir.
 
 ---
 
-## 5. Sizden gereken materyaller
+## 6. Sizden gereken materyaller
 
-| # | Materyal | Ne zaman | Not |
-|---|---|---|---|
-| 1 | K1–K4 kararları | Aşama 2 öncesi | |
-| 2 | GitHub hesabı ve bu oturuma bağlı, boş, özel bir depo (örnek ad: `kerem-arabic`) | Aşama 2 öncesi | Kodun kalıcı saklanması için |
-| 3 | Suriyeli içerik kontrolcüsü | Aşama 3 | 100 kelimelik paketlerle |
-| 4 | Kerem'in avatarı için referans: bir yüz fotoğrafı veya tarif (saç, göz rengi, sevdiği renkler, sevdiği kıyafet) | Aşama 5 | Fotoğraf yalnızca çizim referansı olarak kullanılır, uygulamaya konmaz |
-| 5 | Aile listesi: kişinin adı, Kerem'in ona nasıl seslendiği (بابا، تيتا، خالو…), birer fotoğraf | Aşama 6 | Fotoğraflar sadece iPhone'a ebeveyn panelinden yüklenecek, hiçbir sunucuya gitmeyecek |
-| 6 | Sesli kayıtlar: avatar cümleleri ve 28 harf (metin listesi tarafımdan hazırlanacak) | Aşama 6 | Bir yakının veya öğretmenin telefonla kaydı yeterli |
-| 7 | Azure hesabı ve Speech anahtarı (K2 onaylanırsa) | Aşama 6 | Anahtarı sohbete yazmayın, güvenli form ile istenecek |
-| 8 | Kerem'in sevdiği şeyler (oyuncak, hayvan, yemek, çizgi film) | Aşama 3 ve 6 | Hikâyeleri kişiselleştirmek için |
+| # | Materyal | Ne zaman |
+|---|---|---|
+| 1 | K2 onayı ve K3 kararı | Aşama 6 öncesi (K3 daha erken olursa iyi) |
+| 2 | GitHub hesabı ve bu oturuma bağlı, boş, özel bir depo (örnek ad: `kerem-arabic`) | **Şimdi.** Kodun kalıcı saklanması ve iPhone'a kurulum için |
+| 3 | Suriyeli içerik kontrolcüsü | Aşama 3 |
+| 4 | Avatar referansı: yüz fotoğrafı veya tarif (saç, göz, sevdiği renkler ve kıyafet) | Aşama 5 |
+| 5 | Aile listesi: kişinin adı, Kerem'in ona nasıl seslendiği (بابا، تيتا، خالو…), birer fotoğraf. Fotoğraflar yalnızca iPhone'a ebeveyn panelinden yüklenecek. | Aşama 6 |
+| 6 | Ses kayıtları: avatar cümleleri ve 28 harf. Metin listesi `app/content/voice-lines.json` ve `letters.json` içinde, dosya adları `app/assets/audio/README.md` içinde. | Ne kadar erken, o kadar iyi |
+| 7 | Azure Speech anahtarı (K2 onaylanırsa; sohbete yazılmaz, güvenli form ile istenir) | Aşama 6 |
+| 8 | Kerem'in sevdiği şeyler (oyuncak, hayvan, yemek, çizgi film) | Aşama 3 ve 6 |
 
 ---
 
-## 6. İlerleme günlüğü
+## 7. İlerleme günlüğü
 
 **2 Aralık 2026 – Aşama 1**
-- Üç Kerem sayfası incelendi. Eğitim uygulamasının "Kerem Arapçası" olduğu tespit edildi.
-- Mimari, çalışan özellikler, eksikler, performans ve güvenlik değerlendirildi (bölüm 1).
-- Mevcut uygulama `legacy/` klasörüne yedeklendi. Canlı sayfa değiştirilmedi.
-- Hedef mimari, veri modeli, tekrar algoritması ve yol haritası belirlendi.
-- Testler: Bu aşamada kod değişikliği olmadığı için test çalıştırılmadı. Yedeğin bütünlüğü SHA-256 ile kaydedildi.
-- Açık: K1–K4 kararları, GitHub deposu.
+- Mevcut uygulama incelendi ve `legacy/` klasörüne yedeklendi.
+- Mimari, eksikler, güvenlik ve yol haritası belirlendi.
+
+**2 Aralık 2026 – Aşama 2**
+- PWA iskeleti, Arapça RTL arayüz, 10 menülü ana ekran, geçici avatar.
+- IndexedDB depolama, ses yöneticisi, içerik dosyaları ve doğrulama.
+- Tekrar algoritması, ilerleme takibi, PIN'li ebeveyn paneli, yedekleme ve geri yükleme.
+- Çevrimdışı önbellek ve yerel yazı tipleri.
+- Testler: içerik doğrulama geçti, 10/10 birim testi, 35/35 uçtan uca kontrol.
+- Açık işler: yayın adresi (GitHub deposu gerekli), ses dosyaları (K2), gerçek iPhone testi.
