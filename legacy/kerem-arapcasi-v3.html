@@ -1,0 +1,358 @@
+<title>Kerem Arapçası</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<style>
+/* Layout: a single-screen playroom — header with three big tabs, then one view at a time (letter garden, tracing slate, quiz). */
+:root{
+  --bg:#EEF5FF; --surface:#FFFFFF; --ink:#1C2754; --muted:#5B6690;
+  --coral:#FF6B4A; --sun:#FFC23D; --leaf:#22A96B; --sky:#3D8BFF; --grape:#8C5CF2;
+  --line:#D6E2F5; --slate:#20304F; --chalk:#F5F8FF; --ghost:rgba(28,39,84,.10);
+  --f-display:"Baloo 2","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,sans-serif;
+  --f-ar:"Noto Naskh Arabic","Amiri","Geeza Pro","Segoe UI",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121933; --surface:#1B2547; --ink:#EEF2FF; --muted:#A9B4DA; --line:#2C3966;
+  --slate:#0C1226; --chalk:#E8EEFF; --ghost:rgba(238,242,255,.13); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121933; --surface:#1B2547; --ink:#EEF2FF; --muted:#A9B4DA; --line:#2C3966;
+  --slate:#0C1226; --chalk:#E8EEFF; --ghost:rgba(238,242,255,.13); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:54px;height:54px;border-radius:16px;background:var(--coral);color:#fff;display:grid;place-items:center;
+  font-family:var(--f-ar);font-size:34px;line-height:1;transform:rotate(-6deg);box-shadow:0 4px 0 #D24A2C}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,5vw,36px);margin:0;line-height:1}
+.sub{color:var(--muted);font-weight:700;font-size:14px;margin-top:2px}
+.stars{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:999px;
+  padding:6px 14px;font-weight:800;font-variant-numeric:tabular-nums}
+.stars svg{width:22px;height:22px}
+
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tab{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 8px;font-family:var(--f-display);
+  font-weight:700;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .12s}
+.tab small{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:700}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected="true"] small{color:var(--bg);opacity:.75}
+.tab:active{transform:scale(.97)}
+
+/* Letter garden */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;direction:rtl}
+.tile{position:relative;aspect-ratio:1/1.08;max-width:100%;border-radius:22px;background:var(--surface);border:2px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transition:transform .12s, box-shadow .12s;
+  box-shadow:0 4px 0 var(--line)}
+.tile:hover{transform:translateY(-2px)}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.tile .ar{font-family:var(--f-ar);font-size:52px;line-height:1.25;font-weight:700}
+.tile .nm{font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--muted);direction:ltr}
+.tile .done{position:absolute;top:6px;left:8px;width:18px;height:18px}
+.c0 .ar{color:var(--coral)} .c1 .ar{color:var(--sky)} .c2 .ar{color:var(--leaf)} .c3 .ar{color:var(--grape)} .c4 .ar{color:#E39A00}
+
+/* Letter card */
+.card{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:20px;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+@media (max-width:680px){.card{grid-template-columns:1fr}}
+.hero{border-radius:22px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:6px;min-height:260px}
+.hero .big{font-family:var(--f-ar);font-size:clamp(120px,24vw,170px);line-height:1.2;font-weight:700}
+.hero .name{font-family:var(--f-display);font-size:30px;font-weight:800;line-height:1}
+.hero .arname{font-family:var(--f-ar);font-size:22px;color:var(--muted)}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--muted)}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+.form{border:2px dashed var(--line);border-radius:16px;text-align:center;padding:6px 4px}
+.form .ar{font-family:var(--f-ar);font-size:40px;line-height:1.5}
+.form .t{font-size:12px;font-weight:700;color:var(--muted)}
+.form.off{opacity:.35}
+.word{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:18px;padding:12px 16px}
+.word .pic{font-size:52px;line-height:1}
+.word .w{font-family:var(--f-ar);font-size:38px;line-height:1.4;direction:rtl}
+.word .w b{color:var(--coral);font-weight:700}
+.word .tr{font-weight:800;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border-radius:16px;padding:12px 18px;font-family:var(--f-display);font-weight:700;font-size:18px;display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.primary{background:var(--coral);color:#fff;border-color:var(--coral);box-shadow:0 3px 0 #C9462A}
+.btn.go{background:var(--leaf);color:#fff;border-color:var(--leaf);box-shadow:0 3px 0 #17804F}
+.btn svg{width:22px;height:22px}
+.note{font-size:13px;color:var(--muted)}
+
+/* Tracing slate */
+.slate-wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px}
+@media (max-width:680px){.slate-wrap{grid-template-columns:1fr}}
+.slate{position:relative;background:var(--slate);border-radius:28px;border:10px solid #B9834A;aspect-ratio:4/3;max-width:100%;overflow:hidden;touch-action:none}
+.slate .guide{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-ar);font-size:min(46vw,300px);line-height:1;
+  color:rgba(245,248,255,.16);user-select:none;pointer-events:none;padding-bottom:6%}
+.slate canvas{position:absolute;inset:0;width:100%;height:100%}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;max-height:420px;overflow:auto;padding:2px}
+.pick button{font-family:var(--f-ar);font-size:26px;line-height:1.5;border-radius:12px;background:var(--surface);border:2px solid var(--line)}
+.pick button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#1C2754}
+.colors{display:flex;gap:8px}
+.colors button{width:34px;height:34px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line)}
+.colors button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+
+/* Quiz */
+.quiz{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.progress{width:100%;height:14px;border-radius:999px;background:var(--bg);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--leaf);border-radius:999px;transition:width .3s}
+.q{font-family:var(--f-display);font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.15;text-wrap:balance}
+.q span{color:var(--coral)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:620px;direction:rtl}
+@media (max-width:520px){.opts{grid-template-columns:repeat(2,1fr)}}
+.opt{aspect-ratio:1;border-radius:24px;background:var(--bg);border:3px solid var(--line);font-family:var(--f-ar);font-size:clamp(54px,11vw,74px);
+  line-height:1;display:grid;place-items:center;padding-bottom:8px;transition:transform .12s}
+.opt:active{transform:scale(.95)}
+.opt.ok{background:var(--leaf);border-color:var(--leaf);color:#fff;animation:pop .35s}
+.opt.no{background:var(--coral);border-color:var(--coral);color:#fff;animation:shake .35s}
+.feedback{min-height:30px;font-family:var(--f-display);font-weight:800;font-size:22px}
+.end .trophy{font-size:80px;line-height:1}
+@keyframes pop{50%{transform:scale(1.1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">ك</div>
+      <div>
+        <h1>Kerem Arapçası</h1>
+        <div class="sub">28 harf · dinle, yaz, oyna</div>
+      </div>
+    </div>
+    <div class="stars" title="Toplam yıldız">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFC23D" stroke="#E39A00" stroke-width="1.5" stroke-linejoin="round" d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z"/></svg>
+      <span id="starCount">0</span> yıldız
+    </div>
+  </header>
+
+  <nav role="tablist">
+    <button class="tab" role="tab" id="tab-learn" aria-selected="true" data-view="learn">Harfler<small>Dinle ve öğren</small></button>
+    <button class="tab" role="tab" id="tab-trace" aria-selected="false" data-view="trace">Yaz<small>Parmağınla çiz</small></button>
+    <button class="tab" role="tab" id="tab-quiz" aria-selected="false" data-view="quiz">Oyun<small>Doğru harfi bul</small></button>
+  </nav>
+
+  <section id="view-learn">
+    <div id="card" class="card"></div>
+    <div style="height:18px"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="view-trace" hidden>
+    <div class="slate-wrap">
+      <div class="slate" id="slate"><div class="guide" id="guide">ا</div><canvas id="cv"></canvas></div>
+      <div class="side">
+        <div class="label">Harf seç</div>
+        <div class="pick" id="pick"></div>
+        <div class="label">Tebeşir rengi</div>
+        <div class="colors" id="colors"></div>
+        <div class="row">
+          <button class="btn" id="clear">Sil</button>
+          <button class="btn go" id="doneTrace">Bitti</button>
+        </div>
+        <div class="note" id="traceMsg">Soluk harfin üzerinden parmağınla geç.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-quiz" hidden>
+    <div class="quiz" id="quiz"></div>
+  </section>
+</div>
+
+<script>
+const L=[
+ ["ا","Elif","ألف","أسد","Aslan","🦁",0],
+ ["ب","Be","باء","بطة","Ördek","🦆",1],
+ ["ت","Te","تاء","تفاحة","Elma","🍎",1],
+ ["ث","Se","ثاء","ثعلب","Tilki","🦊",1],
+ ["ج","Cim","جيم","جمل","Deve","🐫",1],
+ ["ح","Ha","حاء","حصان","At","🐴",1],
+ ["خ","Hı","خاء","خروف","Koyun","🐑",1],
+ ["د","Dal","دال","دب","Ayı","🐻",0],
+ ["ذ","Zel","ذال","ذرة","Mısır","🌽",0],
+ ["ر","Ra","راء","ريشة","Tüy","🪶",0],
+ ["ز","Ze","زاي","زرافة","Zürafa","🦒",0],
+ ["س","Sin","سين","سمكة","Balık","🐟",1],
+ ["ش","Şın","شين","شمس","Güneş","☀️",1],
+ ["ص","Sad","صاد","صقر","Şahin","🦅",1],
+ ["ض","Dad","ضاد","ضفدع","Kurbağa","🐸",1],
+ ["ط","Tı","طاء","طائرة","Uçak","✈️",1],
+ ["ظ","Zı","ظاء","ظرف","Zarf","✉️",1],
+ ["ع","Ayn","عين","عين","Göz","👁️",1],
+ ["غ","Ğayn","غين","غيمة","Bulut","☁️",1],
+ ["ف","Fe","فاء","فيل","Fil","🐘",1],
+ ["ق","Kaf","قاف","قمر","Ay","🌙",1],
+ ["ك","Kef","كاف","كتاب","Kitap","📖",1],
+ ["ل","Lam","لام","ليمون","Limon","🍋",1],
+ ["م","Mim","ميم","موز","Muz","🍌",1],
+ ["ن","Nun","نون","نحلة","Arı","🐝",1],
+ ["ه","He","هاء","هدية","Hediye","🎁",1],
+ ["و","Vav","واو","وردة","Gül","🌹",0],
+ ["ي","Ye","ياء","يد","El","✋",1]
+].map(([ch,name,ar,word,tr,pic,joins],i)=>({ch,name,ar,word,tr,pic,joins:!!joins,i}));
+/* Fully vowelled forms, so the voice pronounces each name and word correctly */
+const SAY_NAME="أَلِفْ بَاءْ تَاءْ ثَاءْ جِيمْ حَاءْ خَاءْ دَالْ ذَالْ رَاءْ زَايْ سِينْ شِينْ صَادْ ضَادْ طَاءْ ظَاءْ عَيْنْ غَيْنْ فَاءْ قَافْ كَافْ لَامْ مِيمْ نُونْ هَاءْ وَاوْ يَاءْ".split(" ");
+const SAY_WORD="أَسَدْ بَطَّةْ تُفَّاحَةْ ثَعْلَبْ جَمَلْ حِصَانْ خَرُوفْ دُبّْ ذُرَةْ رِيشَةْ زَرَافَةْ سَمَكَةْ شَمْسْ صَقْرْ ضِفْدَعْ طَائِرَةْ ظَرْفْ عَيْنْ غَيْمَةْ فِيلْ قَمَرْ كِتَابْ لَيْمُونْ مَوْزْ نَحْلَةْ هَدِيَّةْ وَرْدَةْ يَدْ".split(" ");
+L.forEach((l,i)=>{l.sayName=SAY_NAME[i];l.sayWord=SAY_WORD[i]});
+
+const T="ـ";
+const $=s=>document.querySelector(s);
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFC23D" stroke="#E39A00" stroke-width="1.5" stroke-linejoin="round" d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z"/></svg>';
+const SPEAK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+/* ---------- saved progress (per device) ---------- */
+let state={seen:[],stars:0};
+try{const s=JSON.parse(localStorage.getItem("elifba")||"null");if(s)state=Object.assign(state,s)}catch(e){}
+function save(){try{localStorage.setItem("elifba",JSON.stringify(state))}catch(e){} $("#starCount").textContent=state.stars}
+function addStars(n){state.stars+=n;save()}
+
+/* ---------- sound ---------- */
+/* Voice: Claude's natural voice first; the device voice only if it really is Arabic. */
+let tts=null,ttsOff=false,arVoice=null;
+if(window.claude?.use)claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+function pickVoice(){if(!("speechSynthesis" in window))return;const v=speechSynthesis.getVoices();
+  arVoice=v.find(x=>/^ar/i.test(x.lang)&&/natural|neural|online|premium|enhanced|google/i.test(x.name))||v.find(x=>/^ar/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function deviceSay(text){
+  if(!arVoice)return false;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=arVoice.lang;u.voice=arVoice;u.rate=.75;speechSynthesis.speak(u);return true}catch(e){return false}
+}
+function say(text){
+  if(tts&&!ttsOff){
+    tts.speak(text,{language:"ar",rate:.8}).catch(e=>{if(e&&e.code==="not_granted"){ttsOff=true;deviceSay(text)||noVoice()}});
+    return true}
+  return deviceSay(text)||(noVoice(),false);
+}
+function noVoice(){const n=$("#voiceNote");if(n)n.textContent="Bu cihazda Arapça ses yok. Uygulamayı bilgisayarda Chrome ile açın veya telefon ayarlarından Arapça okuma sesini yükleyin."}
+/* Soft chimes instead of beeps */
+let actx;
+function chime(freqs,gap=.11,vol=.09){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;
+      const t=actx.currentTime+k*gap;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.6);
+      o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.65)})}catch(e){}
+}
+const yay=()=>chime([784,988,1319]), oops=()=>chime([392],0,.06);
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.view));
+function show(v){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v));
+  ["learn","trace","quiz"].forEach(x=>$("#view-"+x).hidden=x!==v);
+  if(v==="trace")sizeCanvas();
+  if(v==="quiz"&&!quiz)newQuiz();
+}
+
+/* ---------- learn ---------- */
+let cur=0;
+function renderGrid(){
+  $("#grid").innerHTML=L.map(l=>`<button class="tile c${l.i%5}" data-i="${l.i}" aria-label="${l.name}">
+    ${state.seen.includes(l.i)?`<span class="done">${STAR}</span>`:""}
+    <span class="ar">${l.ch}</span><span class="nm">${l.name}</span></button>`).join("");
+  $("#grid").querySelectorAll(".tile").forEach(t=>t.onclick=()=>{openLetter(+t.dataset.i,true);$("#card").scrollIntoView({behavior:"smooth",block:"start"})});
+}
+function openLetter(i,speak){
+  cur=(i+28)%28;const l=L[cur];
+  const forms=[["Tek",l.ch,true],["Başta",l.ch+T,l.joins],["Ortada",T+l.ch+T,l.joins],["Sonda",T+l.ch,true]];
+  const w=l.word.replace(l.ch,`<b>${l.ch}</b>`);
+  $("#card").innerHTML=`
+   <div class="hero c${cur%5}"><div class="big ar" style="color:inherit">${l.ch}</div>
+     <div class="name">${l.name}</div><div class="arname">${l.ar}</div></div>
+   <div class="side">
+     <div class="row">
+       <button class="btn primary" id="hear">${SPEAK} Dinle</button>
+       <button class="btn" id="hearWord">${SPEAK} Kelime</button>
+     </div>
+     <div><div class="label">Harfin şekilleri</div>
+       <div class="forms">${forms.map(f=>`<div class="form ${f[2]?"":"off"}"><div class="ar">${f[2]?f[1]:"–"}</div><div class="t">${f[0]}</div></div>`).join("")}</div>
+       ${l.joins?"":`<div class="note" style="margin-top:6px">${l.name} kendinden sonraki harfe bağlanmaz.</div>`}
+     </div>
+     <div><div class="label">Örnek kelime</div>
+       <div class="word"><div class="pic" aria-hidden="true">${l.pic}</div><div><div class="w">${w}</div><div class="tr">${l.tr}</div></div></div>
+     </div>
+     <div class="row" style="justify-content:space-between">
+       <button class="btn" id="prev">→ Önceki</button>
+       <button class="btn" id="next">Sonraki ←</button>
+     </div>
+     <div class="note" id="voiceNote"></div>
+   </div>`;
+  $("#card .hero").style.color=getComputedStyle(document.documentElement).getPropertyValue(["--coral","--sky","--leaf","--grape","--sun"][cur%5]);
+  $("#hear").onclick=()=>say(l.sayName);
+  $("#hearWord").onclick=()=>say(l.sayWord);
+  $("#prev").onclick=()=>openLetter(cur-1,true);
+  $("#next").onclick=()=>openLetter(cur+1,true);
+  if(speak){say(l.sayName);
+    if(!state.seen.includes(cur)){state.seen.push(cur);addStars(1);renderGrid()}}
+}
+
+/* ---------- trace ---------- */
+const cv=$("#cv"),ctx=cv.getContext("2d");let tracing=0,drawing=false,last=null,inked=0;
+const chalk=["#F5F8FF","#FFC23D","#FF8A70","#6FE3A8","#8FBAFF"];let chalkC=chalk[0];
+$("#pick").innerHTML=L.map(l=>`<button data-i="${l.i}" aria-pressed="${l.i===0}" aria-label="${l.name}">${l.ch}</button>`).join("");
+$("#pick").querySelectorAll("button").forEach(b=>b.onclick=()=>{tracing=+b.dataset.i;
+  $("#pick").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("#guide").textContent=L[tracing].ch;clearCanvas();say(L[tracing].sayName);$("#traceMsg").textContent=`${L[tracing].name} harfini çiz.`});
+$("#colors").innerHTML=chalk.map((c,k)=>`<button style="background:${c}" aria-label="Renk ${k+1}" aria-pressed="${k===0}"></button>`).join("");
+$("#colors").querySelectorAll("button").forEach((b,k)=>b.onclick=()=>{chalkC=chalk[k];$("#colors").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+function sizeCanvas(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;
+  const img=cv.width?ctx.getImageData(0,0,cv.width,cv.height):null;
+  cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap=ctx.lineJoin="round"}
+window.addEventListener("resize",()=>{if(!$("#view-trace").hidden)sizeCanvas()});
+function clearCanvas(){ctx.clearRect(0,0,cv.width,cv.height);inked=0}
+function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+cv.addEventListener("pointerdown",e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;const p=pos(e);
+  ctx.strokeStyle=chalkC;ctx.lineWidth=Math.max(10,cv.getBoundingClientRect().width/32);
+  ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();inked+=Math.hypot(p.x-last.x,p.y-last.y);last=p});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>cv.addEventListener(ev,()=>drawing=false));
+$("#clear").onclick=clearCanvas;
+$("#doneTrace").onclick=()=>{
+  if(inked<80){$("#traceMsg").textContent="Biraz daha çiz, harfin üzerinden geç.";oops();return}
+  yay();addStars(1);$("#traceMsg").textContent=`Harika! ${L[tracing].name} harfini yazdın. +1 yıldız`;
+  setTimeout(()=>{clearCanvas();const n=$("#pick").querySelectorAll("button")[(tracing+1)%28];n.click()},1400);
+};
+
+/* ---------- quiz ---------- */
+let quiz=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newQuiz(){quiz={order:shuffle([...Array(28).keys()]).slice(0,10),k:0,score:0,locked:false};renderQ()}
+function renderQ(){
+  const box=$("#quiz");
+  if(quiz.k>=quiz.order.length){
+    const s=quiz.score;addStars(s);
+    box.innerHTML=`<div class="end"><div class="trophy" aria-hidden="true">${s>=8?"🏆":s>=5?"🎉":"🌱"}</div></div>
+      <div class="q">${s} / 10 doğru!</div>
+      <div class="note" style="font-size:16px">${s>=8?"Süpersin, harfleri çok iyi biliyorsun.":s>=5?"Çok güzel! Biraz daha pratikle tam olacak.":"İyi başlangıç. Harfler bölümünde tekrar edelim."} +${s} yıldız</div>
+      <button class="btn primary" id="again">Tekrar oyna</button>`;
+    $("#again").onclick=newQuiz;yay();return}
+  const ans=quiz.order[quiz.k];
+  const opts=shuffle([ans,...shuffle(L.map(l=>l.i).filter(i=>i!==ans)).slice(0,3)]);
+  box.innerHTML=`<div class="progress"><i style="width:${quiz.k*10}%"></i></div>
+    <div class="note">Soru ${quiz.k+1} / 10</div>
+    <div class="q">Hangisi <span>${L[ans].name}</span>?</div>
+    <button class="btn" id="qHear">${SPEAK} Tekrar dinle</button>
+    <div class="opts">${opts.map(i=>`<button class="opt" data-i="${i}">${L[i].ch}</button>`).join("")}</div>
+    <div class="feedback" id="fb"></div>`;
+  $("#qHear").onclick=()=>say(L[ans].sayName);
+  say(L[ans].sayName);quiz.locked=false;let tries=0;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(quiz.locked)return;const i=+b.dataset.i;
+    if(i===ans){quiz.locked=true;b.classList.add("ok");if(tries===0)quiz.score++;yay();
+      $("#fb").textContent=tries===0?"Aferin!":"Doğru!";$("#fb").style.color="var(--leaf)";
+      setTimeout(()=>{quiz.k++;renderQ()},1100)}
+    else{tries++;b.classList.add("no");oops();$("#fb").textContent=`Bu ${L[i].name}. Tekrar dene!`;$("#fb").style.color="var(--coral)";
+      setTimeout(()=>b.classList.remove("no"),400)}
+  });
+}
+
+save();renderGrid();openLetter(0,false);
+</script>
