@@ -1,6 +1,6 @@
 // Otomatik üretildi: node tools/build.mjs
 self.PRECACHE = {
- "version": "7bf9b0e1ecc1",
+ "version": "c0f3483a25e3",
  "files": [
   "./",
   "assets/fonts/baloo-bhaijaan-2-arabic-600-normal.woff2",
@@ -12,6 +12,7 @@ self.PRECACHE = {
   "assets/icons/icon-512.png",
   "content/audio-index.json",
   "content/categories.json",
+  "content/games.json",
   "content/letters.json",
   "content/menu.json",
   "content/songs/songs.json",
@@ -31,6 +32,9 @@ self.PRECACHE = {
   "js/engines/lesson.js",
   "js/engines/progress.js",
   "js/engines/srs.js",
+  "js/games/boards.js",
+  "js/games/engine.js",
+  "js/games/quizzes.js",
   "js/main.js",
   "js/screens/games.js",
   "js/screens/home.js",
@@ -41,6 +45,7 @@ self.PRECACHE = {
   "js/screens/letters.js",
   "js/screens/parent.js",
   "js/screens/placement.js",
+  "js/screens/play.js",
   "js/screens/review.js",
   "js/screens/splash.js",
   "js/screens/trace.js",

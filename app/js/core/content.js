@@ -1,7 +1,7 @@
 // İçerik yükleyici: tüm eğitim içeriği JSON dosyalarından gelir, arayüz koduna gömülmez.
 import { CONFIG } from "../config.js";
 
-export const content = { letters: [], menu: [], lines: {}, praise: [], encourage: [], problems: [] };
+export const content = { letters: [], menu: [], lines: {}, praise: [], encourage: [], games: [], numerals: [], problems: [] };
 
 async function load(path) {
   const r = await fetch(path);
@@ -10,9 +10,10 @@ async function load(path) {
 }
 
 export async function loadContent() {
-  const [L, M, V] = await Promise.all([
-    load("content/letters.json"), load("content/menu.json"), load("content/voice-lines.json"),
+  const [L, M, V, G] = await Promise.all([
+    load("content/letters.json"), load("content/menu.json"), load("content/voice-lines.json"), load("content/games.json"),
   ]);
+  content.games = G.games; content.numerals = G.numerals;
   content.letters = L.letters.map((l, i) => ({ ...l, index: i }));
   content.menu = M.items;
   content.lines = V.lines; content.praise = V.praise; content.encourage = V.encourage;

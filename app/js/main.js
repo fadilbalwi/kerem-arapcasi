@@ -18,10 +18,11 @@ import * as Lesson from "./screens/lesson.js";
 import * as Words from "./screens/words.js";
 import * as Review from "./screens/review.js";
 import * as Placement from "./screens/placement.js";
+import * as Play from "./screens/play.js";
 import { vocab, loadVocab } from "./core/vocab.js";
 
 const ROUTES = { home: Home, letters: Letters, letter: Letter, games: Games, hunt: Hunt, trace: Trace, parent: Parent,
-  journey: Journey, lesson: Lesson, words: Words, review: Review, placement: Placement };
+  journey: Journey, lesson: Lesson, words: Words, review: Review, placement: Placement, play: Play };
 const root = document.getElementById("app");
 let cleanup = null;
 let started = false;

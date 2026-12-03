@@ -7,7 +7,7 @@ Bu dosya projenin kalıcı planıdır. Her aşamanın sonunda güncellenir.
 | 1 | Mevcut proje analizi, yedek, yol haritası | **Tamamlandı** (2 Aralık 2026) |
 | 2 | Temel altyapı: PWA, Arapça RTL arayüz, navigasyon, veri modeli, yerel depolama, ses altyapısı | **Büyük ölçüde tamamlandı** (2 Aralık 2026). Açık: yayın adresi, gerçek ses dosyaları, gerçek iPhone testi |
 | 3 | Eğitim sistemi (1.000 kelime, 10 seviye, seviye belirleme, harekeler, ders motoru) | **Tamamlandı** (3 Aralık 2026). Kelimeler Suriyeli kontrolcü onayı bekliyor (K4). |
-| 4 | 20 oyun (ortak oyun motoru) | Bekliyor. Oyun 12 (Harf avı) hazır. |
+| 4 | 20 oyun (ortak oyun motoru) | **Tamamlandı** (3 Aralık 2026) |
 | 5 | Kerem'in dünyası (avatar, şehir, rozetler) | Bekliyor. Geçici avatar var. |
 | 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | Metinler hazır: 50 hikâye, 20 özgün şarkı (kontrol bekliyor). Ekranlar ve aile bölümü bekliyor. |
 | 7 | Ebeveyn paneli | Kısmen. PIN, harf ve kelime istatistikleri, seviye ayarı, ayarlar, yedek hazır. |
@@ -144,6 +144,56 @@ Testler sırasında bulunan ve düzeltilen hata: Çocuk çok hızlı art arda do
 
 ---
 
+## 2c. Aşama 4 – Yapılanlar (3 Aralık 2026)
+
+**Ortak motor** (`app/js/games/engine.js`):
+- Oyun havuzu önce çocuğun gördüğü kelimelerden (tekrar önceliğiyle), yetmezse mevcut seviyeye kadarki kelimelerden kurulur.
+- Zorluk her oyunda ayrı ölçülür: ilk denemede 12 doğrudan sonra 3, 40 doğrudan sonra 4 seçenek.
+- Oyun sonunda yıldız, oyun istatistiği (`gameStats`) ve olay kaydı tutulur.
+
+**20 oyun ve 16 farklı mekanik** (liste `content/games.json`):
+
+| # | Oyun | Mekanik | Beceri |
+|---|---|---|---|
+| 1 | صيد الحروف | Harfin adını duy, harfi bul | Dinleme |
+| 2 | ارسم الحرف | Parmakla çiz | Yazma |
+| 3 | وين الصورة؟ | Kelimeyi duy, resmi bul | Dinleme |
+| 4 | أول حرف | Resmin ilk harfini bul | Ses bilgisi |
+| 5 | صوت الحرف | Harf sesini (بَ) duy, harfi bul | Ses bilgisi |
+| 6 | الحركات | بَ / بِ / بُ ayırt et | Ses bilgisi |
+| 7 | عدّ معي | Resimleri say, Arapça rakamı bul | Sayılar |
+| 8 | مين الغريب؟ | Gruba uymayanı bul | Kelime ve kategori |
+| 9 | لعبة الذاكرة | Kart eşleştirme | Hafıza |
+| 10 | وصّل الأشكال | Harfin tek başına biçimi ↔ kelime içi biçimi | Okuma |
+| 11 | البالونات | Söylenen harfin balonunu patlat | Dinleme |
+| 12 | اسمع الجملة | Cümleyi duy, resmi bul | Anlama |
+| 13 | ركّب الكلمة | Harfleri sırayla dizerek kelime kur | Heceleme |
+| 14 | رتّب بالسلال | Resmi doğru kategori sepetine koy | Kategori |
+| 15 | قطار الحروف | Alfabede sonraki harf | Alfabe |
+| 16 | صح ولا غلط؟ | Duyulan kelime resimle aynı mı? | Dinleme |
+| 17 | لعبة الظلّ | Gölgenin sahibini bul | Görsel |
+| 18 | مين اختفى؟ | Kaybolan resmi hatırla | Hafıza |
+| 19 | كمّل الصف | Örüntüyü tamamla | Mantık |
+| 20 | شو بيبلّش بـ…؟ | O harfle başlayan resmi bul | Ses bilgisi |
+
+**Ortak kurallar:**
+- Süre, can ve ceza yok.
+- Yalnızca ilk deneme kaydedilir.
+- İkinci yanlıştan sonra doğru cevap parlar.
+- "Animasyonları azalt" açıkken balonlar sabit durur.
+
+### Aşama 4 test sonuçları
+- Birim testleri 30/30. Her soru oyunu gerçek 1.000 kelimeyle 2, 3 ve 4 seçenekte, 1., 5. ve 10. seviyede denendi. Kontroller: cevap seçeneklerde, seçenekler benzersiz, aynı görünen iki seçenek yok, zorluk doğru.
+- Oyun uçtan uca testi 25/25:
+  - 18 motor oyunu baştan sona oynandı ve kayıtları doğrulandı.
+  - 10 beceri ayrı izleniyor.
+  - Zorluk 4 seçeneğe çıkıyor ve ipucu çalışıyor.
+  - 320 pikselde hiçbir oyunda taşma yok, konsol hatası yok.
+- Önceki uçtan uca testler: 35/35 ve 31/31.
+- **Gerçek iPhone'da test edilemeyenler:** balon animasyonunun akıcılığı, hafıza kartlarında hızlı dokunuş hissi, emoji gölgesi (CSS filtresi) görünümü.
+
+---
+
 ## 4. Hedef mimari (Aşama 3 ve sonrası)
 
 ```
@@ -226,3 +276,4 @@ tests/           birim ve uçtan uca testler
 - Kod `fadilbalwi/kerem-arapcasi` deposuna gönderildi. GitHub Pages yayın iş akışı eklendi; depo ayarı bekleniyor.
 - İsim كرم, ses için cihazın sesi (ücretsiz) kullanılıyor.
 - Aşama 3 tamamlandı (yukarıda 2b). Hikâye ve şarkı metinleri hazırlandı.
+- Aşama 4 tamamlandı (yukarıda 2c): 20 oyun ortak motorla çalışıyor.

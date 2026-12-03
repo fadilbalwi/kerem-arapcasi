@@ -1,0 +1,26 @@
+{
+  "_note": "20 oyun. mech = oyun mekaniği (kodda). say = çocuğa okunan ad. Ses dosyası: assets/audio/games/<id>.mp3. skill = ebeveyn raporundaki beceri.",
+  "games": [
+    {"id":"hunt","label":"صيد الحروف","say":"صَيْد الحُروف","tr":"Harf avı","emoji":"🎯","color":"#F2A516","mech":"route","route":"hunt","skill":"listening","ask":""},
+    {"id":"trace","label":"ارسم الحرف","say":"ارْسُم الحَرْف","tr":"Harfi çiz","emoji":"✏️","color":"#8C5CF2","mech":"route","route":"trace","skill":"writing","ask":""},
+    {"id":"listen","label":"وين الصورة؟","say":"وين الصّورة؟","tr":"Resmi bul","emoji":"👂","color":"#3D8BFF","mech":"quiz","skill":"listening","ask":""},
+    {"id":"first","label":"أول حرف","say":"أَوَّل حَرْف","tr":"İlk harf","emoji":"🔤","color":"#E5533D","mech":"quiz","skill":"phonics","ask":"بأيّ حرف بتبلّش؟"},
+    {"id":"sound","label":"صوت الحرف","say":"صَوْت الحَرْف","tr":"Harfin sesi","emoji":"🔊","color":"#14A3B8","mech":"quiz","skill":"phonics","ask":""},
+    {"id":"harakat","label":"الحركات","say":"الحَرَكات","tr":"Harekeler","emoji":"〰️","color":"#5A6CE0","mech":"quiz","skill":"phonics","ask":""},
+    {"id":"count","label":"عدّ معي","say":"عِدّ مَعي","tr":"Benimle say","emoji":"🔢","color":"#22A96B","mech":"quiz","skill":"numbers","ask":"قدّيش في؟"},
+    {"id":"odd","label":"مين الغريب؟","say":"مين الغَريب؟","tr":"Farklı olanı bul","emoji":"🧐","color":"#D9822B","mech":"quiz","skill":"vocabulary","ask":"مين مو من جماعتهم؟"},
+    {"id":"memory","label":"لعبة الذاكرة","say":"لُعْبِة الذّاكْرة","tr":"Hafıza kartları","emoji":"🃏","color":"#F25C9A","mech":"memory","skill":"memory","ask":""},
+    {"id":"forms","label":"وصّل الأشكال","say":"وَصِّل الأَشْكال","tr":"Harf biçimlerini eşleştir","emoji":"🔗","color":"#8C5CF2","mech":"pairs","skill":"reading","ask":""},
+    {"id":"balloons","label":"البالونات","say":"البالونات","tr":"Balonlar","emoji":"🎈","color":"#FF6B4A","mech":"float","skill":"listening","ask":""},
+    {"id":"sentence","label":"اسمع الجملة","say":"اسْمَع الجُمْلة","tr":"Cümleyi dinle","emoji":"💬","color":"#3D8BFF","mech":"quiz","skill":"comprehension","ask":""},
+    {"id":"build","label":"ركّب الكلمة","say":"رَكِّب الكِلْمة","tr":"Kelimeyi kur","emoji":"🧩","color":"#22A96B","mech":"build","skill":"spelling","ask":""},
+    {"id":"sort","label":"رتّب بالسلال","say":"رَتِّب بالسِّلال","tr":"Sepetlere ayır","emoji":"🧺","color":"#D69A00","mech":"sort","skill":"vocabulary","ask":"وين بتحطّها؟"},
+    {"id":"train","label":"قطار الحروف","say":"قِطار الحُروف","tr":"Harf treni","emoji":"🚂","color":"#E5533D","mech":"quiz","skill":"alphabet","ask":"شو الحرف اللي بعدو؟"},
+    {"id":"truefalse","label":"صح ولا غلط؟","say":"صَحّ وَلّا غَلَط؟","tr":"Doğru mu yanlış mı?","emoji":"✅","color":"#14A3B8","mech":"quiz","skill":"listening","ask":""},
+    {"id":"shadow","label":"لعبة الظلّ","say":"لُعْبِة الظِّلّ","tr":"Gölge oyunu","emoji":"👤","color":"#1C2754","mech":"quiz","skill":"visual","ask":"لمين هالظلّ؟"},
+    {"id":"missing","label":"مين اختفى؟","say":"مين اخْتَفى؟","tr":"Kim kayboldu?","emoji":"🙈","color":"#5A6CE0","mech":"quiz","skill":"memory","ask":"مين اختفى؟"},
+    {"id":"pattern","label":"كمّل الصف","say":"كَمِّل الصَّفّ","tr":"Sırayı tamamla","emoji":"🔁","color":"#F2A516","mech":"quiz","skill":"logic","ask":"شو بيجي بعدين؟"},
+    {"id":"startswith","label":"شو بيبلّش بـ…؟","say":"شو بيبَلِّش بْ…؟","tr":"Bu harfle başlayanı bul","emoji":"🅰️","color":"#F25C9A","mech":"quiz","skill":"phonics","ask":""}
+  ],
+  "numerals": ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩","١٠"]
+}

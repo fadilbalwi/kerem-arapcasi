@@ -10,7 +10,9 @@ import { esc } from "./dom.js";
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /**
- * questions: [{ id, kind, ask: clip, answer: optKey, options: [{ key, pic, label, clip }] }]
+ * questions: [{ id, kind, ask: clip, answer: optKey, options: [{ key, pic, label, clip, style }],
+ *               show?: html (soru görseli), preview?: html (önce gösterilir, "تمام" ile geçilir), record?: false, skill? }]
+ * Seçenek görünümü (style): "pic" (emoji, varsayılan), "letter" (Arapça harf), "num" (rakam).
  * opts: { game, skill, record = true, feedback = true, onAnswer(q, firstTryCorrect), onDone(result) }
  */
 export function runQuiz(el, questions, { game, skill = "listening", record = true, feedback = true, onAnswer, onDone } = {}) {
@@ -20,11 +22,13 @@ export function runQuiz(el, questions, { game, skill = "listening", record = tru
       <div class="progress-dots">${questions.map(() => "<i></i>").join("")}</div>
       <div class="game-prompt"><div class="quiz-av"></div>
         <button class="round-btn big quiz-repeat" aria-label="اسمع مرة تانية">${ICONS.speaker}</button></div>
+      <div class="quiz-show" hidden></div>
       <div class="options quiz-opts"></div>
     </div>`;
   const game_ = el.querySelector(".game");
   const av = mountAvatar(el.querySelector(".quiz-av"), { compact: true });
   const optsEl = el.querySelector(".quiz-opts");
+  const showEl = el.querySelector(".quiz-show");
   const ask = () => audio.play(questions[q].ask);
   el.querySelector(".quiz-repeat").addEventListener("click", ask);
 
@@ -32,8 +36,21 @@ export function runQuiz(el, questions, { game, skill = "listening", record = tru
     const Q = questions[q];
     game_.dataset.question = q; game_.dataset.target = Q.answer;
     el.querySelectorAll(".progress-dots i").forEach((d, i) => (d.className = i < q ? "done" : i === q ? "now" : ""));
+    if (Q.preview && !Q._previewed) {
+      Q._previewed = true; game_.dataset.phase = "preview";
+      showEl.hidden = false; optsEl.innerHTML = "";
+      showEl.innerHTML = `${Q.preview}<button class="round-btn big primary quiz-go" aria-label="تمام">${ICONS.next}</button>`;
+      showEl.querySelectorAll("[data-clip]").forEach((b) => b.addEventListener("click", () => audio.play(Q.previewClips[+b.dataset.clip])));
+      showEl.querySelector(".quiz-go").addEventListener("click", () => { sfx.tap(); show(); });
+      if (Q.previewAsk) setTimeout(() => alive && audio.play(Q.previewAsk), 250);
+      return;
+    }
+    game_.dataset.phase = "ask";
+    showEl.hidden = !Q.show; showEl.innerHTML = Q.show || "";
+    const rec = record && Q.record !== false;
+    const sk = Q.skill || skill;
     optsEl.className = `options quiz-opts opt-${Q.options.length}`;
-    optsEl.innerHTML = shuffle(Q.options).map((o) => `<button class="opt opt-pic" data-key="${esc(o.key)}" aria-label="${esc(o.label)}">${esc(o.pic)}</button>`).join("");
+    optsEl.innerHTML = (Q.keepOrder ? Q.options : shuffle(Q.options)).map((o) => `<button class="opt opt-${o.style || "pic"}" data-key="${esc(o.key)}" aria-label="${esc(o.label)}">${esc(o.pic)}</button>`).join("");
     let wrongs = 0, locked = false;
     optsEl.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => {
       if (locked || !alive) return;
@@ -42,7 +59,7 @@ export function runQuiz(el, questions, { game, skill = "listening", record = tru
       if (!feedback) { // seviye testi: doğru/yanlış gösterilmez, tek dokunuşla geçilir
         locked = true; sfx.tap(); b.classList.add("chosen");
         results.push({ q: Q, correct: ok }); if (ok) score++;
-        const saved = record ? progress.answer(Q.id, Q.kind, { correct: ok, game, skill }) : Promise.resolve();
+        const saved = rec ? progress.answer(Q.id, Q.kind, { correct: ok, game, skill: sk }) : Promise.resolve();
         onAnswer?.(Q, ok);
         timer = setTimeout(() => saved.then(next), 500);
         return;
@@ -51,13 +68,14 @@ export function runQuiz(el, questions, { game, skill = "listening", record = tru
         locked = true; b.classList.add("ok"); sfx.correct(); av.praise();
         if (first) score++;
         results.push({ q: Q, correct: first });
-        const saved = first && record ? progress.answer(Q.id, Q.kind, { correct: true, game, skill }) : Promise.resolve();
+        const saved = first && rec ? progress.answer(Q.id, Q.kind, { correct: true, game, skill: sk }) : Promise.resolve();
         onAnswer?.(Q, first);
         timer = setTimeout(() => saved.then(next), 1400);
       } else {
         wrongs++;
-        if (first && record) progress.answer(Q.id, Q.kind, { correct: false, game, skill });
+        if (first && rec) progress.answer(Q.id, Q.kind, { correct: false, game, skill: sk });
         b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); sfx.gentle();
+        if (Q.onWrongReveal) Q.onWrongReveal(showEl);
         const o = Q.options.find((x) => x.key === b.dataset.key);
         if (o?.clip) audio.play(o.clip);
         if (wrongs >= 2) optsEl.querySelector(`[data-key="${CSS.escape(Q.answer)}"]`)?.classList.add("hint");
