@@ -11,7 +11,7 @@ Bu dosya projenin kalıcı planıdır. Her aşamanın sonunda güncellenir.
 | 5 | Kerem'in dünyası (avatar, şehir, rozetler) | **Tamamlandı** (3 Aralık 2026). Avatar çizimi basit; Kerem'e özel çizim için referans bekleniyor. |
 | 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | **Tamamlandı** (3 Aralık 2026). Metinler Suriyeli kontrolü bekliyor. Sesler cihazın sesiyle; şarkıların insan sesiyle kaydı yok. |
 | 7 | Ebeveyn paneli | **Tamamlandı** (3 Aralık 2026). CSV'nin iPhone paylaşım ekranından kaydedilmesi gerçek cihazda denenmedi. |
-| 8 | İnternetsiz çalışma ve optimizasyon | Kısmen. Çevrimdışı çalışma ve yedekleme hazır ve test edildi. |
+| 8 | İnternetsiz çalışma ve optimizasyon | **Tamamlandı** (3 Aralık 2026). İnternetsiz çalışma gerçek iPhone'da denenmedi. |
 | 9 | Son testler | Bekliyor. Otomatik test altyapısı hazır. |
 
 ---
@@ -285,6 +285,36 @@ Testler sırasında bulunan ve düzeltilen hata: Çocuk çok hızlı art arda do
 - Diğer uçtan uca testler: 35/35, 31/31, 25/25, 18/18, 23/23.
 - **Gerçek iPhone'da test edilemeyenler:** CSV'nin paylaşım ekranından "Dosyalar'a Kaydet" ile kaydedilmesi.
 
+## 2g. Aşama 8 – Yapılanlar (3 Aralık 2026)
+
+- **İlk açılış paketi:** 68 dosya, 859 KB. `tools/build.mjs` 3 MB'ı aşarsa yayını durdurur.
+- **Ses kayıtları için ayrı paket:**
+  - Harf, avatar ve menü kayıtları küçük olduğu için ilk açılışta indirilir.
+  - Kelime, cümle, hikâye ve şarkı kayıtları ilk açılışa girmez. Panel → İçerik → "İnternetsiz kullanım için indir" ile cihaza alınır; ilerleme ve hata sayısı gösterilir.
+  - Şu an hiç kayıt yok; panelde "cihazın Arapça sesi kullanılıyor" yazar.
+- **Düzeltilen hata:** her güncellemede, sonradan önbelleğe alınan kayıtlar siliniyordu. Artık ayrı ve kalıcı bir önbellekte duruyorlar.
+- **Güvenli güncelleme:** yeni sürüm oyunun veya hikâyenin ortasında yüklenmez. Çocuk ana ekrana döndüğünde sayfa kendiliğinden yenilenir.
+- **Yedek hatırlatması:** öğrenme kaydı varsa ve hiç yedek alınmamışsa ya da son yedek 7 günden eskiyse:
+  - Özet sekmesinde uyarı ve "Şimdi yedek al" düğmesi çıkar.
+  - Yedek sekmesi işaretlenir.
+  - Yedek alınınca uyarı kalkar.
+- **Panel metinleri:** "ilerideki aşamada eklenecek" gibi artık doğru olmayan notlar kaldırıldı.
+
+### Aşama 8 test sonuçları
+- Birim testleri 47/47 (yedek hatırlatma kuralı eklendi).
+- İnternetsiz çalışma testi 21/21 (`tests/e2e-offline.cjs`):
+  - Bağlantı kesikken 38 ekranın hepsi açıldı: 20 oyun, ders, seviye testi, şehir, rozetler, ilk ve son hikâye, ilk ve son şarkı, aile.
+  - Uygulamanın kendi dosyaları için başarısız istek sıfır. Yazı tipleri yüklü.
+  - Test kayıtları ilk açılış paketine girmedi; panelden indirildi ve internetsiz okundu.
+  - Yeni sürüm yayınlandı: oyun ekranında sayfa yenilenmedi, ana ekranda yenilendi. Eski önbellek silindi, indirilen kayıtlar kaldı.
+  - Yedek uyarısı doğru zamanda çıktı ve kalktı. Konsol hatası yok.
+  - İnternetsiz açılış (masaüstü Chromium) 115 ms. iPhone'daki süre ölçülmedi.
+- Diğer uçtan uca testler: 35/35, 31/31, 25/25, 18/18, 23/23, 17/17.
+- **Gerçek iPhone'da test edilemeyenler:**
+  - Ana ekrana eklenmiş uygulamanın uçak modunda açılması.
+  - iOS'un uzun süre kullanılmayan web uygulamalarının verilerini silip silmediği. Bu yüzden yedek hatırlatması var.
+  - Büyük kayıt paketinin iPhone depolama sınırına takılıp takılmadığı (henüz kayıt yok).
+
 ---
 
 ## 4. Hedef mimari (Aşama 3 ve sonrası)
@@ -317,7 +347,7 @@ tests/           birim ve uçtan uca testler
 
 **Depolama riski:** iOS, ana ekrana eklenmiş PWA verisini genelde korur ama garanti vermez. Ebeveyn panelinde tek dokunuşla yedek alınabiliyor. Bir sonraki adımda haftalık yedek hatırlatması eklenecek.
 
-**Boyut:** Şu an 274 KB. 1.000 kelimenin sesi ve görselleriyle 100–200 MB beklenir. Bu içerik seviye paketleri halinde indirilip önbelleğe alınacak (Aşama 8).
+**Boyut:** İlk açılış paketi 859 KB (bütçe 3 MB). Görseller emoji olduğu için dosya yok. Kelime, hikâye ve şarkı kayıtları eklenirse ilk açılışa girmez; panelden ayrıca indirilir (bkz. 2g).
 
 ---
 
@@ -373,3 +403,4 @@ tests/           birim ve uçtan uca testler
 - Aşama 5 tamamlandı (yukarıda 2d): şehir, 40 rozet, 10 kupa, kıyafetler, kutlamalar.
 - Aşama 6 tamamlandı (yukarıda 2e): hikâyeler, şarkılar, aile bölümü.
 - Aşama 7 tamamlandı (yukarıda 2f): raporlar, grafikler, CSV, oyun ve kategori yönetimi.
+- Aşama 8 tamamlandı (yukarıda 2g): internetsiz tam gezinti, kayıt paketleri, güvenli güncelleme, yedek hatırlatması.

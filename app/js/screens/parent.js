@@ -1,4 +1,5 @@
 // Ebeveyn paneli: çocuk arayüzünden ayrı, PIN korumalı, Türkçe. Tüm sayılar gerçek kullanım verisidir.
+import { backupStatus, optionalAudio, cachedCount, downloadAudio } from "../core/offline.js";
 import { CONFIG } from "../config.js";
 import { db } from "../core/db.js";
 import { audio } from "../core/audio.js";
@@ -90,14 +91,19 @@ async function panel(root) {
   let persisted = null, est = null;
   try { persisted = await navigator.storage?.persisted?.(); est = await navigator.storage?.estimate?.(); } catch {}
   const missing = audio.missing();
+  const lastBackupAt = await db.get("lastBackupAt", null);
+  const bk = backupStatus(lastBackupAt, answers.length + events.filter((e) => e.type === "usage").length, now);
+  const optAudio = await optionalAudio();
+  const optReady = await cachedCount(optAudio);
 
   root.innerHTML = `<div class="parent">
     <header class="parent-head"><h1>Ebeveyn paneli</h1><button class="btn" id="p-exit">Çocuk ekranına dön</button></header>
     <nav class="tabs" role="tablist">
-      ${[["Özet", 0], ["Raporlar", 7], ["Harfler", 1], ["Kelimeler", 5], ["Aile", 6], ["Ayarlar", 2], ["Yedek", 3], ["İçerik", 4]].map(([t, i]) => `<button role="tab" data-tab="${i}" aria-selected="${i === 0}">${t}</button>`).join("")}
+      ${[["Özet", 0], ["Raporlar", 7], ["Harfler", 1], ["Kelimeler", 5], ["Aile", 6], ["Ayarlar", 2], [bk.due ? "Yedek •" : "Yedek", 3], ["İçerik", 4]].map(([t, i]) => `<button role="tab" data-tab="${i}" aria-selected="${i === 0}">${t}</button>`).join("")}
     </nav>
 
     <section data-panel="0">
+      ${bk.due ? `<div class="banner warn-banner" id="bk-due" role="status"><p>${bk.days == null ? "Henüz hiç yedek alınmadı." : `Son yedek ${bk.days} gün önce alındı.`} Telefon kaybolur veya Safari verileri silinirse ilerleme kaybolabilir.</p><button class="btn primary" id="bk-go">Şimdi yedek al</button></div>` : ""}
       <div class="kpis">
         <div class="kpi"><b>${28 - counts.unseen}/28</b><span>Görülen harf</span></div>
         <div class="kpi"><b>${counts.good + counts.mastered}</b><span>İyi bilinen harf</span></div>
@@ -110,8 +116,8 @@ async function panel(root) {
       <div class="bars">${Object.entries(STATUS).map(([k, label]) => `<div class="bar-row"><span>${label}</span><div class="bar"><i class="st-${k}" style="width:${(counts[k] / 28) * 100}%"></i></div><b>${counts[k]}</b></div>`).join("")}</div>
       <h2>Kullanım</h2>
       <table class="tbl"><tr><td>Bugün</td><td>${fmtMin(usage(1))}</td></tr><tr><td>Son 7 gün</td><td>${fmtMin(usage(7))}</td></tr><tr><td>Son 30 gün</td><td>${fmtMin(usage(30))}</td></tr>
-        <tr><td>Tamamlanan harf avı oyunu</td><td>${games}</td></tr><tr><td>Harf çizme</td><td>${traces}</td></tr><tr><td>Tamamlanan kelime dersi</td><td>${lessons}</td></tr></table>
-      <p class="note">Bu sürümde harf ve kelime bölümleri ölçülüyor. Hikâye, şehir ve haftalık rapor ekranları ilgili aşamalarla eklenecek. Kullanım süresi, uygulama ekranda açıkken ölçülür.</p>
+        <tr><td>Tamamlanan oyun</td><td>${games}</td></tr><tr><td>Harf çizme</td><td>${traces}</td></tr><tr><td>Tamamlanan kelime dersi</td><td>${lessons}</td></tr></table>
+      <p class="note">Kullanım süresi, uygulama ekranda açıkken ölçülür. Haftalık ve aylık ayrıntı "Raporlar" sekmesindedir.</p>
     </section>
 
     <section data-panel="1" hidden>
@@ -120,7 +126,7 @@ async function panel(root) {
         <tbody>${content.letters.map((l) => { const it = letterItems.get("letter:" + l.id); const st = statusOf(it, now);
           return `<tr><td><span class="ar">${esc(l.char)}</span> ${esc(l.name_tr)}</td><td><span class="pill st-${st}">${STATUS[st]}</span></td><td>${it?.shown ?? 0}</td><td>${it?.correct ?? 0}</td><td>${it?.wrong ?? 0}</td><td>${fmtDate(it?.last)}</td><td>${it?.correct ? fmtDate(it.next) : "—"}</td></tr>`; }).join("")}</tbody>
       </table></div>
-      <p class="note">"İyi biliniyor" için en az 2 farklı günde ve 2 farklı oyun türünde doğru cevap gerekir. Bu sürümde tek harf oyunu olduğu için bu durum Aşama 4'teki yeni oyunlarla oluşmaya başlayacak.</p>
+      <p class="note">"İyi biliniyor" için en az 2 farklı günde ve 2 farklı oyun türünde doğru cevap gerekir.</p>
     </section>
 
     <section data-panel="5" hidden>
@@ -181,7 +187,7 @@ async function panel(root) {
 
     <section data-panel="3" hidden>
       <p>Yedek dosyası tüm ilerlemeyi içerir ve yalnızca sizin seçtiğiniz yere kaydedilir. iPhone'da "Dosyalar'a Kaydet"i seçin. Haftada bir yedek almanızı öneririm.</p>
-      <p>Son yedek: <b id="last-backup">${fmtDate(await db.get("lastBackupAt", null))}</b></p>
+      <p>Son yedek: <b id="last-backup">${fmtDate(lastBackupAt)}</b></p>
       <button class="btn primary" id="bk-save">Yedek al</button>
       <label class="btn file-btn">Yedekten geri yükle<input type="file" id="bk-file" accept="application/json,.json" hidden></label>
       <div id="bk-confirm" hidden class="confirm"></div>
@@ -200,6 +206,7 @@ async function panel(root) {
         <tr><td>İçerik doğrulama</td><td>${content.problems.length ? `<span class="warn">${content.problems.length} sorun</span><ul>${content.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "Sorun yok"}</td></tr>
         <tr><td>Uzman onayı bekleyen harf içeriği</td><td>${content.letters.filter((l) => l.review === "needs_native_review").length}/28</td></tr>
         <tr><td>Paketlenmiş ses dosyası</td><td>${audio.availableCount()}</td></tr>
+        <tr><td>Kelime, hikâye ve şarkı kayıtları (internetsiz)</td><td id="aud-state">${optAudio.length ? `${optReady}/${optAudio.length} cihazda hazır ${optReady < optAudio.length ? '<button class="btn" id="aud-dl">İnternetsiz kullanım için indir</button>' : ""}` : "Henüz kayıt yok: cihazın Arapça sesi kullanılıyor."}</td></tr>
         <tr><td>Bu oturumda eksik bulunan ses</td><td>${missing.length}${missing.length ? `<details><summary>Listeyi göster</summary><ul>${missing.map(([f, t]) => `<li><code>${esc(f)}</code> <span class="ar">${esc(t)}</span></li>`).join("")}</ul></details>` : ""}</td></tr>
         <tr><td>Cihazdaki Arapça yedek ses</td><td>${esc(audio.deviceVoiceName() || "Yok")}</td></tr>
         <tr><td>Çevrimdışı hazır</td><td>${navigator.serviceWorker?.controller ? "Evet" : "Hayır (ilk açılıştan sonra hazır olur)"}</td></tr>
@@ -310,10 +317,16 @@ async function panel(root) {
   $("#w-level").addEventListener("change", async (e) => { await db.set("vocabLevel", +e.target.value); await db.addEvent({ t: Date.now(), type: "level_set", level: +e.target.value }); $("#w-msg").textContent = "Seviye " + e.target.value + " olarak ayarlandı."; });
 
   const bkMsg = (m) => { $("#bk-msg").textContent = m; };
+  $("#bk-go")?.addEventListener("click", () => root.querySelector('[data-tab="3"]').click());
+  $("#aud-dl")?.addEventListener("click", async (e) => {
+    e.target.disabled = true;
+    const r = await downloadAudio(optAudio, (d, n) => { e.target.textContent = `İndiriliyor… ${d}/${n}`; });
+    $("#aud-state").textContent = `${await cachedCount(optAudio)}/${optAudio.length} cihazda hazır` + (r.failed ? ` (${r.failed} dosya indirilemedi; internet bağlantısını kontrol edip tekrar deneyin)` : "");
+  });
   $("#bk-save").addEventListener("click", async () => {
     const b = await makeBackup();
     const r = await shareBackupFile(b);
-    if (r !== "cancelled") { await db.set("lastBackupAt", Date.now()); $("#last-backup").textContent = fmtDate(Date.now()); bkMsg("Yedek hazırlandı: " + b.data.items.length + " kayıt, " + b.data.events.length + " olay."); }
+    if (r !== "cancelled") { await db.set("lastBackupAt", Date.now()); $("#last-backup").textContent = fmtDate(Date.now()); $("#bk-due")?.remove(); root.querySelector('[data-tab="3"]').textContent = "Yedek"; bkMsg("Yedek hazırlandı: " + b.data.items.length + " kayıt, " + b.data.events.length + " olay."); }
   });
   $("#bk-file").addEventListener("change", async (e) => {
     const f = e.target.files[0]; if (!f) return;

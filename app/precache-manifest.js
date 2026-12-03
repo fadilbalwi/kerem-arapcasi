@@ -1,6 +1,6 @@
 // Otomatik üretildi: node tools/build.mjs
 self.PRECACHE = {
- "version": "46556f05df55",
+ "version": "e39f6d0204c6",
  "files": [
   "./",
   "assets/fonts/baloo-bhaijaan-2-arabic-600-normal.woff2",
@@ -30,6 +30,7 @@ self.PRECACHE = {
   "js/core/family.js",
   "js/core/library.js",
   "js/core/melody.js",
+  "js/core/offline.js",
   "js/core/settings.js",
   "js/core/sfx.js",
   "js/core/vocab.js",

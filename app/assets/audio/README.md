@@ -23,3 +23,9 @@ Metinler `app/content/words/<kategori>.json` dosyalarında.
 - `cats/<kategori>.mp3`: kategori adı (`categories.json` içindeki `ar`)
 - `letters/<Lxx>-fatha|kasra|damma|sukun.mp3`: harekeli harf sesi
 Dosya yoksa cihazın Arapça sesi okur.
+
+## Paketleme (Aşama 8)
+- `letters/`, `lines/`, `menu/`, `games/`, `cats/`: küçük dosyalar; uygulama ilk açıldığında otomatik olarak önbelleğe alınır.
+- `words/`, `stories/`, `songs/`: büyük olabilir; ilk açılışa girmez. Ebeveyn paneli → İçerik → "İnternetsiz kullanım için indir" ile cihaza alınır. İnternet varken çalınan kayıt da kendiliğinden saklanır.
+- İndirilen kayıtlar uygulama güncellenince silinmez. Bir kaydı **aynı adla değiştirirseniz** cihazdaki eski kopya kalır; yeni kayda yeni ad verin veya uygulamayı silip yeniden kurun.
+- İlk açılış paketi 3 MB'ı geçerse `tools/build.mjs` hata verir.

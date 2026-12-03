@@ -41,9 +41,11 @@ function parse() {
 }
 
 let renderSeq = 0;
+let updateReady = false;
 async function render() {
   const { name, arg } = parse();
   const screen = ROUTES[name] || Home;
+  if (updateReady && started && screen === Home) { location.reload(); return; }
   const seq = ++renderSeq;
   if (typeof cleanup === "function") { try { cleanup(); } catch {} }
   cleanup = null;
@@ -76,6 +78,10 @@ async function render() {
 function registerSW() {
   if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
   navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service worker kaydedilemedi", e));
+  // Güncelleme: yeni sürüm etkinleşince sayfa eski ve yeni dosyaları karıştırmasın diye yeniden yüklenir.
+  // Oyunun veya hikâyenin ortasında değil, çocuk ana ekrana döndüğünde yapılır.
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) updateReady = true; });
 }
 
 async function boot() {

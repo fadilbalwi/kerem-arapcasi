@@ -458,3 +458,7 @@ svg { display: block; }
 .parent .kpi small { font-size: 12px; margin-inline-start: 4px; color: #5B6690; }
 .parent .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; margin: 6px 0 14px; font-size: 15px; }
 .parent .checks label { display: flex; align-items: center; gap: 6px; }
+
+/* ===== Aşama 8: bakım ===== */
+.warn-banner{background:#FFF4D6;border:2px solid #F5B400;border-radius:14px;padding:12px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#5A4300}
+.warn-banner p{margin:0;flex:1 1 220px}
