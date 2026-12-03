@@ -39,7 +39,7 @@ function show(cards) {
     ov.dataset.kind = c.kind;
     ov.innerHTML = `<div class="confetti" aria-hidden="true">${Array.from({ length: 24 }, (_, k) => `<i style="--k:${k}"></i>`).join("")}</div>
       <div class="reward-card">${pic}<div class="reward-name">${esc(c.name)}</div>
-      ${cards.length > 1 ? `<div class="reward-count">${i + 1} / ${cards.length}</div>` : ""}
+      ${cards.length > 1 ? `<div class="reward-count" dir="ltr">${i + 1} / ${cards.length}</div>` : ""}
       <button class="round-btn big primary reward-ok" aria-label="تمام">${ICONS.next}</button></div>`;
     sfx.win();
     const l = line(c.line);

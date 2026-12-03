@@ -38,8 +38,8 @@
    "tr": "Hikâyelerim",
    "icon": "book",
    "color": "#8C5CF2",
-   "status": "soon",
-   "phase": 6
+   "status": "active",
+   "route": "stories"
   },
   {
    "id": "songs",
@@ -48,8 +48,8 @@
    "tr": "Şarkılarım",
    "icon": "music",
    "color": "#F25C9A",
-   "status": "soon",
-   "phase": 6
+   "status": "active",
+   "route": "songs"
   },
   {
    "id": "letters",
@@ -78,8 +78,8 @@
    "tr": "Ailem",
    "icon": "family",
    "color": "#E5533D",
-   "status": "soon",
-   "phase": 6
+   "status": "active",
+   "route": "family"
   },
   {
    "id": "badges",

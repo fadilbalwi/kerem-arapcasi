@@ -9,7 +9,7 @@ Bu dosya projenin kalıcı planıdır. Her aşamanın sonunda güncellenir.
 | 3 | Eğitim sistemi (1.000 kelime, 10 seviye, seviye belirleme, harekeler, ders motoru) | **Tamamlandı** (3 Aralık 2026). Kelimeler Suriyeli kontrolcü onayı bekliyor (K4). |
 | 4 | 20 oyun (ortak oyun motoru) | **Tamamlandı** (3 Aralık 2026) |
 | 5 | Kerem'in dünyası (avatar, şehir, rozetler) | **Tamamlandı** (3 Aralık 2026). Avatar çizimi basit; Kerem'e özel çizim için referans bekleniyor. |
-| 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | Metinler hazır: 50 hikâye, 20 özgün şarkı (kontrol bekliyor). Ekranlar ve aile bölümü bekliyor. |
+| 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | **Tamamlandı** (3 Aralık 2026). Metinler Suriyeli kontrolü bekliyor. Sesler cihazın sesiyle; şarkıların insan sesiyle kaydı yok. |
 | 7 | Ebeveyn paneli | Kısmen. PIN, harf ve kelime istatistikleri, seviye ayarı, ayarlar, yedek hazır. |
 | 8 | İnternetsiz çalışma ve optimizasyon | Kısmen. Çevrimdışı çalışma ve yedekleme hazır ve test edildi. |
 | 9 | Son testler | Bekliyor. Otomatik test altyapısı hazır. |
@@ -224,6 +224,44 @@ Testler sırasında bulunan ve düzeltilen hata: Çocuk çok hızlı art arda do
 
 ---
 
+## 2e. Aşama 6 – Yapılanlar (3 Aralık 2026)
+
+- **قصصي:** 50 hikâye seviye sırasıyla.
+  - Sahne sahne okunur: emoji resim, metin, ileri/geri, "kendi kendine oku" düğmesi.
+  - Sonunda 2-3 resimli soru sorulur; dinlenen hikâye yıldızla işaretlenir.
+  - Kayıt dosyası varsa (`stories/<id>-<sahne>.mp3`) o çalınır.
+- **أغانيّ:** 20 özgün şarkı.
+  - Her satır önce okunur, sonra satırın melodisi Web Audio ile çalar. Satırlar karaoke gibi vurgulanır.
+  - Melodiler JSON'daki notalardan üretilir; ses dosyası gerekmez.
+  - **Sınır:** şarkıyı söyleyen bir insan sesi yok. Kayıt eklenirse kullanılabilecek şekilde adlandırıldı.
+- **عيلتي:**
+  - Ebeveyn panelinin "Aile" sekmesinden kişi eklenir: Kerem'in seslenişi (hazır seçenekler: بابا، ماما، تيتا…) ve fotoğraf.
+  - Fotoğraf 640 piksele küçültülür, JPEG'e çevrilir (konum bilgisi atılır) ve **yalnızca cihazdaki IndexedDB'de** saklanır.
+  - Silme işlemi onay ister.
+  - Çocuk ekranı: fotoğrafa dokununca "هاد بابا" der.
+  - İki oyun var: "وين…؟" (fotoğrafı bul) ve aile hafıza kartları.
+  - Yedek dosyası aile fotoğraflarını da içerir; panelde bu not var.
+- **Ses yöneticisi:** sesin bitmesini bekleyen `playWait` eklendi; hikâye ve şarkılarda kullanılıyor.
+- **Düzeltilen hata:** hızlı ekran geçişinde geç yüklenen ekran (ör. hikâye rafı) yeni ekranın üstüne yazabiliyordu. Artık her ekran kendi kabına çiziliyor. Regresyon testi eklendi.
+- Ana menüdeki 10 bölümün hepsi açık.
+
+### Aşama 6 test sonuçları
+- Birim testleri 39/39. Yeni testler nota frekanslarını, ayrıştırmayı ve 20 şarkının tüm notalarının çalınabilir olduğunu kontrol ediyor.
+- Kütüphane uçtan uca testi 23/23:
+  - Bir hikâye baştan sona okundu ve soruları cevaplandı; kaydı ve rozeti oluştu.
+  - Bir şarkı sonuna kadar çaldı; karaoke vurgusu doğru.
+  - Ebeveyn panelinden 3 aile üyesi eklendi; fotoğraf küçültüldü.
+  - Aile oyunları oynandı; onaylı silme çalıştı.
+  - **Hiçbir dış adrese istek gitmedi.**
+  - Hızlı ekran geçişi, taşma ve konsol hatası kontrolleri geçti.
+- Diğer uçtan uca testler: 35/35, 31/31, 25/25, 18/18.
+- **Gerçek iPhone'da test edilemeyenler:**
+  - iOS'ta cihaz sesinin bitiş olayının (onend) güvenilirliği; zaman aşımı yedeği var.
+  - Sessiz modda Web Audio melodisi: iPhone'un yan tuşu sessizdeyse melodi duyulmayabilir.
+  - Kameradan/galeriden fotoğraf seçimi ve HEIC dönüşümü.
+
+---
+
 ## 4. Hedef mimari (Aşama 3 ve sonrası)
 
 ```
@@ -308,3 +346,4 @@ tests/           birim ve uçtan uca testler
 - Aşama 3 tamamlandı (yukarıda 2b). Hikâye ve şarkı metinleri hazırlandı.
 - Aşama 4 tamamlandı (yukarıda 2c): 20 oyun ortak motorla çalışıyor.
 - Aşama 5 tamamlandı (yukarıda 2d): şehir, 40 rozet, 10 kupa, kıyafetler, kutlamalar.
+- Aşama 6 tamamlandı (yukarıda 2e): hikâyeler, şarkılar, aile bölümü.

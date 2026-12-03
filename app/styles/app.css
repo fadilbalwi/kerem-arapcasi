@@ -397,3 +397,49 @@ svg { display: block; }
   background: hsl(calc(var(--k) * 47), 85%, 60%); animation: fall calc(2.2s + var(--k) * .07s) linear calc(var(--k) * -.13s) infinite; }
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+
+/* Aşama 6: hikâyeler */
+.shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.book { position: relative; min-width: 0; border-radius: 22px; padding: 10px 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: hsl(var(--hue) 75% 92%); border: 3px solid hsl(var(--hue) 60% 78%); box-shadow: 0 5px 0 hsl(var(--hue) 50% 72%); }
+.book-cover { font-size: 56px; line-height: 1.2; }
+.book-title { font-weight: 800; font-size: 17px; line-height: 1.35; text-align: center; }
+.book-done { position: absolute; top: 6px; inset-inline-start: 6px; width: 28px; height: 28px; }
+.reader { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.reader > .game { width: 100%; }
+.scene-pic { font-size: clamp(80px, 26vw, 130px); line-height: 1.25; text-align: center; letter-spacing: 4px; }
+.scene-text { width: 100%; background: var(--surface); border: 3px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; font-size: 26px; line-height: 1.7; text-align: center; box-shadow: 0 5px 0 var(--line); }
+.round-btn[disabled] { opacity: .35; }
+.q-text { font-weight: 800; font-size: 24px; text-align: center; line-height: 1.5; }
+
+/* Şarkılar */
+.song-list { display: flex; flex-direction: column; gap: 10px; }
+.song-card { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 3px solid var(--line); border-radius: 22px; padding: 8px 14px; box-shadow: 0 4px 0 var(--line); text-align: start; }
+.song-pic { font-size: 40px; }
+.song-title { flex: 1; font-weight: 800; font-size: 21px; }
+.song-play { width: 40px; height: 40px; color: #F25C9A; }
+.karaoke { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.k-pic { font-size: 84px; line-height: 1.2; }
+.k-lines { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.k-lines li { display: flex; align-items: center; gap: 10px; border-radius: 18px; padding: 8px 12px; background: var(--surface); border: 2px solid var(--line); font-size: 22px; line-height: 1.5; transition: transform .2s; }
+.k-lines li.now { border-color: #F25C9A; background: #FFE9F2; transform: scale(1.03); font-weight: 800; }
+.k-lines li.done { opacity: .6; }
+.k-emo { font-size: 30px; }
+
+/* Aile */
+.fam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fam-card { background: var(--surface); border: 3px solid var(--line); border-radius: 24px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 5px 0 var(--line); min-width: 0; }
+.fam-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+.fam-card span { font-weight: 800; font-size: 24px; }
+.fam-card.pressed { animation: pop .35s; }
+.fam-games { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.opt-img { padding: 6px; overflow: hidden; }
+.opt-img img, .mem-face img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; }
+.mem-face img { border-radius: 18px; }
+.parent .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.parent .chip { font-family: var(--f-ui); font-size: 18px; padding: 4px 12px; border-radius: 999px; border: 1px solid #C9D3E6; background: #fff; }
+.parent .fam-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #E3E8F2; }
+.parent .fam-row img, .parent .fam-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; }
+.parent .fam-row .ar { flex: 1; font-size: 22px; }
+.parent input[type="text"], .parent #fam-call { font-size: 18px; padding: 6px 10px; border: 1px solid #C9D3E6; border-radius: 10px; }
+.view { display: contents; }

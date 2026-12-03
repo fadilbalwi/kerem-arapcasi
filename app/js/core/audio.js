@@ -6,6 +6,7 @@ let available = new Set();      // content/audio-index.json içindeki mevcut dos
 const missing = new Map();      // dosya yolu -> metin
 let current = null;
 let arVoice = null;
+let lastUtterance = null;
 
 function pickVoice() {
   if (!("speechSynthesis" in window)) return;
@@ -37,10 +38,25 @@ export const audio = {
     if (clip.file) missing.set(clip.file, clip.text || "");
     return Promise.resolve(this.speak(clip.text, rate));
   },
+  /** Sesi çalar ve bitmesini bekler (hikâye ve şarkılar için). Bitiş olayı gelmezse metin uzunluğuna göre zaman aşımı. */
+  playWait(clip, opts = {}) {
+    const rate = (settings.get().voiceRate || 1) * (opts.slow ? 0.7 : 1);
+    const guess = 900 + ((clip.text || "").length * 110) / rate;
+    return new Promise((resolve) => {
+      let done = false; const fin = () => { if (!done) { done = true; clearTimeout(t); resolve(); } };
+      const t = setTimeout(fin, Math.min(guess, 20000));
+      this.play(clip, opts).then((how) => {
+        if (how === "file" && current) { current.addEventListener("ended", fin, { once: true }); current.addEventListener("pause", fin, { once: true }); }
+        else if (how === "device" && lastUtterance) lastUtterance.onend = fin;
+        else if (how === "none") setTimeout(fin, Math.min(guess, 2500));
+      });
+    });
+  },
   speak(text, rate = 1) {
     if (!text || !arVoice) return "none";
     try {
       const u = new SpeechSynthesisUtterance(text);
+      lastUtterance = u;
       u.voice = arVoice; u.lang = arVoice.lang; u.rate = 0.8 * rate;
       speechSynthesis.cancel(); speechSynthesis.speak(u);
       return "device";

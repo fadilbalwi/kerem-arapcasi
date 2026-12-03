@@ -31,14 +31,15 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
     await page.waitForSelector(".menu-grid");
     const tiles = await page.$$eval(".menu-tile", (els) => els.map((e) => ({ id: e.dataset.id, soon: e.classList.contains("is-soon") })));
     check("Ana menüde 10 bölüm", tiles.length === 10, tiles.map((t) => t.id).join(","));
-    check("Açık bölümler: yolculuk, şehir, oyunlar, harfler, kelimeler, başarılar, tekrar", tiles.filter((t) => !t.soon).map((t) => t.id).sort().join() === "badges,city,games,journey,letters,review,words");
+    check("Ana menüde 10 bölümün hepsi açık", tiles.every((t) => !t.soon));
     const fontsOk = await page.evaluate(async () => (await document.fonts.load('700 40px "Noto Naskh Arabic"', "ب")).length > 0 && (await document.fonts.load('800 20px "Baloo Bhaijaan 2"', "ب")).length > 0);
     check("Arapça yazı tipleri yerel dosyadan yüklendi", fontsOk);
 
-    // Kilitli bölüm: çocuğa "قريباً" der, ekran değişmez
+    // Menü bölümü açılıyor ve geri dönülüyor
     await tap('.menu-tile[data-id="stories"]');
-    await page.waitForSelector(".bubble:not([hidden])");
-    check("Kilitli bölüm 'قريباً' diyor", (await page.textContent(".bubble span")).includes("قريباً") && (await page.evaluate(() => location.hash)) !== "#stories");
+    await page.waitForFunction(() => location.hash === "#stories");
+    check("Menüden hikâyeler açılıyor", true);
+    await page.evaluate(() => (location.hash = "home")); await page.waitForSelector(".menu-grid");
 
     // Harfler
     await tap('.menu-tile[data-id="letters"]');

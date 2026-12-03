@@ -51,7 +51,7 @@ export function runQuiz(el, questions, { game, skill = "listening", record = tru
     const rec = record && Q.record !== false;
     const sk = Q.skill || skill;
     optsEl.className = `options quiz-opts opt-${Q.options.length}`;
-    optsEl.innerHTML = (Q.keepOrder ? Q.options : shuffle(Q.options)).map((o) => `<button class="opt opt-${o.style || "pic"}" data-key="${esc(o.key)}" aria-label="${esc(o.label)}">${esc(o.pic)}</button>`).join("");
+    optsEl.innerHTML = (Q.keepOrder ? Q.options : shuffle(Q.options)).map((o) => `<button class="opt opt-${o.style || "pic"}" data-key="${esc(o.key)}" aria-label="${esc(o.label)}">${o.style === "img" ? `<img src="${esc(o.pic)}" alt="">` : esc(o.pic)}</button>`).join("");
     let wrongs = 0, locked = false;
     optsEl.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => {
       if (locked || !alive) return;

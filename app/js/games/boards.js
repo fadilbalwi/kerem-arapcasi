@@ -21,22 +21,23 @@ function shell(el, title = "") {
 const wiggle = (b) => { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); sfx.gentle(); };
 
 /** Hafıza kartları: aynı resmin iki kartını bul. Kayıt: eşleşen kelimeler "görüldü" sayılır. */
-export function memory(el, ctx, { onDone }) {
+export function memory(el, ctx, { onDone, items }) {
   const pairs = ctx.nOpt === 2 ? 3 : ctx.nOpt === 3 ? 4 : 6;
-  const ws = distractors(EMPTY, [shuffle(ctx.pool)], pairs);
+  // items verilirse (aile fotoğrafları) onlar kullanılır: { id, img, clip }
+  const ws = items ? items.slice(0, Math.max(2, Math.min(items.length, pairs + 1))) : distractors(EMPTY, [shuffle(ctx.pool)], pairs);
   const cards = shuffle([...ws, ...ws].map((w, i) => ({ w, i })));
   const { game, area, av } = shell(el);
-  area.innerHTML = `<div class="mem mem-${cards.length}">${cards.map((c) => `<button class="mem-card" data-id="${esc(c.w.id)}" aria-label="بطاقة"><span class="mem-face">${esc(c.w.emoji)}</span><span class="mem-back">${ICONS.star}</span></button>`).join("")}</div>`;
+  area.innerHTML = `<div class="mem mem-${cards.length}">${cards.map((c) => `<button class="mem-card" data-id="${esc(c.w.id)}" aria-label="بطاقة"><span class="mem-face">${c.w.img ? `<img src="${esc(c.w.img)}" alt="">` : esc(c.w.emoji)}</span><span class="mem-back">${ICONS.star}</span></button>`).join("")}</div>`;
   let open = [], found = 0, busy = false, t;
   area.querySelectorAll(".mem-card").forEach((b) => b.addEventListener("click", () => {
     if (busy || b.classList.contains("up")) return;
     b.classList.add("up"); open.push(b); sfx.tap();
-    const w = ws.find((x) => x.id === b.dataset.id); audio.play(wordClip(w));
+    const w = ws.find((x) => x.id === b.dataset.id); audio.play(w.clip || wordClip(w));
     if (open.length < 2) return;
     const [a, c] = open; open = [];
     if (a.dataset.id === c.dataset.id) {
       a.classList.add("ok"); c.classList.add("ok"); found++; sfx.correct();
-      progress.seen("word:" + w.id, "word");
+      if (!items) progress.seen("word:" + w.id, "word");
       game.dataset.found = found;
       if (found === ws.length) { av.praise(); game.dataset.done = "1"; t = setTimeout(() => onDone({ score: found, total: found }), 1200); }
     } else { busy = true; t = setTimeout(() => { a.classList.remove("up"); c.classList.remove("up"); busy = false; }, 1000); }

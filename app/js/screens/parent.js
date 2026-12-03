@@ -9,6 +9,7 @@ import { vocab, wordsOfLevel, wordsOfCat } from "../core/vocab.js";
 import { levelStats, dueWords } from "../engines/lesson.js";
 import { makeBackup, shareBackupFile, validateBackup, restoreBackup } from "../core/backup.js";
 import { esc, go } from "../ui/dom.js";
+import { family, resizePhoto, CALL_SUGGESTIONS } from "../core/family.js";
 
 async function hashPin(pin, salt) {
   const data = new TextEncoder().encode(salt + ":" + pin);
@@ -90,7 +91,7 @@ async function panel(root) {
   root.innerHTML = `<div class="parent">
     <header class="parent-head"><h1>Ebeveyn paneli</h1><button class="btn" id="p-exit">Çocuk ekranına dön</button></header>
     <nav class="tabs" role="tablist">
-      ${[["Özet", 0], ["Harfler", 1], ["Kelimeler", 5], ["Ayarlar", 2], ["Yedek", 3], ["İçerik", 4]].map(([t, i]) => `<button role="tab" data-tab="${i}" aria-selected="${i === 0}">${t}</button>`).join("")}
+      ${[["Özet", 0], ["Harfler", 1], ["Kelimeler", 5], ["Aile", 6], ["Ayarlar", 2], ["Yedek", 3], ["İçerik", 4]].map(([t, i]) => `<button role="tab" data-tab="${i}" aria-selected="${i === 0}">${t}</button>`).join("")}
     </nav>
 
     <section data-panel="0">
@@ -136,6 +137,17 @@ async function panel(root) {
           return `<tr><td>${esc(c.emoji)} ${esc(c.tr)}</td><td>${ws.filter((w) => wordItems.get("word:" + w.id)?.correct > 0).length}/${ws.length}</td><td>${dueWords(ws, wordItems, now, 999).length}</td></tr>`; }).join("")}</tbody></table></div>
       <p class="note">Seviye, o seviyedeki kelimelerin tamamı derste çalışılıp %80'i en az bir kez doğru bilinince otomatik ilerler. Resmi (emojisi) olmayan kelimeler kartta öğretilir ama resimli sorulara girmez.</p>
       <p class="status" id="w-msg" role="status"></p>
+    </section>
+
+    <section data-panel="6" hidden>
+      <p>Aile üyelerini ve fotoğraflarını ekleyin. Fotoğraflar <b>yalnızca bu iPhone'da</b> saklanır, internete gönderilmez. Konum bilgisi silinir ve fotoğraf küçültülür. Yedek dosyası aile fotoğraflarını da içerir; dosyayı güvenli bir yerde saklayın.</p>
+      <div class="fam-admin" id="fam-list"></div>
+      <h2>Yeni kişi</h2>
+      <label class="row">Kerem ona nasıl sesleniyor? (Arapça)<input id="fam-call" dir="rtl" lang="ar" maxlength="30" placeholder="بابا"></label>
+      <div class="chips">${CALL_SUGGESTIONS.map((c) => `<button class="chip" data-call="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+      <label class="btn file-btn">Fotoğraf seç<input type="file" id="fam-photo" accept="image/*" hidden></label> <span id="fam-prev"></span>
+      <button class="btn primary" id="fam-add">Ekle</button>
+      <p class="status" id="fam-msg" role="status"></p>
     </section>
 
     <section data-panel="2" hidden>
@@ -189,6 +201,29 @@ async function panel(root) {
   $("#set-sfx").addEventListener("change", (e) => settings.update({ sfx: e.target.checked }).then(() => saved()));
   $("#set-motion").addEventListener("change", (e) => settings.update({ reduceMotion: e.target.checked }).then(() => saved()));
   $("#set-pin").addEventListener("click", async () => { await db.del("parentPin"); unlockedUntil = 0; pinScreen(root, null); });
+
+  // Aile
+  let famPhoto = null;
+  const famList = async () => {
+    const l = await family.list();
+    $("#fam-list").innerHTML = l.length ? l.map((m) => `<div class="fam-row"><img src="${esc(m.photo)}" alt=""><span class="ar">${esc(m.call)}</span><button class="btn danger" data-del="${esc(m.id)}">Sil</button></div>`).join("") : "<p>Henüz kimse eklenmedi.</p>";
+    $("#fam-list").querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {
+      if (b.dataset.sure) { await family.remove(b.dataset.del); famList(); } else { b.dataset.sure = "1"; b.textContent = "Emin misiniz? Silmek için tekrar dokunun"; }
+    }));
+  };
+  famList();
+  root.querySelectorAll("[data-call]").forEach((c) => c.addEventListener("click", () => { $("#fam-call").value = c.dataset.call; }));
+  $("#fam-photo").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try { famPhoto = await resizePhoto(f); $("#fam-prev").innerHTML = `<img class="fam-thumb" src="${famPhoto}" alt="">`; } catch { $("#fam-msg").textContent = "Fotoğraf okunamadı."; }
+  });
+  $("#fam-add").addEventListener("click", async () => {
+    const call = $("#fam-call").value.trim();
+    if (!call || !famPhoto) { $("#fam-msg").textContent = "Lütfen hem seslenişi hem fotoğrafı girin."; return; }
+    await family.add({ call, photo: famPhoto }); famPhoto = null; $("#fam-call").value = ""; $("#fam-prev").innerHTML = ""; e_reset();
+    $("#fam-msg").textContent = call + " eklendi."; famList();
+  });
+  const e_reset = () => { $("#fam-photo").value = ""; };
 
   $("#w-place").addEventListener("click", () => go("placement"));
   $("#w-level").addEventListener("change", async (e) => { await db.set("vocabLevel", +e.target.value); await db.addEvent({ t: Date.now(), type: "level_set", level: +e.target.value }); $("#w-msg").textContent = "Seviye " + e.target.value + " olarak ayarlandı."; });

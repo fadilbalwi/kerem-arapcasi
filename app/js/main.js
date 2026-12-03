@@ -21,12 +21,15 @@ import * as Placement from "./screens/placement.js";
 import * as Play from "./screens/play.js";
 import * as City from "./screens/city.js";
 import * as Badges from "./screens/badges.js";
+import * as Stories from "./screens/stories.js";
+import * as Songs from "./screens/songs.js";
+import * as Family from "./screens/family.js";
 import { world, loadWorld } from "./core/world.js";
 import { setOutfit } from "./ui/avatar.js";
 import { vocab, loadVocab } from "./core/vocab.js";
 
 const ROUTES = { home: Home, letters: Letters, letter: Letter, games: Games, hunt: Hunt, trace: Trace, parent: Parent,
-  journey: Journey, lesson: Lesson, words: Words, review: Review, placement: Placement, play: Play, city: City, badges: Badges };
+  journey: Journey, lesson: Lesson, words: Words, review: Review, placement: Placement, play: Play, city: City, badges: Badges, stories: Stories, songs: Songs, family: Family };
 const root = document.getElementById("app");
 let cleanup = null;
 let started = false;
@@ -37,27 +40,37 @@ function parse() {
   return i < 0 ? { name: h, arg: "" } : { name: h.slice(0, i), arg: h.slice(i + 1) };
 }
 
+let renderSeq = 0;
 async function render() {
   const { name, arg } = parse();
   const screen = ROUTES[name] || Home;
+  const seq = ++renderSeq;
   if (typeof cleanup === "function") { try { cleanup(); } catch {} }
-  root.innerHTML = "";
+  cleanup = null;
+  // Her ekran kendi kabına çizilir. Kullanıcı bu arada başka ekrana geçerse geç biten
+  // (ör. dosya yükleyen) ekran, belgeden ayrılmış kaba yazar ve yeni ekranı bozmaz.
+  const view = document.createElement("div");
+  view.className = "view";
+  root.replaceChildren(view);
   root.className = "screen screen-" + name;
   if (!started && name !== "parent") {
-    cleanup = Splash.render(root, { onStart: () => { started = true; render(); } });
+    cleanup = Splash.render(view, { onStart: () => { started = true; render(); } });
     return;
   }
+  let c;
   try {
-    cleanup = await screen.render(root, { arg });
+    c = await screen.render(view, { arg });
   } catch (e) {
     console.error(e);
-    root.innerHTML = `<div class="error-box"><p>حدث خطأ صغير</p><button class="big-btn" onclick="location.hash='home'">🏠</button></div>`;
+    if (seq === renderSeq) view.innerHTML = `<div class="error-box"><p>حدث خطأ صغير</p><button class="big-btn" onclick="location.hash='home'">🏠</button></div>`;
   }
+  if (seq !== renderSeq) { if (typeof c === "function") { try { c(); } catch {} } return; }
+  cleanup = c;
   // Ortak ikonlar ve geri tuşu
-  root.querySelectorAll(".i-back").forEach((el) => (el.outerHTML = ICONS.back));
-  root.querySelectorAll(".i-speaker").forEach((el) => (el.outerHTML = ICONS.speaker));
-  root.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => (location.hash = b.dataset.back)));
-  root.scrollTop = 0; window.scrollTo(0, 0);
+  view.querySelectorAll(".i-back").forEach((el) => (el.outerHTML = ICONS.back));
+  view.querySelectorAll(".i-speaker").forEach((el) => (el.outerHTML = ICONS.speaker));
+  view.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => (location.hash = b.dataset.back)));
+  window.scrollTo(0, 0);
 }
 
 function registerSW() {
