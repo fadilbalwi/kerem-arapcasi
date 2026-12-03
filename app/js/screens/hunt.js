@@ -7,6 +7,7 @@ import { priority } from "../engines/srs.js";
 import { ICONS } from "../ui/icons.js";
 import { mountAvatar } from "../ui/avatar.js";
 import { esc, go, header } from "../ui/dom.js";
+import { celebrateRewards } from "../ui/rewards.js";
 
 const ROUND = 8;
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -91,6 +92,7 @@ export async function render(root) {
         <button class="round-btn big" id="home" aria-label="البيت">${ICONS.city}</button>
       </div></div>`;
     mountAvatar(game.querySelector("#end-av")).say("round_done");
+    setTimeout(() => celebrateRewards().catch((e) => console.warn(e)), 1800);
     game.querySelector("#again").addEventListener("click", () => window.dispatchEvent(new HashChangeEvent("hashchange")));
     game.querySelector("#home").addEventListener("click", () => go("home"));
   }

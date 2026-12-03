@@ -19,10 +19,14 @@ import * as Words from "./screens/words.js";
 import * as Review from "./screens/review.js";
 import * as Placement from "./screens/placement.js";
 import * as Play from "./screens/play.js";
+import * as City from "./screens/city.js";
+import * as Badges from "./screens/badges.js";
+import { world, loadWorld } from "./core/world.js";
+import { setOutfit } from "./ui/avatar.js";
 import { vocab, loadVocab } from "./core/vocab.js";
 
 const ROUTES = { home: Home, letters: Letters, letter: Letter, games: Games, hunt: Hunt, trace: Trace, parent: Parent,
-  journey: Journey, lesson: Lesson, words: Words, review: Review, placement: Placement, play: Play };
+  journey: Journey, lesson: Lesson, words: Words, review: Review, placement: Placement, play: Play, city: City, badges: Badges };
 const root = document.getElementById("app");
 let cleanup = null;
 let started = false;
@@ -63,7 +67,9 @@ function registerSW() {
 
 async function boot() {
   await settings.load();
-  await Promise.all([loadContent(), loadVocab()]);
+  await Promise.all([loadContent(), loadVocab(), loadWorld()]);
+  const outfitId = await db.get("outfit", "blue");
+  setOutfit(world.outfits.find((o) => o.id === outfitId));
   await audio.init();
   requestPersistence();
   registerSW();
@@ -77,5 +83,5 @@ async function boot() {
 }
 
 // Testler ve hata ayıklama için (kişisel veri içermez).
-window.__kerem = { CONFIG, db, content, vocab, progress, audio, settings };
+window.__kerem = { CONFIG, db, content, vocab, world, progress, audio, settings };
 boot();

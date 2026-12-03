@@ -1,0 +1,556 @@
+{
+ "_note": "Kerem'in dünyası: 20 yapı (kategori başına), 40 rozet, 10 kupa, kıyafetler. Rozetler yalnızca gerçek kullanım verisinden hesaplanır. Yapı aşaması: 1 = kategoride 3 kelime doğru, 2 = %40, 3 = %80.",
+ "stages": [
+  3,
+  0.4,
+  0.8
+ ],
+ "buildings": [
+  {
+   "cat": "family",
+   "ar": "بيت جدو",
+   "emoji": "🏡"
+  },
+  {
+   "cat": "body",
+   "ar": "المستشفى",
+   "emoji": "🏥"
+  },
+  {
+   "cat": "animals",
+   "ar": "حديقة الحيوانات",
+   "emoji": "🦒"
+  },
+  {
+   "cat": "fruitveg",
+   "ar": "المزرعة",
+   "emoji": "🚜"
+  },
+  {
+   "cat": "food",
+   "ar": "السوق",
+   "emoji": "🏪"
+  },
+  {
+   "cat": "colors",
+   "ar": "بيت الألوان",
+   "emoji": "🎨"
+  },
+  {
+   "cat": "numbers",
+   "ar": "الملعب",
+   "emoji": "🏟️"
+  },
+  {
+   "cat": "home",
+   "ar": "بيتي",
+   "emoji": "🏠"
+  },
+  {
+   "cat": "clothes",
+   "ar": "محل التياب",
+   "emoji": "🏬"
+  },
+  {
+   "cat": "transport",
+   "ar": "المطار",
+   "emoji": "🛫"
+  },
+  {
+   "cat": "toys",
+   "ar": "مدينة الملاهي",
+   "emoji": "🎡"
+  },
+  {
+   "cat": "nature",
+   "ar": "الجنينة",
+   "emoji": "🌳"
+  },
+  {
+   "cat": "verbs",
+   "ar": "المسبح",
+   "emoji": "🏊"
+  },
+  {
+   "cat": "feelings",
+   "ar": "المسرح",
+   "emoji": "🎭"
+  },
+  {
+   "cat": "jobs",
+   "ar": "مركز الإطفاء",
+   "emoji": "🚒"
+  },
+  {
+   "cat": "school",
+   "ar": "المدرسة",
+   "emoji": "🏫"
+  },
+  {
+   "cat": "city",
+   "ar": "ساحة المدينة",
+   "emoji": "⛲"
+  },
+  {
+   "cat": "time",
+   "ar": "برج الساعة",
+   "emoji": "🕰️"
+  },
+  {
+   "cat": "adjectives",
+   "ar": "البرج العالي",
+   "emoji": "🗼"
+  },
+  {
+   "cat": "talk",
+   "ar": "البريد",
+   "emoji": "📮"
+  }
+ ],
+ "badges": [
+  {
+   "id": "letter_1",
+   "ar": "أول حرف",
+   "emoji": "🔤",
+   "stat": "lettersSeen",
+   "min": 1,
+   "tr": "İlk harfi gördü"
+  },
+  {
+   "id": "letter_10",
+   "ar": "عشر حروف",
+   "emoji": "🔟",
+   "stat": "lettersSeen",
+   "min": 10,
+   "tr": "10 harf gördü"
+  },
+  {
+   "id": "letter_28",
+   "ar": "كل الحروف",
+   "emoji": "🌟",
+   "stat": "lettersSeen",
+   "min": 28,
+   "tr": "28 harfin hepsini gördü"
+  },
+  {
+   "id": "letter_ok_10",
+   "ar": "بيعرف ١٠ حروف",
+   "emoji": "🅰️",
+   "stat": "lettersKnown",
+   "min": 10,
+   "tr": "10 harfi doğru bildi"
+  },
+  {
+   "id": "letter_ok_28",
+   "ar": "بيعرف كل الحروف",
+   "emoji": "🏅",
+   "stat": "lettersKnown",
+   "min": 28,
+   "tr": "28 harfin hepsini doğru bildi"
+  },
+  {
+   "id": "letter_good_10",
+   "ar": "شاطر بالحروف",
+   "emoji": "⭐",
+   "stat": "lettersGood",
+   "min": 10,
+   "tr": "10 harf iyi biliniyor"
+  },
+  {
+   "id": "letter_good_28",
+   "ar": "بطل الحروف",
+   "emoji": "🦸",
+   "stat": "lettersGood",
+   "min": 28,
+   "tr": "28 harf iyi biliniyor"
+  },
+  {
+   "id": "words_1",
+   "ar": "أول كلمة",
+   "emoji": "🐣",
+   "stat": "wordsLearned",
+   "min": 1,
+   "tr": "1 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_10",
+   "ar": "عشر كلمات",
+   "emoji": "🌱",
+   "stat": "wordsLearned",
+   "min": 10,
+   "tr": "10 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_25",
+   "ar": "٢٥ كلمة",
+   "emoji": "🌿",
+   "stat": "wordsLearned",
+   "min": 25,
+   "tr": "25 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_50",
+   "ar": "٥٠ كلمة",
+   "emoji": "🍀",
+   "stat": "wordsLearned",
+   "min": 50,
+   "tr": "50 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_100",
+   "ar": "مية كلمة",
+   "emoji": "🌳",
+   "stat": "wordsLearned",
+   "min": 100,
+   "tr": "100 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_200",
+   "ar": "٢٠٠ كلمة",
+   "emoji": "🌻",
+   "stat": "wordsLearned",
+   "min": 200,
+   "tr": "200 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_300",
+   "ar": "٣٠٠ كلمة",
+   "emoji": "🌈",
+   "stat": "wordsLearned",
+   "min": 300,
+   "tr": "300 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_500",
+   "ar": "٥٠٠ كلمة",
+   "emoji": "🚀",
+   "stat": "wordsLearned",
+   "min": 500,
+   "tr": "500 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_750",
+   "ar": "٧٥٠ كلمة",
+   "emoji": "🪐",
+   "stat": "wordsLearned",
+   "min": 750,
+   "tr": "750 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_1000",
+   "ar": "ألف كلمة",
+   "emoji": "👑",
+   "stat": "wordsLearned",
+   "min": 1000,
+   "tr": "1000 kelime öğrendi (resimli kelimede doğru cevap, kart kelimesinde kartı gördü)"
+  },
+  {
+   "id": "words_good_50",
+   "ar": "٥٠ كلمة منيحة",
+   "emoji": "💪",
+   "stat": "wordsGood",
+   "min": 50,
+   "tr": "50 kelime iyi biliniyor"
+  },
+  {
+   "id": "words_good_200",
+   "ar": "٢٠٠ كلمة منيحة",
+   "emoji": "🧠",
+   "stat": "wordsGood",
+   "min": 200,
+   "tr": "200 kelime iyi biliniyor"
+  },
+  {
+   "id": "lesson_1",
+   "ar": "أول درس",
+   "emoji": "📗",
+   "stat": "lessons",
+   "min": 1,
+   "tr": "İlk dersi bitirdi"
+  },
+  {
+   "id": "lesson_10",
+   "ar": "عشر دروس",
+   "emoji": "📚",
+   "stat": "lessons",
+   "min": 10,
+   "tr": "10 ders bitirdi"
+  },
+  {
+   "id": "lesson_50",
+   "ar": "٥٠ درس",
+   "emoji": "🎓",
+   "stat": "lessons",
+   "min": 50,
+   "tr": "50 ders bitirdi"
+  },
+  {
+   "id": "game_1",
+   "ar": "أول لعبة",
+   "emoji": "🎮",
+   "stat": "games",
+   "min": 1,
+   "tr": "İlk oyunu bitirdi"
+  },
+  {
+   "id": "game_10",
+   "ar": "عشر ألعاب",
+   "emoji": "🕹️",
+   "stat": "games",
+   "min": 10,
+   "tr": "10 oyun bitirdi"
+  },
+  {
+   "id": "game_50",
+   "ar": "٥٠ لعبة",
+   "emoji": "🎯",
+   "stat": "games",
+   "min": 50,
+   "tr": "50 oyun bitirdi"
+  },
+  {
+   "id": "game_100",
+   "ar": "مية لعبة",
+   "emoji": "🏆",
+   "stat": "games",
+   "min": 100,
+   "tr": "100 oyun bitirdi"
+  },
+  {
+   "id": "kinds_5",
+   "ar": "جرّب ٥ ألعاب",
+   "emoji": "🧩",
+   "stat": "gameKinds",
+   "min": 5,
+   "tr": "5 farklı oyun oynadı"
+  },
+  {
+   "id": "kinds_10",
+   "ar": "جرّب ١٠ ألعاب",
+   "emoji": "🎲",
+   "stat": "gameKinds",
+   "min": 10,
+   "tr": "10 farklı oyun oynadı"
+  },
+  {
+   "id": "kinds_20",
+   "ar": "جرّب كل الألعاب",
+   "emoji": "🎪",
+   "stat": "gameKinds",
+   "min": 20,
+   "tr": "20 oyunun hepsini oynadı"
+  },
+  {
+   "id": "days_3",
+   "ar": "تلات أيام",
+   "emoji": "📅",
+   "stat": "activeDays",
+   "min": 3,
+   "tr": "3 farklı gün çalıştı"
+  },
+  {
+   "id": "days_7",
+   "ar": "أسبوع كامل",
+   "emoji": "🗓️",
+   "stat": "activeDays",
+   "min": 7,
+   "tr": "7 farklı gün çalıştı"
+  },
+  {
+   "id": "days_30",
+   "ar": "شهر كامل",
+   "emoji": "🌙",
+   "stat": "activeDays",
+   "min": 30,
+   "tr": "30 farklı gün çalıştı"
+  },
+  {
+   "id": "review_1",
+   "ar": "أول مراجعة",
+   "emoji": "🔁",
+   "stat": "reviews",
+   "min": 1,
+   "tr": "İlk tekrarı yaptı"
+  },
+  {
+   "id": "review_10",
+   "ar": "عشر مراجعات",
+   "emoji": "♻️",
+   "stat": "reviews",
+   "min": 10,
+   "tr": "10 tekrar yaptı"
+  },
+  {
+   "id": "trace_1",
+   "ar": "أول رسمة",
+   "emoji": "✏️",
+   "stat": "traces",
+   "min": 1,
+   "tr": "İlk harfi çizdi"
+  },
+  {
+   "id": "trace_20",
+   "ar": "رسّام الحروف",
+   "emoji": "🖍️",
+   "stat": "traces",
+   "min": 20,
+   "tr": "20 harf çizdi"
+  },
+  {
+   "id": "build_1",
+   "ar": "أول بناية",
+   "emoji": "🏗️",
+   "stat": "buildings",
+   "min": 1,
+   "tr": "Şehirde ilk yapı açıldı"
+  },
+  {
+   "id": "build_10",
+   "ar": "عشر بنايات",
+   "emoji": "🏙️",
+   "stat": "buildings",
+   "min": 10,
+   "tr": "Şehirde 10 yapı açıldı"
+  },
+  {
+   "id": "story_1",
+   "ar": "أول قصة",
+   "emoji": "📖",
+   "stat": "stories",
+   "min": 1,
+   "tr": "İlk hikâyeyi dinledi"
+  },
+  {
+   "id": "song_1",
+   "ar": "أول غنية",
+   "emoji": "🎵",
+   "stat": "songs",
+   "min": 1,
+   "tr": "İlk şarkıyı dinledi"
+  }
+ ],
+ "trophies": [
+  {
+   "level": 1,
+   "ar": "كاس المستوى 1",
+   "tr": "1. seviye tamamlandı"
+  },
+  {
+   "level": 2,
+   "ar": "كاس المستوى 2",
+   "tr": "2. seviye tamamlandı"
+  },
+  {
+   "level": 3,
+   "ar": "كاس المستوى 3",
+   "tr": "3. seviye tamamlandı"
+  },
+  {
+   "level": 4,
+   "ar": "كاس المستوى 4",
+   "tr": "4. seviye tamamlandı"
+  },
+  {
+   "level": 5,
+   "ar": "كاس المستوى 5",
+   "tr": "5. seviye tamamlandı"
+  },
+  {
+   "level": 6,
+   "ar": "كاس المستوى 6",
+   "tr": "6. seviye tamamlandı"
+  },
+  {
+   "level": 7,
+   "ar": "كاس المستوى 7",
+   "tr": "7. seviye tamamlandı"
+  },
+  {
+   "level": 8,
+   "ar": "كاس المستوى 8",
+   "tr": "8. seviye tamamlandı"
+  },
+  {
+   "level": 9,
+   "ar": "كاس المستوى 9",
+   "tr": "9. seviye tamamlandı"
+  },
+  {
+   "level": 10,
+   "ar": "كاس المستوى 10",
+   "tr": "10. seviye tamamlandı"
+  }
+ ],
+ "outfits": [
+  {
+   "id": "blue",
+   "ar": "كنزة زرقا",
+   "shirt": "#3D8BFF",
+   "hat": null,
+   "stars": 0
+  },
+  {
+   "id": "red",
+   "ar": "كنزة حمرا",
+   "shirt": "#FF6B4A",
+   "hat": null,
+   "stars": 10
+  },
+  {
+   "id": "green",
+   "ar": "كنزة خضرا",
+   "shirt": "#22A96B",
+   "hat": null,
+   "stars": 25
+  },
+  {
+   "id": "cap",
+   "ar": "طاقية",
+   "shirt": "#3D8BFF",
+   "hat": "cap",
+   "stars": 50
+  },
+  {
+   "id": "party",
+   "ar": "طاقية العيد",
+   "shirt": "#8C5CF2",
+   "hat": "party",
+   "stars": 100
+  },
+  {
+   "id": "chef",
+   "ar": "طاقية الطبّاخ",
+   "shirt": "#FFFFFF",
+   "hat": "chef",
+   "stars": 200
+  },
+  {
+   "id": "fire",
+   "ar": "خوذة الإطفائي",
+   "shirt": "#E5533D",
+   "hat": "helmet",
+   "stars": 350
+  },
+  {
+   "id": "astro",
+   "ar": "رائد فضاء",
+   "shirt": "#C3CDE0",
+   "hat": "astro",
+   "stars": 500
+  },
+  {
+   "id": "crown",
+   "ar": "تاج",
+   "shirt": "#F2A516",
+   "hat": "crown",
+   "stars": 750
+  },
+  {
+   "id": "hero",
+   "ar": "بطل خارق",
+   "shirt": "#E5533D",
+   "hat": "mask",
+   "stars": 1000
+  }
+ ]
+}

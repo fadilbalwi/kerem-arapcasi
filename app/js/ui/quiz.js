@@ -6,6 +6,7 @@ import { progress } from "../engines/progress.js";
 import { ICONS } from "./icons.js";
 import { mountAvatar } from "./avatar.js";
 import { esc } from "./dom.js";
+import { celebrateRewards } from "./rewards.js";
 
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -108,4 +109,5 @@ export function celebrate(el, { stars, onAgain, onHome, line = "round_done" }) {
   mountAvatar(el.querySelector(".end-av")).say(line);
   el.querySelector('[data-act="again"]')?.addEventListener("click", onAgain);
   el.querySelector('[data-act="home"]').addEventListener("click", onHome);
+  setTimeout(() => celebrateRewards().catch((e) => console.warn(e)), 1800);
 }

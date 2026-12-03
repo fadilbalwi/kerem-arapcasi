@@ -33,7 +33,8 @@ export async function render(root) {
       <button class="parent-gear" id="gear" aria-label="لوحة الأهل">${ICONS.gear}<svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/></svg></button>
     </div>
   </div>`;
-  const av = mountAvatar(root.querySelector("#home-av"));
+  const night = new Date().getHours() >= 20 || new Date().getHours() < 6;
+  const av = mountAvatar(root.querySelector("#home-av"), { mood: night ? "sleepy" : "happy" });
 
   root.querySelectorAll(".menu-tile").forEach((b) => b.addEventListener("click", () => {
     const m = content.menu.find((x) => x.id === b.dataset.id);

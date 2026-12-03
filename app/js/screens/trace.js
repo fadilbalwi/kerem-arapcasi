@@ -6,6 +6,7 @@ import { progress } from "../engines/progress.js";
 import { mountAvatar } from "../ui/avatar.js";
 import { ICONS } from "../ui/icons.js";
 import { esc, header } from "../ui/dom.js";
+import { celebrateRewards } from "../ui/rewards.js";
 
 const CHALK = ["#FFFFFF", "#FFC23D", "#FF8A70", "#6FE3A8", "#8FBAFF"];
 
@@ -50,7 +51,7 @@ export function render(root) {
   root.querySelector("#tr-clear").addEventListener("click", size);
   root.querySelector("#tr-done").addEventListener("click", () => {
     if (inked < 80) { sfx.gentle(); av.say("draw_letter", { letter: content.letters[cur].say_name, letterId: content.letters[cur].id }, "think"); return; }
-    sfx.correct(); av.praise(); progress.event("trace", { id: "letter:" + content.letters[cur].id });
+    sfx.correct(); av.praise(); progress.event("trace", { id: "letter:" + content.letters[cur].id }).then(() => setTimeout(() => celebrateRewards().catch(() => {}), 1700));
     setTimeout(() => choose((cur + 1) % 28), 1600);
   });
   const onResize = () => size();

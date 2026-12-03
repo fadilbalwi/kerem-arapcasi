@@ -18,8 +18,8 @@
    "tr": "Şehrim",
    "icon": "city",
    "color": "#3D8BFF",
-   "status": "soon",
-   "phase": 5
+   "status": "active",
+   "route": "city"
   },
   {
    "id": "games",
@@ -88,8 +88,8 @@
    "tr": "Başarılarım",
    "icon": "trophy",
    "color": "#D69A00",
-   "status": "soon",
-   "phase": 5
+   "status": "active",
+   "route": "badges"
   },
   {
    "id": "review",

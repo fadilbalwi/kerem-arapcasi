@@ -16,7 +16,9 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  const tap = (sel) => page.click(sel, { force: true });
+  // Ödül kutlaması açıksa önce kapatılır (çocuk da "تمام" ile kapatır).
+  const closeRewards = async () => { for (let i = 0; i < 20 && (await page.$(".reward-overlay")); i++) await page.click(".reward-ok", { force: true }); };
+  const tap = async (sel) => { await closeRewards(); return page.click(sel, { force: true }); };
   const K = (fn, arg) => page.evaluate(fn, arg);
   const hash = (h) => K((h) => (location.hash = h), h);
   const wordItems = () => K(async () => (await window.__kerem.db.allItems()).filter((i) => i.kind === "word"));
@@ -103,6 +105,7 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
     await hash("letter-L02"); await page.waitForSelector(".harakat");
     const hs = await page.$$eval(".haraka-char", (e) => e.map((x) => x.textContent));
     check("Be harekeleri: بَ بِ بُ بْ", hs.join(" ") === "بَ بِ بُ بْ", hs.join(" "));
+    await closeRewards();
     for (const b of await page.$$(".haraka")) await b.click({ force: true });
     await hash("letter-L01"); await page.waitForFunction(() => document.querySelector(".big-letter")?.textContent === "ا");
     check("Elif harekeleri hemzeli", (await page.$$eval(".haraka-char", (e) => e.map((x) => x.textContent))).join(" ") === "أَ إِ أُ أْ");

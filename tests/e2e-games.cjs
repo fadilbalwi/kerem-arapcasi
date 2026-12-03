@@ -16,7 +16,9 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  const tap = (sel) => page.click(sel, { force: true });
+  // Ödül kutlaması açıksa önce kapatılır (çocuk da "تمام" ile kapatır).
+  const closeRewards = async () => { for (let i = 0; i < 20 && (await page.$(".reward-overlay")); i++) await page.click(".reward-ok", { force: true }); };
+  const tap = async (sel) => { await closeRewards(); return page.click(sel, { force: true }); };
   const K = (fn, arg) => page.evaluate(fn, arg);
   const hash = (h) => K((h) => (location.hash = h), h);
   const done = () => K(() => !!document.querySelector(".celebrate"));
@@ -33,6 +35,7 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
   }
   async function playMemory() {
     const ids = await K(() => [...new Set([...document.querySelectorAll(".mem-card")].map((b) => b.dataset.id))]);
+    await closeRewards();
     for (const id of ids) { const bs = await page.$$(`.mem-card[data-id="${id}"]`); await bs[0].click({ force: true }); await bs[1].click({ force: true }); await page.waitForTimeout(80); }
   }
   async function playForms() {
@@ -100,7 +103,7 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
     // Yanlış dokunuş: ceza yok, yanlış kaydedilir, ikinci yanlışta ipucu
     const t = await K(() => document.querySelector(".play .game").dataset.target);
     const wrongs = await page.$$(`.play .opt:not([data-key="${t}"])`);
-    await wrongs[0].click({ force: true }); await wrongs[1].click({ force: true });
+    await closeRewards(); await wrongs[0].click({ force: true }); await wrongs[1].click({ force: true });
     check("İki yanlıştan sonra doğru cevap ipucuyla parlıyor", await K((t) => document.querySelector(`.play .opt[data-key="${t}"]`).classList.contains("hint"), t));
 
     // Ekran taşması (320px) ve ekran görüntüleri

@@ -8,7 +8,7 @@ Bu dosya projenin kalıcı planıdır. Her aşamanın sonunda güncellenir.
 | 2 | Temel altyapı: PWA, Arapça RTL arayüz, navigasyon, veri modeli, yerel depolama, ses altyapısı | **Büyük ölçüde tamamlandı** (2 Aralık 2026). Açık: yayın adresi, gerçek ses dosyaları, gerçek iPhone testi |
 | 3 | Eğitim sistemi (1.000 kelime, 10 seviye, seviye belirleme, harekeler, ders motoru) | **Tamamlandı** (3 Aralık 2026). Kelimeler Suriyeli kontrolcü onayı bekliyor (K4). |
 | 4 | 20 oyun (ortak oyun motoru) | **Tamamlandı** (3 Aralık 2026) |
-| 5 | Kerem'in dünyası (avatar, şehir, rozetler) | Bekliyor. Geçici avatar var. |
+| 5 | Kerem'in dünyası (avatar, şehir, rozetler) | **Tamamlandı** (3 Aralık 2026). Avatar çizimi basit; Kerem'e özel çizim için referans bekleniyor. |
 | 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | Metinler hazır: 50 hikâye, 20 özgün şarkı (kontrol bekliyor). Ekranlar ve aile bölümü bekliyor. |
 | 7 | Ebeveyn paneli | Kısmen. PIN, harf ve kelime istatistikleri, seviye ayarı, ayarlar, yedek hazır. |
 | 8 | İnternetsiz çalışma ve optimizasyon | Kısmen. Çevrimdışı çalışma ve yedekleme hazır ve test edildi. |
@@ -194,6 +194,36 @@ Testler sırasında bulunan ve düzeltilen hata: Çocuk çok hızlı art arda do
 
 ---
 
+## 2d. Aşama 5 – Yapılanlar (3 Aralık 2026)
+
+- **Ödül motoru** (`engines/rewards.js`): tüm ödüller yalnızca gerçek kayıtlardan hesaplanır; hiç kullanım yoksa hiçbir ödül yoktur (birim testiyle doğrulandı).
+- **مدينتي:** 20 yapı, her kategoriye bir tane.
+  - Aşamalar: inşaat 🚧 → 3 kelime → %40 → %80 (bayrak).
+  - İlk dokunuşta yapının adı okunur, ikinci dokunuşta o kategorinin kelimeleri açılır.
+- **إنجازاتي:**
+  - 40 rozet: harf, kelime, ders, oyun, oyun çeşidi, aktif gün, tekrar, çizim, şehir, hikâye ve şarkı.
+  - 10 kupa: her seviye tamamlanınca bir tane.
+  - 10 kıyafet: toplam yıldızla açılır. Yıldız harcanmaz, satın alma yoktur.
+- **Avatar:**
+  - Beş ruh hâli: mutlu, sevinçli, düşünceli, şaşkın, uykulu. Saat 20:00'den sonra ana ekranda uykulu görünür.
+  - Şapka ve gömlek seçilebilir.
+- **Kutlama:** ders, oyun, tekrar ya da çizim bitince yeni kazanılanlar sırayla gösterilir: kupa, rozet, yapı, kıyafet. Konfeti, "Animasyonları azalt" açıkken kapanır. Aynı ödül iki kez kutlanmaz.
+- **Kart kelimeleri:** sıfat, konuşma kalıbı ve zaman kelimeleri resimli soruya girmez. Ödüllerde ders kartı görülünce öğrenilmiş sayılırlar; böylece bu yapılar da büyüyebilir. Ebeveyn paneli yine yalnızca doğru cevapları sayar.
+
+### Aşama 5 test sonuçları
+- Birim testleri 36/36 (ödül motoru için 6 yeni test).
+- Dünya uçtan uca testi 18/18:
+  - Başlangıçta ödül yok.
+  - Bir dersten sonra tam olarak "ilk kelime" ve "ilk ders" kutlanıyor.
+  - Aynı ödül ikinci kez kutlanmıyor.
+  - Seviye 1 bitince kupa 1 geliyor; yıldızla kıyafet açılıyor.
+  - Kilitli kıyafet seçilemiyor; avatar şapkası ana ekranda görünüyor.
+  - Taşma ve konsol hatası yok.
+- Diğer uçtan uca testler: 35/35, 31/31, 25/25.
+- **Gerçek iPhone'da test edilemeyenler:** konfeti animasyonunun akıcılığı, avatar SVG'sinin küçük ekranda netliği.
+
+---
+
 ## 4. Hedef mimari (Aşama 3 ve sonrası)
 
 ```
@@ -277,3 +307,4 @@ tests/           birim ve uçtan uca testler
 - İsim كرم, ses için cihazın sesi (ücretsiz) kullanılıyor.
 - Aşama 3 tamamlandı (yukarıda 2b). Hikâye ve şarkı metinleri hazırlandı.
 - Aşama 4 tamamlandı (yukarıda 2c): 20 oyun ortak motorla çalışıyor.
+- Aşama 5 tamamlandı (yukarıda 2d): şehir, 40 rozet, 10 kupa, kıyafetler, kutlamalar.

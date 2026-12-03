@@ -18,7 +18,9 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  const tap = (sel) => page.click(sel, { force: true });
+  // Ödül kutlaması açıksa önce kapatılır (çocuk da "تمام" ile kapatır).
+  const closeRewards = async () => { for (let i = 0; i < 20 && (await page.$(".reward-overlay")); i++) await page.click(".reward-ok", { force: true }); };
+  const tap = async (sel) => { await closeRewards(); return page.click(sel, { force: true }); };
   const idb = (fn) => page.evaluate(fn);
 
   try {
@@ -29,14 +31,14 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
     await page.waitForSelector(".menu-grid");
     const tiles = await page.$$eval(".menu-tile", (els) => els.map((e) => ({ id: e.dataset.id, soon: e.classList.contains("is-soon") })));
     check("Ana menüde 10 bölüm", tiles.length === 10, tiles.map((t) => t.id).join(","));
-    check("Açık bölümler: yolculuk, oyunlar, harfler, kelimeler, tekrar", tiles.filter((t) => !t.soon).map((t) => t.id).sort().join() === "games,journey,letters,review,words");
+    check("Açık bölümler: yolculuk, şehir, oyunlar, harfler, kelimeler, başarılar, tekrar", tiles.filter((t) => !t.soon).map((t) => t.id).sort().join() === "badges,city,games,journey,letters,review,words");
     const fontsOk = await page.evaluate(async () => (await document.fonts.load('700 40px "Noto Naskh Arabic"', "ب")).length > 0 && (await document.fonts.load('800 20px "Baloo Bhaijaan 2"', "ب")).length > 0);
     check("Arapça yazı tipleri yerel dosyadan yüklendi", fontsOk);
 
     // Kilitli bölüm: çocuğa "قريباً" der, ekran değişmez
-    await tap('.menu-tile[data-id="city"]');
+    await tap('.menu-tile[data-id="stories"]');
     await page.waitForSelector(".bubble:not([hidden])");
-    check("Kilitli bölüm 'قريباً' diyor", (await page.textContent(".bubble span")).includes("قريباً") && (await page.evaluate(() => location.hash)) !== "#city");
+    check("Kilitli bölüm 'قريباً' diyor", (await page.textContent(".bubble span")).includes("قريباً") && (await page.evaluate(() => location.hash)) !== "#stories");
 
     // Harfler
     await tap('.menu-tile[data-id="letters"]');
@@ -96,7 +98,7 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
     check("'Kaldığın yer' kartı son harfi gösteriyor", (await page.textContent(".continue-letter")) === "ت");
 
     // Ebeveyn paneli: uzun basma + PIN
-    const gear = await page.$("#gear"); await gear.scrollIntoViewIfNeeded(); const box = await gear.boundingBox();
+    await closeRewards(); const gear = await page.$("#gear"); await gear.scrollIntoViewIfNeeded(); const box = await gear.boundingBox();
     await page.mouse.move(box.x + 20, box.y + 20); await page.mouse.down(); await page.waitForTimeout(400); await page.mouse.up();
     await page.waitForTimeout(1500);
     check("Kısa dokunuş ebeveyn panelini açmıyor", (await page.evaluate(() => location.hash)) !== "#parent");
