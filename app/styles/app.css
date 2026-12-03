@@ -443,3 +443,18 @@ svg { display: block; }
 .parent .fam-row .ar { flex: 1; font-size: 22px; }
 .parent input[type="text"], .parent #fam-call { font-size: 18px; padding: 6px 10px; border: 1px solid #C9D3E6; border-radius: 10px; }
 .view { display: contents; }
+
+/* Aşama 7: raporlar */
+.parent .seg { display: inline-flex; border: 1px solid #C9D3E6; border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
+.parent .seg button { font-family: var(--f-latin); font-size: 15px; padding: 8px 14px; background: #fff; }
+.parent .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.parent .chart { width: 100%; height: auto; display: block; margin: 4px 0 10px; }
+.chart .ch-grid { stroke: #E9EEF6; stroke-width: 1; }
+.chart .ch-base { stroke: #C9D3E6; stroke-width: 1; }
+.chart .ch-ax { font: 11px var(--f-latin); fill: #5B6690; }
+.chart .ch-col:hover rect[fill="transparent"] { fill: rgba(61,139,255,.07); }
+.parent .ch-legend { display: flex; gap: 14px; font: 14px var(--f-latin); color: var(--ink); }
+.parent .ch-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; }
+.parent .kpi small { font-size: 12px; margin-inline-start: 4px; color: #5B6690; }
+.parent .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; margin: 6px 0 14px; font-size: 15px; }
+.parent .checks label { display: flex; align-items: center; gap: 6px; }

@@ -1,6 +1,6 @@
 import { db } from "./db.js";
 
-const DEFAULTS = { voiceRate: 1, sfx: true, reduceMotion: false };
+const DEFAULTS = { voiceRate: 1, sfx: true, reduceMotion: false, reviewFirst: false, focusCats: [] };
 let current = { ...DEFAULTS };
 const listeners = new Set();
 

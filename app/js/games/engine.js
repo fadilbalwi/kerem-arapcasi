@@ -6,6 +6,7 @@ import { vocab, wordsOfLevel } from "../core/vocab.js";
 import { progress } from "../engines/progress.js";
 import { pictured } from "../engines/lesson.js";
 import { priority } from "../engines/srs.js";
+import { settings } from "../core/settings.js";
 
 export const ROUND = 6;
 export const shuffle = (a, rnd = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -34,12 +35,17 @@ export const firstLetter = (w, letters) => { const s = w.ar.replace(DIAC, "").re
  * yetmezse mevcut seviyeye kadar olan kelimeler ders sırasıyla eklenir. Böylece oyunlar
  * çoğunlukla bildiği kelimeleri tekrar ettirir.
  */
-export function buildPool(words, wItems, level, now, min = 24) {
-  const seen = words.filter((w) => pictured(w) && wItems.get("word:" + w.id)?.shown > 0)
+export function buildPool(words, wItems, level, now, min = 24, focus = []) {
+  const inFocus = (w) => !focus.length || focus.includes(w.cat);
+  const seen = words.filter((w) => pictured(w) && inFocus(w) && wItems.get("word:" + w.id)?.shown > 0)
     .sort((a, b) => priority(wItems.get("word:" + b.id), now) - priority(wItems.get("word:" + a.id), now));
   const ids = new Set(seen.map((w) => w.id));
-  const fill = words.filter((w) => pictured(w) && !ids.has(w.id) && w.lvl <= Math.max(level, 1)).sort((a, b) => a.ord - b.ord);
-  return [...seen, ...fill].slice(0, Math.max(min, seen.length));
+  // Odak kategorisi seçiliyse, yeterli kelime için o kategoride iki üst seviyeye kadar bakılır.
+  const maxLvl = Math.max(level, 1) + (focus.length ? 2 : 0);
+  const fill = words.filter((w) => pictured(w) && inFocus(w) && !ids.has(w.id) && w.lvl <= maxLvl).sort((a, b) => a.ord - b.ord);
+  let pool = [...seen, ...fill].slice(0, Math.max(min, seen.length));
+  if (focus.length && pool.length < 8) pool = buildPool(words, wItems, level, now, min); // odak çok darsa tüm kategoriler
+  return pool;
 }
 
 export async function makeContext(gameId) {
@@ -55,7 +61,7 @@ export async function makeContext(gameId) {
     words: vocab.words,
     cats: vocab.cats,
     levelWords: wordsOfLevel(level),
-    pool: buildPool(vocab.words, wItems, level, now),
+    pool: buildPool(vocab.words, wItems, level, now, 24, settings.get().focusCats || []),
     nOpt: gameOptionCount(stats.correct),
   };
 }

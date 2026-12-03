@@ -8,6 +8,7 @@ import { ICONS } from "../ui/icons.js";
 import { runQuiz, celebrate } from "../ui/quiz.js";
 import { esc, go, header } from "../ui/dom.js";
 import { currentLevel, maybeAdvance } from "./journey.js";
+import { settings } from "../core/settings.js";
 
 const clips = { where: whereClip, word: wordClip };
 
@@ -17,7 +18,8 @@ export async function render(root, { arg }) {
   const items = new Map((await progress.itemsByKind("word")).map((i) => [i.id, i]));
   const levelWords = wordsOfLevel(lvl);
   let fresh = nextLessonWords(levelWords, items);
-  const review = dueWords(vocab.words, items, now, 3).filter((w) => !fresh.includes(w));
+  const reviewFirst = !!settings.get().reviewFirst;
+  const review = dueWords(vocab.words, items, now, reviewFirst ? 5 : 3).filter((w) => !fresh.includes(w));
   if (!fresh.length && !review.length) fresh = [...levelWords].sort(() => Math.random() - 0.5).slice(0, 5); // seviye bitti: serbest tekrar
   const learned = [...items.values()].filter((i) => i.correct > 0).length;
   const nOpt = wordOptionCount(learned);
@@ -50,11 +52,14 @@ export async function render(root, { arg }) {
 
   function quiz() {
     const pool = levelWords.filter(pictured);
-    const qs = [...fresh, ...review].filter(pictured)
-      .map((w) => wordQuestion(w, [pool.filter((x) => x.cat === w.cat), pool, vocab.words], nOpt, clips));
+    const mk = (w) => wordQuestion(w, [pool.filter((x) => x.cat === w.cat), pool, vocab.words], nOpt, clips);
+    const shuffle = (a) => a.sort(() => Math.random() - 0.5);
+    // "Önce tekrar" açıksa tekrar soruları yeni kelimelerden önce gelir.
+    const qs = reviewFirst ? [...shuffle(review.filter(pictured).map(mk)), ...shuffle(fresh.filter(pictured).map(mk))]
+      : shuffle([...fresh, ...review].filter(pictured).map(mk));
     // Emojisiz kelimeler (ör. soyut sözcükler) kartta görülür; resimli soruya giremez.
     box.dataset.phase = "quiz";
-    stopQuiz = runQuiz(box, qs.sort(() => Math.random() - 0.5), { game: "lesson-pick", skill: "listening", onDone: finish });
+    stopQuiz = runQuiz(box, qs, { game: "lesson-pick", skill: "listening", onDone: finish });
   }
 
   async function finish({ score, total }) {

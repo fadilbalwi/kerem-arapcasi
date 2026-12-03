@@ -7,7 +7,9 @@ import { content } from "../core/content.js";
 import { statusOf, STATUS } from "../engines/srs.js";
 import { vocab, wordsOfLevel, wordsOfCat } from "../core/vocab.js";
 import { levelStats, dueWords } from "../engines/lesson.js";
-import { makeBackup, shareBackupFile, validateBackup, restoreBackup } from "../core/backup.js";
+import { makeBackup, shareBackupFile, shareFile, validateBackup, restoreBackup } from "../core/backup.js";
+import { dailySeries, periodSummary, gameTable, skillTable, hardestWords, toCSV } from "../engines/reports.js";
+import { barChart } from "../ui/chart.js";
 import { esc, go } from "../ui/dom.js";
 import { family, resizePhoto, CALL_SUGGESTIONS } from "../core/family.js";
 
@@ -84,6 +86,7 @@ async function panel(root) {
   const games = events.filter((e) => e.type === "game_done").length;
   const traces = events.filter((e) => e.type === "trace").length;
   const s = settings.get();
+  const disabledGames = await db.get("disabledGames", []);
   let persisted = null, est = null;
   try { persisted = await navigator.storage?.persisted?.(); est = await navigator.storage?.estimate?.(); } catch {}
   const missing = audio.missing();
@@ -91,7 +94,7 @@ async function panel(root) {
   root.innerHTML = `<div class="parent">
     <header class="parent-head"><h1>Ebeveyn paneli</h1><button class="btn" id="p-exit">Çocuk ekranına dön</button></header>
     <nav class="tabs" role="tablist">
-      ${[["Özet", 0], ["Harfler", 1], ["Kelimeler", 5], ["Aile", 6], ["Ayarlar", 2], ["Yedek", 3], ["İçerik", 4]].map(([t, i]) => `<button role="tab" data-tab="${i}" aria-selected="${i === 0}">${t}</button>`).join("")}
+      ${[["Özet", 0], ["Raporlar", 7], ["Harfler", 1], ["Kelimeler", 5], ["Aile", 6], ["Ayarlar", 2], ["Yedek", 3], ["İçerik", 4]].map(([t, i]) => `<button role="tab" data-tab="${i}" aria-selected="${i === 0}">${t}</button>`).join("")}
     </nav>
 
     <section data-panel="0">
@@ -139,6 +142,15 @@ async function panel(root) {
       <p class="status" id="w-msg" role="status"></p>
     </section>
 
+    <section data-panel="7" hidden>
+      <div class="seg" role="group" aria-label="Dönem"><button data-period="7" aria-pressed="true">Son 7 gün</button><button data-period="30" aria-pressed="false">Son 30 gün</button></div>
+      <div id="report"></div>
+      <h2>Dışa aktar</h2>
+      <p>Excel'de açılabilen CSV dosyaları. Dosyalar yalnızca sizin seçtiğiniz yere kaydedilir.</p>
+      <button class="btn" id="csv-words">Kelime ve harf raporu (CSV)</button> <button class="btn" id="csv-events">Olay günlüğü (CSV)</button>
+      <p class="status" id="csv-msg" role="status"></p>
+    </section>
+
     <section data-panel="6" hidden>
       <p>Aile üyelerini ve fotoğraflarını ekleyin. Fotoğraflar <b>yalnızca bu iPhone'da</b> saklanır, internete gönderilmez. Konum bilgisi silinir ve fotoğraf küçültülür. Yedek dosyası aile fotoğraflarını da içerir; dosyayı güvenli bir yerde saklayın.</p>
       <div class="fam-admin" id="fam-list"></div>
@@ -155,6 +167,14 @@ async function panel(root) {
         <select id="set-rate">${[[0.8, "Yavaş"], [1, "Normal"], [1.15, "Hızlı"]].map(([v, t]) => `<option value="${v}" ${s.voiceRate == v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
       <label class="row">Efekt sesleri <input type="checkbox" id="set-sfx" ${s.sfx ? "checked" : ""}></label>
       <label class="row">Animasyonları azalt <input type="checkbox" id="set-motion" ${s.reduceMotion ? "checked" : ""}></label>
+      <label class="row">Önce tekrar (derslerde zamanı gelen 5 tekrar sorusu yeni kelimelerden önce gelir) <input type="checkbox" id="set-review" ${s.reviewFirst ? "checked" : ""}></label>
+      <h2>Odak kategorileri</h2>
+      <p class="note">Seçilen kategoriler oyunlarda daha sık çıkar. Hiçbiri seçili değilse tüm kategoriler kullanılır.</p>
+      <div class="checks">${vocab.cats.map((c) => `<label><input type="checkbox" data-focus="${esc(c.id)}" ${(s.focusCats || []).includes(c.id) ? "checked" : ""}> ${esc(c.emoji)} ${esc(c.tr)}</label>`).join("")}</div>
+      <h2>Oyunlar</h2>
+      <p class="note">Kapatılan oyunlar çocuğun oyun listesinde görünmez.</p>
+      <div class="checks">${content.games.map((g) => `<label><input type="checkbox" data-game="${esc(g.id)}" ${disabledGames.includes(g.id) ? "" : "checked"}> ${esc(g.emoji)} ${esc(g.tr)}</label>`).join("")}</div>
+      <p class="note">Hatırlatıcı bildirimler: iPhone'da ana ekrana eklenmiş bir web uygulaması, internet ve sunucu olmadan zamanlanmış bildirim gönderemez. Bu yüzden uygulamada hatırlatıcı yok; iPhone'un Saat veya Anımsatıcılar uygulamasını kullanabilirsiniz.</p>
       <button class="btn" id="set-pin">PIN'i değiştir</button>
       <p class="status" id="set-msg" role="status"></p>
     </section>
@@ -200,6 +220,67 @@ async function panel(root) {
   $("#set-rate").addEventListener("change", (e) => settings.update({ voiceRate: +e.target.value }).then(() => saved()));
   $("#set-sfx").addEventListener("change", (e) => settings.update({ sfx: e.target.checked }).then(() => saved()));
   $("#set-motion").addEventListener("change", (e) => settings.update({ reduceMotion: e.target.checked }).then(() => saved()));
+  $("#set-review").addEventListener("change", (e) => settings.update({ reviewFirst: e.target.checked }).then(() => saved()));
+  root.querySelectorAll("[data-focus]").forEach((c) => c.addEventListener("change", () =>
+    settings.update({ focusCats: [...root.querySelectorAll("[data-focus]:checked")].map((x) => x.dataset.focus) }).then(() => saved())));
+  root.querySelectorAll("[data-game]").forEach((c) => c.addEventListener("change", async () => {
+    const off = [...root.querySelectorAll("[data-game]")].filter((x) => !x.checked).map((x) => x.dataset.game);
+    await db.set("disabledGames", off); saved(off.length ? `${off.length} oyun kapalı.` : "Tüm oyunlar açık.");
+  }));
+
+  // Raporlar
+  const GAME_NAME = Object.fromEntries(content.games.map((g) => [g.id, g.tr]));
+  Object.assign(GAME_NAME, { review: "Tekrar", "lesson-pick": "Ders kontrolü", placement: "Seviye testi", story: "Hikâye soruları", "family-find": "Aile: kim nerede?", "family-memory": "Aile hafıza", test: "Test" });
+  const SKILL = { listening: "Dinleme", phonics: "Ses bilgisi", reading: "Okuma", spelling: "Heceleme", vocabulary: "Kelime ve kategori", comprehension: "Anlama", memory: "Hafıza", visual: "Görsel", numbers: "Sayılar", alphabet: "Alfabe", writing: "Yazma", logic: "Mantık" };
+  const delta = (a, b) => (b === null || a === null || a === b ? "" : `<small class="${a > b ? "up" : "down"}">${a > b ? "▲" : "▼"} ${Math.abs(a - b)}</small>`);
+  const report = (days) => {
+    const ds = dailySeries(events, days, now), { cur, prev } = periodSummary(items, events, days, now);
+    const fmtD = (t) => new Date(t).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+    const every = days > 7 ? 5 : 1;
+    const gt = gameTable(events, days, now), sk = skillTable(items), hw = hardestWords(items);
+    $("#report").innerHTML = `
+      <div class="kpis">
+        <div class="kpi"><b>${fmtMin(cur.minutes * 60000)}</b><span>Kullanım ${delta(cur.minutes, prev.minutes)}</span></div>
+        <div class="kpi"><b>${cur.activeDays}</b><span>Aktif gün ${delta(cur.activeDays, prev.activeDays)}</span></div>
+        <div class="kpi"><b>${cur.newWords}</b><span>İlk kez doğru bilinen kelime ${delta(cur.newWords, prev.newWords)}</span></div>
+        <div class="kpi"><b>${cur.accuracy === null ? "—" : cur.accuracy + "%"}</b><span>İlk deneme doğruluğu (${cur.correct}/${cur.answers})</span></div>
+      </div>
+      <p class="note">Oklar bir önceki ${days} günle karşılaştırır.</p>
+      <table class="tbl"><tr><td>Yeni harf (ilk doğru)</td><td>${cur.newLetters}</td></tr><tr><td>Ders</td><td>${cur.lessons}</td></tr><tr><td>Oyun</td><td>${cur.games}</td></tr>
+        <tr><td>Tekrar</td><td>${cur.reviews}</td></tr><tr><td>Hikâye</td><td>${cur.stories}</td></tr><tr><td>Şarkı</td><td>${cur.songs}</td></tr></table>
+      <h2>Günlük kullanım (dakika)</h2>
+      ${barChart({ series: [{ name: "Dakika", color: "#3D8BFF" }], rows: ds.map((d) => ({ label: fmtD(d.t), values: [d.min], tip: `${fmtD(d.t)}: ${d.min} dk` })), labelEvery: every, unit: "dakika" })}
+      <h2>Günlük cevaplar</h2>
+      ${barChart({ series: [{ name: "Doğru", color: "#22A96B" }, { name: "Yanlış", color: "#E5533D" }], rows: ds.map((d) => ({ label: fmtD(d.t), values: [d.ok, d.bad], tip: `${fmtD(d.t)}: ${d.ok} doğru, ${d.bad} yanlış` })), labelEvery: every })}
+      <details><summary>Tablo olarak göster</summary><table class="tbl"><thead><tr><th>Gün</th><th>Dakika</th><th>Doğru</th><th>Yanlış</th></tr></thead>
+        <tbody>${ds.map((d) => `<tr><td>${fmtD(d.t)}</td><td>${d.min}</td><td>${d.ok}</td><td>${d.bad}</td></tr>`).join("")}</tbody></table></details>
+      <h2>Oyun analizi</h2>
+      ${gt.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Oyun</th><th>Bitirilen</th><th>Cevap</th><th>Doğruluk</th><th>Son</th></tr></thead>
+        <tbody>${gt.map((g) => `<tr><td>${esc(GAME_NAME[g.id] || g.id)}</td><td>${g.played}</td><td>${g.answers}</td><td>${g.answers ? Math.round((g.correct / g.answers) * 100) + "%" : "—"}</td><td>${g.last ? fmtDate(g.last) : "—"}</td></tr>`).join("")}</tbody></table></div>` : "<p>Bu dönemde oyun yok.</p>"}
+      <h2>Beceriler (tüm zamanlar)</h2>
+      ${sk.length ? `<table class="tbl"><thead><tr><th>Beceri</th><th>Cevap</th><th>Doğruluk</th></tr></thead><tbody>${sk.map((x) => `<tr><td>${esc(SKILL[x.skill] || x.skill)}</td><td>${x.total}</td><td>${x.accuracy}%</td></tr>`).join("")}</tbody></table>` : "<p>Henüz veri yok.</p>"}
+      <h2>En çok zorlanılan kelimeler</h2>
+      ${hw.length ? `<table class="tbl"><thead><tr><th>Kelime</th><th>Doğru</th><th>Yanlış</th></tr></thead><tbody>${hw.map((i) => { const w = vocab.byId.get(i.id.slice(5)); return `<tr><td><span class="ar">${esc(w?.ar || i.id)}</span> ${esc(w?.tr || "")}</td><td>${i.correct}</td><td>${i.wrong}</td></tr>`; }).join("")}</tbody></table>` : "<p>En az 2 kez yanlış bilinen kelime yok.</p>"}`;
+  };
+  report(7);
+  root.querySelectorAll("[data-period]").forEach((b) => b.addEventListener("click", () => {
+    root.querySelectorAll("[data-period]").forEach((x) => x.setAttribute("aria-pressed", x === b)); report(+b.dataset.period);
+  }));
+  const stamp = new Date().toISOString().slice(0, 10);
+  $("#csv-words").addEventListener("click", async () => {
+    const rows = [["Tür", "Kimlik", "Arapça", "Türkçe", "Kategori", "Seviye", "Durum", "Gösterim", "Doğru", "Yanlış", "Son çalışma", "Sonraki tekrar"]];
+    const byId = new Map(items.map((i) => [i.id, i]));
+    const iso = (t) => (t ? new Date(t).toISOString().slice(0, 16).replace("T", " ") : "");
+    content.letters.forEach((l) => { const it = byId.get("letter:" + l.id); rows.push(["harf", l.id, l.char, l.name_tr, "", "", STATUS[statusOf(it, now)], it?.shown ?? 0, it?.correct ?? 0, it?.wrong ?? 0, iso(it?.last), it?.correct ? iso(it.next) : ""]); });
+    vocab.words.forEach((w) => { const it = byId.get("word:" + w.id); rows.push(["kelime", w.id, w.ar, w.tr, w.cat, w.lvl, STATUS[statusOf(it, now)], it?.shown ?? 0, it?.correct ?? 0, it?.wrong ?? 0, iso(it?.last), it?.correct ? iso(it.next) : ""]); });
+    await shareFile(`kerem-kelimeler-${stamp}.csv`, toCSV(rows), "text/csv"); $("#csv-msg").textContent = `${rows.length - 1} satır hazırlandı.`;
+  });
+  $("#csv-events").addEventListener("click", async () => {
+    const rows = [["Zaman", "Olay", "Öğe", "Oyun", "Doğru", "Süre (sn)"]];
+    events.forEach((e) => rows.push([new Date(e.t).toISOString().slice(0, 19).replace("T", " "), e.type, e.id || "", e.game || "", e.correct === undefined ? "" : e.correct ? "evet" : "hayır", e.ms ? Math.round(e.ms / 1000) : ""]));
+    await shareFile(`kerem-olaylar-${stamp}.csv`, toCSV(rows), "text/csv"); $("#csv-msg").textContent = `${rows.length - 1} olay hazırlandı.`;
+  });
+
   $("#set-pin").addEventListener("click", async () => { await db.del("parentPin"); unlockedUntil = 0; pinScreen(root, null); });
 
   // Aile

@@ -28,9 +28,11 @@ export async function restoreBackup(obj) {
 
 /** Dosyayı ebeveyne verir: iPhone'da paylaşım menüsü (Dosyalar'a kaydet), diğerlerinde indirme. */
 export async function shareBackupFile(obj) {
-  const name = `kerem-yedek-${obj.exportedAt.slice(0, 10)}.json`;
-  const blob = new Blob([JSON.stringify(obj)], { type: "application/json" });
-  const file = new File([blob], name, { type: "application/json" });
+  return shareFile(`kerem-yedek-${obj.exportedAt.slice(0, 10)}.json`, JSON.stringify(obj), "application/json");
+}
+export async function shareFile(name, text, type) {
+  const blob = new Blob([text], { type });
+  const file = new File([blob], name, { type });
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file], title: name }); return "shared"; }
     catch (e) { if (e?.name === "AbortError") return "cancelled"; }

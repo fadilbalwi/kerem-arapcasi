@@ -10,7 +10,7 @@ Bu dosya projenin kalıcı planıdır. Her aşamanın sonunda güncellenir.
 | 4 | 20 oyun (ortak oyun motoru) | **Tamamlandı** (3 Aralık 2026) |
 | 5 | Kerem'in dünyası (avatar, şehir, rozetler) | **Tamamlandı** (3 Aralık 2026). Avatar çizimi basit; Kerem'e özel çizim için referans bekleniyor. |
 | 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | **Tamamlandı** (3 Aralık 2026). Metinler Suriyeli kontrolü bekliyor. Sesler cihazın sesiyle; şarkıların insan sesiyle kaydı yok. |
-| 7 | Ebeveyn paneli | Kısmen. PIN, harf ve kelime istatistikleri, seviye ayarı, ayarlar, yedek hazır. |
+| 7 | Ebeveyn paneli | **Tamamlandı** (3 Aralık 2026). CSV'nin iPhone paylaşım ekranından kaydedilmesi gerçek cihazda denenmedi. |
 | 8 | İnternetsiz çalışma ve optimizasyon | Kısmen. Çevrimdışı çalışma ve yedekleme hazır ve test edildi. |
 | 9 | Son testler | Bekliyor. Otomatik test altyapısı hazır. |
 
@@ -260,6 +260,31 @@ Testler sırasında bulunan ve düzeltilen hata: Çocuk çok hızlı art arda do
   - Sessiz modda Web Audio melodisi: iPhone'un yan tuşu sessizdeyse melodi duyulmayabilir.
   - Kameradan/galeriden fotoğraf seçimi ve HEIC dönüşümü.
 
+## 2f. Aşama 7 – Yapılanlar (3 Aralık 2026)
+
+- **Raporlar sekmesi:** son 7 veya son 30 gün seçilebilir.
+  - Özet kartları: kullanım süresi, oyun, öğrenilen kelime, doğruluk. Her biri önceki dönemle karşılaştırılır.
+  - Grafikler: günlük dakika ve günlük doğru/yanlış (lejantlı). Altında "tablo olarak göster" seçeneği var.
+  - Oyun analizi (oynama, doğruluk, son oynama), beceri tablosu, en çok zorlanılan kelimeler.
+  - Bütün sayılar cihazdaki gerçek olay kaydından hesaplanır; örnek veya tahmini veri yoktur.
+- **CSV dışa aktarma:** kelime ve harf durumu (1.028 satır) ve olay günlüğü. Excel'de Türkçe karakterler bozulmasın diye BOM eklendi.
+- **Yönetim ayarları:**
+  - Oyunları tek tek açıp kapatma. Kapatılan oyun çocuğun listesinden kalkar.
+  - Odak kategorileri: oyunlar seçilen kategorilerden sorar. Kategori çok darsa tüm kelimelere döner.
+  - "Önce tekrar": ders, unutulmaya başlanan kelimelerle (en fazla 5) başlar.
+- **Hatırlatıcı:** iPhone'da ana ekrana eklenen web uygulaması internetsiz zamanlanmış bildirim gönderemez. Bu durum panelde açıkça yazıyor; sahte bir hatırlatıcı eklenmedi.
+
+### Aşama 7 test sonuçları
+- Birim testleri 44/44. Yeni testler günlük seri, dönem karşılaştırması, oyun ve beceri tabloları ile CSV kaçışlarını kontrol ediyor.
+- Ebeveyn paneli uçtan uca testi 17/17 (`tests/e2e-parent.cjs`):
+  - Bilinen geçmiş veriler yüklendi. Raporda 7 günde 17 dk ve %75 doğruluk, 30 günde 57 dk görüldü; elle hesapla aynı.
+  - Sütun ipuçları doğru. İki CSV dosyası indirildi ve içerikleri doğru.
+  - Kapatılan 2 oyun listeden kalktı. Odak kategorisi seçilince oyun yalnızca hayvanlardan sordu.
+  - "Önce tekrar" açıkken dersin ilk sorusu tekrar kelimesiydi.
+  - 320 ve 390 px genişlikte taşma yok, konsol hatası yok.
+- Diğer uçtan uca testler: 35/35, 31/31, 25/25, 18/18, 23/23.
+- **Gerçek iPhone'da test edilemeyenler:** CSV'nin paylaşım ekranından "Dosyalar'a Kaydet" ile kaydedilmesi.
+
 ---
 
 ## 4. Hedef mimari (Aşama 3 ve sonrası)
@@ -347,3 +372,4 @@ tests/           birim ve uçtan uca testler
 - Aşama 4 tamamlandı (yukarıda 2c): 20 oyun ortak motorla çalışıyor.
 - Aşama 5 tamamlandı (yukarıda 2d): şehir, 40 rozet, 10 kupa, kıyafetler, kutlamalar.
 - Aşama 6 tamamlandı (yukarıda 2e): hikâyeler, şarkılar, aile bölümü.
+- Aşama 7 tamamlandı (yukarıda 2f): raporlar, grafikler, CSV, oyun ve kategori yönetimi.
