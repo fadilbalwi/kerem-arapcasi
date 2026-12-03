@@ -2,6 +2,7 @@
 const { chromium, devices } = require("playwright");
 const { spawn } = require("child_process");
 const path = require("path");
+const voiceCheck = require("./voice-check.cjs");
 
 const PORT = 4198, URL = `http://localhost:${PORT}/`;
 const results = [];
@@ -154,6 +155,7 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
     await hash("journey"); await page.waitForSelector(".path"); await page.screenshot({ path: path.join(__dirname, "../.tmp-journey.png") });
     await hash("lesson-2"); await page.waitForSelector(".word-big"); await page.screenshot({ path: path.join(__dirname, "../.tmp-lesson.png") });
     await hash("words"); await page.waitForSelector(".cat-grid"); await page.screenshot({ path: path.join(__dirname, "../.tmp-words.png") });
+    await voiceCheck(page, check);
     check("Konsol hatası yok", errors.length === 0, errors.join("; "));
   } catch (e) {
     check("Test akışı tamamlandı", false, e.message.split("\n").slice(0, 3).join(" | "));

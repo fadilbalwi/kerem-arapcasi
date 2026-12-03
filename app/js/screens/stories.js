@@ -59,7 +59,7 @@ function reader(root, s) {
     box.dataset.phase = "quiz";
     const qs = s.questions.map((q, k) => ({ id: `story:${s.id}`, kind: "story", record: false, answer: String(q.answer),
       ask: { file: `stories/${s.id}-q${k + 1}.mp3`, text: q.q }, show: `<div class="q-text">${esc(q.q)}</div>`,
-      options: q.options.map((o, j) => ({ key: String(j), pic: o.pic, label: o.ar, clip: { file: null, text: o.ar } })) }));
+      options: q.options.map((o, j) => ({ key: String(j), pic: o.pic, label: o.ar, clip: { file: `stories/${s.id}-q${k + 1}-o${j + 1}.mp3`, text: o.ar } })) }));
     stop = runQuiz(box, qs, { game: "story", skill: "comprehension", onDone: async ({ score, total }) => {
       if (score) await progress.addStars(score);
       await progress.event("story_done", { id: s.id, score, total });

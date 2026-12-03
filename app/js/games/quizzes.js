@@ -9,7 +9,8 @@ import { ROUND, shuffle, pickOne, firstLetter } from "./engine.js";
 
 const wOpt = (w) => ({ key: w.id, pic: w.emoji, label: w.ar, clip: wordClip(w) });
 const lOpt = (l) => ({ key: l.id, pic: l.char, label: l.name_ar, clip: letterClip.name(l), style: "letter" });
-const text = (t) => ({ file: null, text: t });
+/** Oyunun soru cümlesi: games/<oyun>-ask.mp3 (tools/voice-manifest.mjs ile aynı ad). */
+const gameAsk = (game) => ({ file: `games/${game.id}-ask.mp3`, text: game.ask });
 
 /** Tekrar önceliğine göre harf seçimi (rastgelelik eklenir). */
 function pickLetters(ctx, n, filter = () => true) {
@@ -32,7 +33,7 @@ export const GEN = {
     const ws = ctx.pool.filter((w) => firstLetter(w, ctx.letters));
     return shuffle(ws).slice(0, ROUND).map((w) => {
       const l = firstLetter(w, ctx.letters);
-      return { id: "letter:" + l.id, kind: "letter", answer: l.id, ask: { file: `words/${w.id}.mp3`, text: `${w.vow || w.ar}… ${game.ask}` },
+      return { id: "letter:" + l.id, kind: "letter", answer: l.id, ask: [wordClip(w), gameAsk(game)],
         show: `<div class="q-pic">${esc(w.emoji)}</div>`, options: [l, ...otherLetters(ctx, l, ctx.nOpt - 1)].map(lOpt) };
     });
   },
@@ -62,7 +63,7 @@ export const GEN = {
     return shuffle(avail).slice(0, ROUND).map(({ n, w }) => {
       const thing = pickOne(things);
       const others = shuffle(avail.filter((x) => x.n !== n)).slice(0, ctx.nOpt - 1);
-      return { id: "word:" + w.id, kind: "word", answer: String(n), ask: text(game.ask),
+      return { id: "word:" + w.id, kind: "word", answer: String(n), ask: gameAsk(game),
         show: `<div class="q-count">${Array.from({ length: n }, () => `<span>${esc(thing.emoji)}</span>`).join("")}</div>`,
         options: [{ n, w }, ...others].map((x) => ({ key: String(x.n), pic: extra.numerals[x.n], label: x.w.ar, clip: wordClip(x.w), style: "num" })) };
     });
@@ -80,7 +81,7 @@ export const GEN = {
       const group = distractors({ id: "", emoji: "" }, [byCat.get(a)], n - 1);
       const odd = distractors({ id: "", emoji: "" }, [byCat.get(b).filter((w) => !group.some((g) => g.emoji === w.emoji))], 1)[0];
       if (group.length < n - 1 || !odd) continue;
-      qs.push({ id: "word:" + odd.id, kind: "word", answer: odd.id, ask: text(game.ask), options: [...group, odd].map(wOpt) });
+      qs.push({ id: "word:" + odd.id, kind: "word", answer: odd.id, ask: gameAsk(game), options: [...group, odd].map(wOpt) });
     }
     return qs;
   },
@@ -108,12 +109,12 @@ export const GEN = {
       const ok = shown.id === w.id;
       return { id: "word:" + w.id, kind: "word", answer: ok ? "yes" : "no", ask: wordClip(w), keepOrder: true,
         show: `<div class="q-pic">${esc(shown.emoji)}</div>`,
-        options: [{ key: "yes", pic: "✅", label: "صح", clip: text("صَحّ") }, { key: "no", pic: "❌", label: "غلط", clip: text("غَلَط") }] };
+        options: [{ key: "yes", pic: "✅", label: "صح", clip: { file: "games/truefalse-yes.mp3", text: "صَحّ" } }, { key: "no", pic: "❌", label: "غلط", clip: { file: "games/truefalse-no.mp3", text: "غَلَط" } }] };
     });
   },
   /** Gölgeye bak, sahibini bul. */
   shadow(ctx, game) {
-    return targets(ctx).map((w) => ({ id: "word:" + w.id, kind: "word", answer: w.id, skill: "visual", ask: text(game.ask),
+    return targets(ctx).map((w) => ({ id: "word:" + w.id, kind: "word", answer: w.id, skill: "visual", ask: gameAsk(game),
       show: `<div class="q-pic q-shadow" aria-hidden="true">${esc(w.emoji)}</div>`,
       options: [w, ...distractors(w, pools(ctx, w), ctx.nOpt - 1)].map(wOpt) }));
   },
@@ -126,9 +127,9 @@ export const GEN = {
       if (set.length < k) break;
       const gone = pickOne(set);
       const others = distractors({ id: "", emoji: "" }, [ctx.pool.filter((w) => !set.some((s) => s.emoji === w.emoji))], Math.max(1, ctx.nOpt - 1));
-      qs.push({ id: "word:" + gone.id, kind: "word", answer: gone.id, skill: "memory", ask: text(game.ask),
+      qs.push({ id: "word:" + gone.id, kind: "word", answer: gone.id, skill: "memory", ask: gameAsk(game),
         preview: `<div class="q-row">${set.map((w, j) => `<button class="q-tile" data-clip="${j}" aria-label="${esc(w.ar)}">${esc(w.emoji)}</button>`).join("")}</div>`,
-        previewClips: set.map(wordClip), previewAsk: text("شوف منيح!"),
+        previewClips: set.map(wordClip), previewAsk: { file: "games/missing-look.mp3", text: "شوف منيح!" },
         show: `<div class="q-row">${set.map((w) => `<span class="q-tile">${w === gone ? "❓" : esc(w.emoji)}</span>`).join("")}</div>`,
         options: [gone, ...others.slice(0, ctx.nOpt - 1)].map(wOpt) });
     }
@@ -148,7 +149,7 @@ export const GEN = {
       const used = [...new Set(pat)].map((x) => m[x]);
       const opts = [...new Set([ans, ...used, ws[2]])].slice(0, Math.max(2, Math.min(ctx.nOpt, 3)));
       if (!opts.includes(ans)) opts[0] = ans;
-      qs.push({ id: "pattern", kind: "logic", record: false, answer: ans.id, ask: text(game.ask),
+      qs.push({ id: "pattern", kind: "logic", record: false, answer: ans.id, ask: gameAsk(game),
         show: `<div class="q-row q-seq">${seq.map((w) => `<span class="q-tile">${esc(w.emoji)}</span>`).join("")}<span class="q-tile q-mark">؟</span></div>`,
         options: opts.map(wOpt) });
     }

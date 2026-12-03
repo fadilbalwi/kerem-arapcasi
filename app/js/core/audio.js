@@ -7,6 +7,7 @@ const missing = new Map();      // dosya yolu -> metin
 let current = null;
 let arVoice = null;
 let lastUtterance = null;
+let seqToken = 0;               // sıralı çalma (ör. kelime + soru) stop() ile kesilir
 
 function pickVoice() {
   if (!("speechSynthesis" in window)) return;
@@ -26,7 +27,11 @@ export const audio = {
   },
   /** clip: { file: "letters/L02-name.mp3", text: "بَاءْ" }  opts: { slow } */
   play(clip, { slow = false } = {}) {
-    this.stop();
+    if (Array.isArray(clip)) { // sıralı: her parça kendi kaydıyla çalınır
+      const tok = ++seqToken;
+      return (async () => { for (const c of clip) { if (tok !== seqToken) return "stopped"; await this.playWait(c, { slow }); } return "seq"; })();
+    }
+    this.halt();
     const rate = (settings.get().voiceRate || 1) * (slow ? 0.7 : 1);
     if (clip.file && available.has(clip.file)) {
       const el = new Audio("assets/audio/" + clip.file);
@@ -62,7 +67,8 @@ export const audio = {
       return "device";
     } catch { return "none"; }
   },
-  stop() {
+  stop() { seqToken++; this.halt(); },
+  halt() {
     if (current) { try { current.pause(); } catch {} current = null; }
     try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch {}
   },

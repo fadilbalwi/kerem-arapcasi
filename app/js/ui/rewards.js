@@ -10,10 +10,10 @@ import { ICONS } from "./icons.js";
 
 export function rewardCards(d) {
   const cards = [];
-  d.trophies.forEach((n) => { const t = world.trophies.find((x) => x.level === n); cards.push({ kind: "trophy", pic: "🏆", name: t.ar, line: "new_trophy" }); });
-  d.badges.forEach((id) => { const b = world.badges.find((x) => x.id === id); cards.push({ kind: "badge", pic: b.emoji, name: b.ar, line: "new_badge" }); });
-  d.buildings.forEach((cat) => { const b = world.buildings.find((x) => x.cat === cat); if (b) cards.push({ kind: "building", pic: b.emoji, name: b.ar, line: "new_building" }); });
-  d.outfits.filter((id) => id !== "blue").forEach((id) => { const o = world.outfits.find((x) => x.id === id); cards.push({ kind: "outfit", outfit: o, name: o.ar, line: "new_outfit" }); });
+  d.trophies.forEach((n) => { const t = world.trophies.find((x) => x.level === n); cards.push({ kind: "trophy", pic: "🏆", name: t.ar, line: "new_trophy", file: `trophies/${n}.mp3` }); });
+  d.badges.forEach((id) => { const b = world.badges.find((x) => x.id === id); cards.push({ kind: "badge", pic: b.emoji, name: b.ar, line: "new_badge", file: `badges/${id}.mp3` }); });
+  d.buildings.forEach((cat) => { const b = world.buildings.find((x) => x.cat === cat); if (b) cards.push({ kind: "building", pic: b.emoji, name: b.ar, line: "new_building", file: `city/${cat}.mp3` }); });
+  d.outfits.filter((id) => id !== "blue").forEach((id) => { const o = world.outfits.find((x) => x.id === id); cards.push({ kind: "outfit", outfit: o, name: o.ar, line: "new_outfit", file: `outfits/${id}.mp3` }); });
   return cards;
 }
 
@@ -43,7 +43,7 @@ function show(cards) {
       <button class="round-btn big primary reward-ok" aria-label="تمام">${ICONS.next}</button></div>`;
     sfx.win();
     const l = line(c.line);
-    audio.play({ file: l.file, text: l.say + " " + c.name });
+    audio.play([{ file: l.file, text: l.say }, { file: c.file, text: c.name }]); // cümle + ödülün adı, ayrı kayıtlar
     ov.querySelector(".reward-ok").addEventListener("click", () => { i++; if (i < cards.length) render(); else { ov.remove(); audio.stop(); } });
   };
   render();

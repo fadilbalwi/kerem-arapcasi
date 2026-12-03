@@ -91,6 +91,13 @@ const build = () => execFileSync("node", [path.join(ROOT, "tools/build.mjs")], {
       await closeRewards();
     }
     check(`İnternetsiz ${routes.length} ekranın hepsi açılıyor`, bad.length === 0, bad.join(", "));
+    // Seslendirme listesi uygulamayla uyumlu mu: çalınmak istenen her kayıt listede ve metni aynı
+    const asked = await K(() => window.__kerem.audio.missing());
+    const manifest = new Map(JSON.parse(execFileSync("node", [path.join(ROOT, "tools/voice-manifest.mjs"), "--json"], { encoding: "utf8" })).map((x) => [x.file, x.text]));
+    const notListed = asked.filter(([f]) => !manifest.has(f)).map(([f]) => f);
+    const textDiff = asked.filter(([f, t]) => manifest.has(f) && manifest.get(f) !== t.trim()).map(([f, t]) => `${f}: "${t}" ≠ "${manifest.get(f)}"`);
+    check(`Uygulamanın istediği ${asked.length} kayıt seslendirme listesinde`, notListed.length === 0, notListed.slice(0, 6).join(", "));
+    check("Kayıt metinleri uygulamadaki metinle aynı", textDiff.length === 0, textDiff.slice(0, 3).join(" | "));
     const audioOk = await K(async () => (await fetch("assets/audio/words/__test-a.mp3")).ok);
     check("İndirilen kayıt internetsiz çalınabilir", audioOk);
     const fonts = await K(async () => (await document.fonts.load('700 40px "Baloo Bhaijaan 2"', "كرم")).length > 0);

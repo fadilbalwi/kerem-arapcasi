@@ -38,7 +38,8 @@ for (const nOpt of [2, 3, 4]) for (const level of [1, 5, 10]) {
           assert.ok(q.options.length >= 2 && q.options.length <= 4, `${g.id}: 2-4 seçenek`);
           const pics = q.options.map((o) => o.pic);
           assert.equal(new Set(pics).size, pics.length, `${g.id}: aynı görünen iki seçenek yok`);
-          assert.ok(q.ask && (q.ask.text || q.ask.file), `${g.id}: soru sesi var`);
+          const asks = [q.ask].flat(); // soru tek klip veya sıralı klipler olabilir
+          assert.ok(asks.length && asks.every((a) => a && (a.text || a.file)), `${g.id}: soru sesi var`);
           if (!["truefalse", "harakat", "pattern", "odd", "missing"].includes(g.id)) assert.equal(q.options.length, nOpt, `${g.id}: zorluk ${nOpt}`);
         }
       }

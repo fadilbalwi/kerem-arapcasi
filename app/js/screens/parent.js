@@ -205,7 +205,7 @@ async function panel(root) {
         <tr><td>Resmi (emojisi) olmayan kelime</td><td>${vocab.words.filter((w) => !w.emoji).length}</td></tr>
         <tr><td>İçerik doğrulama</td><td>${content.problems.length ? `<span class="warn">${content.problems.length} sorun</span><ul>${content.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "Sorun yok"}</td></tr>
         <tr><td>Uzman onayı bekleyen harf içeriği</td><td>${content.letters.filter((l) => l.review === "needs_native_review").length}/28</td></tr>
-        <tr><td>Paketlenmiş ses dosyası</td><td>${audio.availableCount()}</td></tr>
+        <tr><td>Paketlenmiş ses dosyası</td><td>${audio.availableCount()}${audio.availableCount() ? '<p class="note" id="ai-voice">Kayıtlı seslerin çoğu yapay zekâ ile üretildi: Microsoft Azure, Suriye Arapçası sesleri Amany ve Laith (hikâye anlatıcısı). Gerçek bir kişinin sesi değildir. Kaynak listesi: docs/SOUNDS.md.</p>' : ""}</td></tr>
         <tr><td>Kelime, hikâye ve şarkı kayıtları (internetsiz)</td><td id="aud-state">${optAudio.length ? `${optReady}/${optAudio.length} cihazda hazır ${optReady < optAudio.length ? '<button class="btn" id="aud-dl">İnternetsiz kullanım için indir</button>' : ""}` : "Henüz kayıt yok: cihazın Arapça sesi kullanılıyor."}</td></tr>
         <tr><td>Bu oturumda eksik bulunan ses</td><td>${missing.length}${missing.length ? `<details><summary>Listeyi göster</summary><ul>${missing.map(([f, t]) => `<li><code>${esc(f)}</code> <span class="ar">${esc(t)}</span></li>`).join("")}</ul></details>` : ""}</td></tr>
         <tr><td>Cihazdaki Arapça yedek ses</td><td>${esc(audio.deviceVoiceName() || "Yok")}</td></tr>

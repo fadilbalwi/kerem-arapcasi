@@ -49,6 +49,6 @@ function player(root, s) {
     celebrateRewards().catch(() => {});
   }
   btn.addEventListener("click", () => { melody.stop(); audio.stop(); play(); });
-  box.querySelectorAll(".k-lines li").forEach((li) => li.addEventListener("click", () => { if (!playing) audio.play({ file: null, text: s.lines[+li.dataset.i].ar }); }));
+  box.querySelectorAll(".k-lines li").forEach((li) => li.addEventListener("click", () => { if (!playing) audio.play({ file: `songs/${s.id}-${+li.dataset.i + 1}.mp3`, text: s.lines[+li.dataset.i].ar }); }));
   return () => { alive = false; melody.stop(); };
 }

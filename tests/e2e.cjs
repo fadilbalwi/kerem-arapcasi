@@ -3,6 +3,7 @@
 const { chromium, devices } = require("playwright");
 const { spawn } = require("child_process");
 const path = require("path");
+const voiceCheck = require("./voice-check.cjs");
 const fs = require("fs");
 
 const PORT = 4199, URL = `http://localhost:${PORT}/`;
@@ -174,6 +175,7 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
     await page.evaluate(() => (location.hash = "letter-L02")); await page.waitForSelector(".big-letter");
     const small = await page.$$eval("button", (bs) => bs.filter((b) => { const r = b.getBoundingClientRect(); return r.width && (r.width < 44 || r.height < 44); }).map((b) => b.id || b.className));
     check("Çocuk ekranında tüm düğmeler ≥ 44px", small.length === 0, small.join(","));
+    await voiceCheck(page, check);
     check("Konsol hatası yok", errors.length === 0, errors.join("; "));
   } catch (e) {
     check("Test akışı tamamlandı", false, e.message.split("\n").slice(0, 3).join(" | "));

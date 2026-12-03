@@ -102,7 +102,7 @@ Testler sırasında bulunan ve düzeltilen hata: Çocuk çok hızlı art arda do
 | No | Karar | Durum |
 |---|---|---|
 | K1 | Platform | PWA. Depo: `fadilbalwi/kerem-arapcasi`. Yayın: GitHub Pages (ücretsiz), adres https://fadilbalwi.github.io/kerem-arapcasi/. Depo herkese açık yapılacak (kararınız). Açmak için Settings'te iki elle ayar gerekiyor (README). |
-| K2 | Seslendirme | **Karar verildi:** Ücretli servis yok. Şimdilik cihazın Arapça sesi kullanılıyor. Kayıt metinleri ve dosya adları hazır; kayıt eklenince uygulama otomatik olarak kaydı çalar. |
+| K2 | Seslendirme | **Yeni karar (3 Aralık 2026):** Azure AI Speech ücretsiz F0 katmanı. Sesler: `ar-SY-AmanyNeural` (avatar, harfler, kelimeler, şarkı sözleri) ve `ar-SY-LaithNeural` (hikâye anlatıcısı). Piper/ClArTTS gibi açık kaynak sesler, kalite yetersiz ve Suriye lehçesi olmadığı için bırakıldı. Kayıt olmayan metinleri cihazın sesi okumaya devam eder. Anahtar bekleniyor. |
 | K3 | İsmin yazılışı | **Karar verildi:** كرم. |
 | K4 | Suriyeli içerik kontrolcüsü | Bekliyor. 1.000 kelime 100'lük paketlerle kontrol edilecek. |
 
@@ -360,6 +360,46 @@ Testler Chromium'da iPhone SE ve iPhone 13 ekran boyutlarıyla yapıldı. Bu bir
 2. **İçerik kontrolü (önemli):** 1.000 kelime, 50 hikâye ve 20 şarkı Suriyeli bir kişi tarafından kontrol edilmeli (K4).
 3. **İsteğe bağlı:** insan sesi kayıtları (dosya adları `app/assets/audio/README.md` içinde) ve Kerem'e özel avatar için referans.
 
+## 2i. Seslendirme hazırlığı (sürüm 2.1.0, 3 Aralık 2026)
+
+**Metin envanteri ve F0 planı** (`npm run voices:plan`):
+
+| Grup | Dosya | Karakter | Ses |
+|---|---|---|---|
+| Harfler (ad, ses, örnek kelime, 4 hareke) | 196 | 637 | Amany |
+| Avatar cümleleri (harfe özel sorular dahil) | 74 | 1.533 | Amany |
+| Menü, oyun adları ve soruları, kategoriler, şehir, rozet, kupa, kıyafet | 197 | 3.122 | Amany |
+| Kelimeler (kelime, örnek cümle, "وين…؟") | 3.000 | 35.785 | Amany |
+| Hikâyeler (başlık, sahneler, sorular, cevap seçenekleri) | 854 | 21.137 | Laith |
+| Şarkı sözleri (başlık, satırlar) | 143 | 2.900 | Amany |
+| **Toplam** | **4.464** | **65.114** | |
+
+- Azure ücretsiz katmanı ayda 500.000 karakter verir. SSML etiketlerinin de sayıldığı en kötü durumda bile tüm iş yaklaşık 195.000 karakter tutar; bu, sınırın %40'ı.
+- Betiğin aylık tavanı 450.000. Tavan aşılacaksa istek gönderilmez.
+- F0 dakikada 20 istekle sınırlı. Bu yüzden 20'ye kadar klip tek istekte üretilip sessizliklerden bölünüyor: 225 istek, yaklaşık 14 dakika.
+
+**Üretim betiği** (`tools/gen-voices.mjs`):
+- `AZURE_SPEECH_KEY` ve `AZURE_SPEECH_REGION` ile çalışır.
+- Çocuk için yavaş konuşma: harfler %25, kelimeler %15, hikâyeler %12, diğerleri %10 yavaş.
+- Her klibin ses yüksekliği ayrı ayarlanır. Çıktı MP3, 24 kHz, mono.
+- Kaldığı yerden devam eder; metni değişen dosyayı yeniden üretir. İnsan kaydı olan dosyanın üzerine yazmaz (`tools/human-audio.json`).
+- Bitince önbellek listesini ve `docs/SOUNDS.md`'yi (her dosyanın kaynağı ve lisansı) günceller.
+
+**Uygulamada yapılan düzeltmeler** (kayıtlar doğru çalsın diye):
+- Birden fazla parçalı sesler ayrı kayıtlarla sırayla çalınır. Örnek: kelime + "ilk harfi ne?"; "yeni rozet!" + rozetin adı. Önceden kayıt eklenince ikinci parça kaybolacaktı.
+- Oyun soruları, doğru/yanlış, rozet, kupa, kıyafet, hikâye cevap seçenekleri ve şarkı satırına dokunma artık kendi kayıt dosyasını kullanıyor.
+- Ebeveyn panelinde seslerin yapay zekâ ile üretildiği açıkça yazıyor (Microsoft kuralı).
+- Aile isimleri hiçbir zaman Azure'a gönderilmez; onları cihaz okur.
+
+**Testler:**
+- Birim 53/53. Sahte bir Azure sunucusuyla uçtan uca üretim testi yapıldı: 10 istekle 196 harf kaydı, bölme, ses yüksekliği, karakter defteri, ikinci çalıştırmada sıfır istek.
+- Uçtan uca 191/191. Yeni kontrol: testlerde uygulamanın istediği her kayıt seslendirme listesinde ve metni aynı. Bu kontrol iki gerçek hatayı yakaladı (tren oyunu dosya adı, ödül duyurusu).
+- İnternetsiz çalışma testinde indirme adımı bir kez zaman aşımına uğradı; iki tekrarda yeniden oluşmadı. İzleniyor.
+
+**Açık:**
+- Azure anahtarı ve bölgesi bekleniyor. Gerçek Azure çıktısı henüz duyulmadı ve test edilmedi.
+- Wikimedia Commons ve Lingua Libre: bu ortamdan yapılan her istek "çok fazla istek" (429) hatası aldı. İnsan kaydı bulunamadı; harfler şimdilik Azure ile üretilecek.
+
 ---
 
 ## 4. Hedef mimari (Aşama 3 ve sonrası)
@@ -450,3 +490,4 @@ tests/           birim ve uçtan uca testler
 - Aşama 7 tamamlandı (yukarıda 2f): raporlar, grafikler, CSV, oyun ve kategori yönetimi.
 - Aşama 8 tamamlandı (yukarıda 2g): internetsiz tam gezinti, kayıt paketleri, güvenli güncelleme, yedek hatırlatması.
 - Aşama 9 tamamlandı (yukarıda 2h): CSP, gizlilik denetimi, son testler (47 birim + 184 uçtan uca), sürüm 2.0.0. Yayın GitHub ayarını bekliyor.
+- Seslendirme hazırlığı (yukarıda 2i): Azure F0 planı, üretim betiği, kayıtların doğru çalması için düzeltmeler. Anahtar bekleniyor.
