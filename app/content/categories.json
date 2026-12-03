@@ -1,0 +1,25 @@
+{
+  "_note": "20 kategori. target = hedef kelime sayısı (toplam 1000). building = şehirde açtığı yapı.",
+  "categories": [
+    {"id":"family","ar":"العيلة والقرايب","msa":"العائلة والأقارب","tr":"Aile ve akrabalar","emoji":"👨‍👩‍👦","color":"#E5533D","target":45,"building":"family_house"},
+    {"id":"body","ar":"جسمي","msa":"جسم الإنسان","tr":"Vücudumuz","emoji":"🖐️","color":"#FF7A59","target":50,"building":"hospital"},
+    {"id":"animals","ar":"الحيوانات","msa":"الحيوانات","tr":"Hayvanlar","emoji":"🦁","color":"#F2A516","target":65,"building":"zoo"},
+    {"id":"fruitveg","ar":"الفواكه والخضرة","msa":"الفواكه والخضروات","tr":"Meyve ve sebzeler","emoji":"🍎","color":"#22A96B","target":60,"building":"farm"},
+    {"id":"food","ar":"الأكل والشرب","msa":"الطعام والشراب","tr":"Yiyecek ve içecekler","emoji":"🍞","color":"#D9822B","target":60,"building":"market"},
+    {"id":"colors","ar":"الألوان والأشكال","msa":"الألوان والأشكال","tr":"Renkler ve şekiller","emoji":"🎨","color":"#8C5CF2","target":40,"building":"museum"},
+    {"id":"numbers","ar":"الأرقام","msa":"الأرقام","tr":"Sayılar","emoji":"🔢","color":"#3D8BFF","target":40,"building":"stadium"},
+    {"id":"home","ar":"البيت وغراضو","msa":"البيت والأثاث","tr":"Ev ve eşyalar","emoji":"🏠","color":"#14A3B8","target":60,"building":"my_house"},
+    {"id":"clothes","ar":"التياب","msa":"الملابس","tr":"Kıyafetler","emoji":"👕","color":"#F25C9A","target":45,"building":"toy_store"},
+    {"id":"transport","ar":"السيارات والمواصلات","msa":"السيارات والمواصلات","tr":"Arabalar ve ulaşım","emoji":"🚗","color":"#5A6CE0","target":50,"building":"garage"},
+    {"id":"toys","ar":"الألعاب","msa":"الألعاب","tr":"Oyuncaklar ve oyunlar","emoji":"🧸","color":"#FF6B4A","target":45,"building":"amusement_park"},
+    {"id":"nature","ar":"الطبيعة والطقس","msa":"الطبيعة والطقس","tr":"Doğa ve hava durumu","emoji":"🌳","color":"#3BA55C","target":50,"building":"park"},
+    {"id":"verbs","ar":"شو عم نعمل","msa":"الأفعال اليومية","tr":"Günlük fiiller","emoji":"🏃","color":"#0EA5E9","target":70,"building":"aquarium"},
+    {"id":"feelings","ar":"المشاعر","msa":"المشاعر","tr":"Duygular","emoji":"😊","color":"#F59E0B","target":30,"building":"restaurant"},
+    {"id":"jobs","ar":"المهن","msa":"المهن","tr":"Meslekler","emoji":"👩‍⚕️","color":"#64748B","target":45,"building":"fire_station"},
+    {"id":"school","ar":"المدرسة والروضة","msa":"المدرسة والروضة","tr":"Okul ve kreş","emoji":"🎒","color":"#7C3AED","target":45,"building":"school"},
+    {"id":"city","ar":"المدينة والأماكن","msa":"المدينة والأماكن","tr":"Şehir ve çevre","emoji":"🏙️","color":"#2563EB","target":50,"building":"police_station"},
+    {"id":"time","ar":"الوقت وشو منعمل كل يوم","msa":"الوقت والروتين اليومي","tr":"Zaman ve günlük rutin","emoji":"⏰","color":"#0891B2","target":45,"building":"train_station"},
+    {"id":"adjectives","ar":"الصفات والأضداد","msa":"الصفات والأضداد","tr":"Sıfatlar ve zıt anlamlar","emoji":"⚖️","color":"#DB2777","target":55,"building":"airport"},
+    {"id":"talk","ar":"منحكي مع بعض","msa":"التواصل اليومي","tr":"Günlük iletişim","emoji":"💬","color":"#16A34A","target":50,"building":"store"}
+  ]
+}
