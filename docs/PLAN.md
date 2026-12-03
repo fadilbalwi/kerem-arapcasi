@@ -5,14 +5,14 @@ Bu dosya projenin kalıcı planıdır. Her aşamanın sonunda güncellenir.
 | Aşama | Konu | Durum |
 |---|---|---|
 | 1 | Mevcut proje analizi, yedek, yol haritası | **Tamamlandı** (2 Aralık 2026) |
-| 2 | Temel altyapı: PWA, Arapça RTL arayüz, navigasyon, veri modeli, yerel depolama, ses altyapısı | **Büyük ölçüde tamamlandı** (2 Aralık 2026). Açık: yayın adresi, gerçek ses dosyaları, gerçek iPhone testi |
+| 2 | Temel altyapı: PWA, Arapça RTL arayüz, navigasyon, veri modeli, yerel depolama, ses altyapısı | **Tamamlandı** (2 Aralık 2026). Açık: yayın adresi (GitHub ayarı), insan sesi kayıtları (isteğe bağlı) |
 | 3 | Eğitim sistemi (1.000 kelime, 10 seviye, seviye belirleme, harekeler, ders motoru) | **Tamamlandı** (3 Aralık 2026). Kelimeler Suriyeli kontrolcü onayı bekliyor (K4). |
 | 4 | 20 oyun (ortak oyun motoru) | **Tamamlandı** (3 Aralık 2026) |
 | 5 | Kerem'in dünyası (avatar, şehir, rozetler) | **Tamamlandı** (3 Aralık 2026). Avatar çizimi basit; Kerem'e özel çizim için referans bekleniyor. |
 | 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | **Tamamlandı** (3 Aralık 2026). Metinler Suriyeli kontrolü bekliyor. Sesler cihazın sesiyle; şarkıların insan sesiyle kaydı yok. |
 | 7 | Ebeveyn paneli | **Tamamlandı** (3 Aralık 2026). CSV'nin iPhone paylaşım ekranından kaydedilmesi gerçek cihazda denenmedi. |
 | 8 | İnternetsiz çalışma ve optimizasyon | **Tamamlandı** (3 Aralık 2026). İnternetsiz çalışma gerçek iPhone'da denenmedi. |
-| 9 | Son testler | Bekliyor. Otomatik test altyapısı hazır. |
+| 9 | Son testler | **Tamamlandı** (3 Aralık 2026). Otomatik testlerin hepsi geçti. Gerçek iPhone testi ve Suriyeli içerik kontrolü bekliyor (bkz. 2h). |
 
 ---
 
@@ -315,6 +315,51 @@ Testler sırasında bulunan ve düzeltilen hata: Çocuk çok hızlı art arda do
   - iOS'un uzun süre kullanılmayan web uygulamalarının verilerini silip silmediği. Bu yüzden yedek hatırlatması var.
   - Büyük kayıt paketinin iPhone depolama sınırına takılıp takılmadığı (henüz kayıt yok).
 
+## 2h. Aşama 9 – Son testler ve teslim raporu (3 Aralık 2026)
+
+**Sürüm 2.0.0.**
+
+### Bu aşamada yapılanlar
+- **Güvenlik politikası (CSP):** tarayıcı yalnızca uygulamanın kendi dosyalarını yükler; dış adrese istek gönderilemez. Test edildi: örnek bir dış istek engellendi.
+- **Gizlilik denetimi** (`tools/check-privacy.mjs`): her derlemede ve GitHub'daki yayın adımında çalışır. Dış adres, izleme, reklam, uzaktan kod, satır içi betik veya bağlantı bulursa yayını durdurur.
+- **Ad:** ana ekranda, sekme başlığında ve uygulama bildiriminde كرم (K3).
+- Hata ekranındaki satır içi kod kaldırıldı (CSP ile uyumlu).
+
+### Son test sonuçları
+| Test | Sonuç |
+|---|---|
+| İçerik, kelime, kütüphane ve gizlilik denetimleri | Geçti |
+| Birim testleri | 47/47 |
+| Temel uçtan uca (harfler, panel, yedek, internetsiz) | 35/35 |
+| Kelimeler, dersler, seviye testi | 31/31 |
+| 20 oyun | 25/25 |
+| Şehir, rozetler, kupalar, kıyafetler | 18/18 |
+| Hikâyeler, şarkılar, aile | 23/23 |
+| Ebeveyn raporları ve yönetim | 17/17 |
+| İnternetsiz çalışma, kayıt paketleri, güncelleme, yedek hatırlatması | 21/21 |
+| Son kontrol: ilk ders, CSP, dış istek yok, düğme adları, 44 px dokunma alanı, iPhone SE | 14/14 |
+| **Toplam uçtan uca** | **184/184** |
+
+Testler Chromium'da iPhone SE ve iPhone 13 ekran boyutlarıyla yapıldı. Bu bir iPhone değildir; Safari ve iOS davranışı farklı olabilir.
+
+### Gerçek iPhone'da test edilemeyenler
+1. Safari'de "Ana Ekrana Ekle" ile kurulum, simge ve tam ekran açılış.
+2. Uçak modunda açılış ve kullanım.
+3. Cihazın Arapça sesi: hangi ses seçiliyor, Suriye lehçesine yakınlığı, bitiş olayının güvenilirliği.
+4. Yan tuş sessizdeyken şarkı melodileri.
+5. Parmakla harf çizmenin hassasiyeti ve 4 yaşındaki bir çocuğun dokunuşları.
+6. Fotoğraf seçimi (kamera/galeri, HEIC).
+7. Yedek dosyasının ve CSV'nin "Dosyalar'a Kaydet" ile kaydedilmesi, yedekten geri yükleme.
+8. iOS'un uzun süre açılmayan web uygulamasının verilerini silip silmediği.
+9. Gerçek cihazdaki açılış hızı ve pil kullanımı.
+
+**Öneri:** Kurulumdan sonra bu 9 maddeyi 20 dakikada deneyin ve sonuçları bana yazın; çıkan sorunları düzeltirim.
+
+### Uygulamanın kullanıma açılması için sizden gerekenler
+1. **Yayın (zorunlu):** GitHub'da depoyu herkese açık yapın ve Pages kaynağını "GitHub Actions" seçin (README'de adım adım). Ardından Actions → "Yayınla" → "Re-run". Adres: https://fadilbalwi.github.io/kerem-arapcasi/
+2. **İçerik kontrolü (önemli):** 1.000 kelime, 50 hikâye ve 20 şarkı Suriyeli bir kişi tarafından kontrol edilmeli (K4).
+3. **İsteğe bağlı:** insan sesi kayıtları (dosya adları `app/assets/audio/README.md` içinde) ve Kerem'e özel avatar için referans.
+
 ---
 
 ## 4. Hedef mimari (Aşama 3 ve sonrası)
@@ -404,3 +449,4 @@ tests/           birim ve uçtan uca testler
 - Aşama 6 tamamlandı (yukarıda 2e): hikâyeler, şarkılar, aile bölümü.
 - Aşama 7 tamamlandı (yukarıda 2f): raporlar, grafikler, CSV, oyun ve kategori yönetimi.
 - Aşama 8 tamamlandı (yukarıda 2g): internetsiz tam gezinti, kayıt paketleri, güvenli güncelleme, yedek hatırlatması.
+- Aşama 9 tamamlandı (yukarıda 2h): CSP, gizlilik denetimi, son testler (47 birim + 184 uçtan uca), sürüm 2.0.0. Yayın GitHub ayarını bekliyor.

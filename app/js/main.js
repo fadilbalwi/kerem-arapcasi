@@ -64,7 +64,10 @@ async function render() {
     c = await screen.render(view, { arg });
   } catch (e) {
     console.error(e);
-    if (seq === renderSeq) view.innerHTML = `<div class="error-box"><p>حدث خطأ صغير</p><button class="big-btn" onclick="location.hash='home'">🏠</button></div>`;
+    if (seq === renderSeq) {
+      view.innerHTML = `<div class="error-box"><p>حدث خطأ صغير</p><button class="big-btn" id="err-home" aria-label="الرئيسية">🏠</button></div>`;
+      view.querySelector("#err-home").addEventListener("click", () => (location.hash = "home"));
+    }
   }
   if (seq !== renderSeq) { if (typeof c === "function") { try { c(); } catch {} } return; }
   cleanup = c;
