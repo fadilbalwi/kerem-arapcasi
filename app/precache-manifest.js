@@ -1,6 +1,6 @@
 // Otomatik üretildi: node tools/build.mjs
 self.PRECACHE = {
- "version": "602c80271c11",
+ "version": "2340f9d0fc23",
  "files": [
   "./",
   "assets/fonts/baloo-bhaijaan-2-arabic-600-normal.woff2",
