@@ -1,0 +1,962 @@
+{
+ "songs": [
+  {
+   "id": "m01",
+   "title": "أغنية الحروف",
+   "title_tr": "Harfler şarkısı",
+   "topic": "alphabet",
+   "pic": "🔤",
+   "bpm": 100,
+   "lines": [
+    {
+     "ar": "ألف باء تاء، يلّا نغنّي سوا",
+     "tr": "Elif be te, hadi birlikte söyleyelim",
+     "pic": "🅰️🎶",
+     "notes": "C4:1 D4:1 E4:1 C4:1 G4:1 G4:1 E4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "ثاء جيم حاء، الحروف حلوين كتير",
+     "tr": "Se cim ha, harfler çok güzel",
+     "pic": "🔤😊",
+     "notes": "E4:1 F4:1 G4:1 E4:1 A4:1 A4:1 G4:1 F4:1 E4:2"
+    },
+    {
+     "ar": "خاء دال ذال، كرم بيحفظ منيح",
+     "tr": "Hı dal zel, Kerem iyi ezberliyor",
+     "pic": "👦⭐",
+     "notes": "G4:1 A4:1 G4:1 E4:1 D4:1 E4:1 D4:1 C4:1 D4:2"
+    },
+    {
+     "ar": "راء زاي سين، يلّا نكمّل سوا",
+     "tr": "Ra ze sin, hadi birlikte devam edelim",
+     "pic": "🎶",
+     "notes": "C4:1 D4:1 E4:1 C4:1 G4:1 G4:1 E4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "شين صاد ضاد، أحلى حروف بالدنيا",
+     "tr": "Şın sad dad, dünyanın en güzel harfleri",
+     "pic": "✨🔤",
+     "notes": "E4:1 F4:1 G4:1 E4:1 A4:1 A4:1 G4:1 F4:1 E4:2"
+    },
+    {
+     "ar": "ألف باء تاء، برافو برافو كرم",
+     "tr": "Elif be te, aferin aferin Kerem",
+     "pic": "👏👦",
+     "notes": "C4:1 E4:1 G4:1 C5:1 B4:1 A4:1 G4:1 D4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m02",
+   "title": "ألف أرنب",
+   "title_tr": "Elif tavşan",
+   "topic": "alphabet",
+   "pic": "🐰",
+   "bpm": 108,
+   "lines": [
+    {
+     "ar": "ألف أرنب، بينطّ بينطّ",
+     "tr": "Elif: tavşan, zıplıyor zıplıyor",
+     "pic": "🐰",
+     "notes": "G4:1 G4:1 E4:1 G4:1 A4:1 G4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "باء بطّة، بتسبح بالمي",
+     "tr": "Be: ördek, suda yüzüyor",
+     "pic": "🦆💧",
+     "notes": "G4:1 G4:1 E4:1 G4:1 C5:1 B4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "تاء تفّاحة، حمرا وطيبة",
+     "tr": "Te: elma, kırmızı ve lezzetli",
+     "pic": "🍎",
+     "notes": "A4:1 A4:1 F4:1 A4:1 G4:1 E4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "جيم جمل، ماشي بالصحرا",
+     "tr": "Cim: deve, çölde yürüyor",
+     "pic": "🐫🏜️",
+     "notes": "G4:1 G4:1 E4:1 G4:1 A4:1 G4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "دال دبّ، كبير ونعسان",
+     "tr": "Dal: ayı, büyük ve uykulu",
+     "pic": "🐻😴",
+     "notes": "G4:1 G4:1 E4:1 G4:1 C5:1 B4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "سين سمكة، بالبحر الأزرق",
+     "tr": "Sin: balık, mavi denizde",
+     "pic": "🐟🌊",
+     "notes": "A4:1 A4:1 F4:1 A4:1 G4:1 E4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "يلّا يا كرم، قول معي",
+     "tr": "Hadi Kerem, benimle söyle",
+     "pic": "👦🎤",
+     "notes": "E4:1 G4:1 A4:1 G4:1 E4:1 D4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m03",
+   "title": "واحد اتنين تلاتة",
+   "title_tr": "Bir iki üç",
+   "topic": "numbers",
+   "pic": "🔢",
+   "bpm": 112,
+   "lines": [
+    {
+     "ar": "واحد، اتنين، تلاتة، يلّا نعدّ",
+     "tr": "Bir, iki, üç, hadi sayalım",
+     "pic": "1️⃣2️⃣3️⃣",
+     "notes": "D4:1 F#4:1 A4:1 D4:1 F#4:1 A4:1 B4:1 A4:2"
+    },
+    {
+     "ar": "أربعة، خمسة، ستّة، كمان وكمان",
+     "tr": "Dört, beş, altı, daha daha",
+     "pic": "4️⃣5️⃣6️⃣",
+     "notes": "E4:1 G4:1 B4:1 E4:1 G4:1 B4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "سبعة، تمانية، تسعة، قرّبنا",
+     "tr": "Yedi, sekiz, dokuz, yaklaştık",
+     "pic": "7️⃣8️⃣9️⃣",
+     "notes": "F#4:1 A4:1 D5:1 C#5:1 B4:1 A4:1 G4:1 F#4:2"
+    },
+    {
+     "ar": "وعشرة! عدّينا للعشرة",
+     "tr": "Ve on! Ona kadar saydık",
+     "pic": "🔟🎉",
+     "notes": "A4:1 A4:1 B4:1 A4:1 F#4:1 E4:1 D4:3"
+    },
+    {
+     "ar": "واحد، اتنين، تلاتة، يلّا نعدّ",
+     "tr": "Bir, iki, üç, hadi sayalım",
+     "pic": "1️⃣2️⃣3️⃣",
+     "notes": "D4:1 F#4:1 A4:1 D4:1 F#4:1 A4:1 B4:1 A4:2"
+    },
+    {
+     "ar": "برافو يا كرم، شاطر بالعدّ",
+     "tr": "Aferin Kerem, saymada çok iyisin",
+     "pic": "👦👏",
+     "notes": "A4:1 A4:1 B4:1 A4:1 F#4:1 E4:1 D4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m04",
+   "title": "أصابيعي العشرة",
+   "title_tr": "On parmağım",
+   "topic": "numbers",
+   "pic": "🖐️",
+   "bpm": 96,
+   "lines": [
+    {
+     "ar": "عندي إيدين، بكل إيد خمسة",
+     "tr": "İki elim var, her elde beş",
+     "pic": "✋🤚",
+     "notes": "F4:1 A4:1 C5:1 A4:1 G4:1 F4:1 G4:2"
+    },
+    {
+     "ar": "خمسة وخمسة، بيصيروا عشرة",
+     "tr": "Beş ve beş, on eder",
+     "pic": "🖐️🔟",
+     "notes": "G4:1 A4:1 Bb4:1 A4:1 G4:1 E4:1 F4:2"
+    },
+    {
+     "ar": "واحد اتنين، بحرّك أصابيعي",
+     "tr": "Bir iki, parmaklarımı oynatıyorum",
+     "pic": "☝️✌️",
+     "notes": "C5:1 C5:1 A4:1 F4:1 G4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "تلاتة أربعة، بصفّق بإيديّ",
+     "tr": "Üç dört, ellerimle alkışlıyorum",
+     "pic": "👏",
+     "notes": "G4:1 A4:1 Bb4:1 A4:1 G4:1 E4:1 F4:2"
+    },
+    {
+     "ar": "خمسة! بلوّح لماما",
+     "tr": "Beş! Anneme el sallıyorum",
+     "pic": "👋👩",
+     "notes": "F4:1 A4:1 C5:1 A4:1 G4:1 F4:1 G4:2"
+    },
+    {
+     "ar": "عشر أصابيع، وكلّن إلي",
+     "tr": "On parmak, hepsi benim",
+     "pic": "🙌😊",
+     "notes": "A4:1 G4:1 F4:1 E4:1 G4:1 E4:1 F4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m05",
+   "title": "ألوان قوس قزح",
+   "title_tr": "Gökkuşağı renkleri",
+   "topic": "colors",
+   "pic": "🌈",
+   "bpm": 96,
+   "lines": [
+    {
+     "ar": "أحمر أحمر، متل الفراولة",
+     "tr": "Kırmızı kırmızı, çilek gibi",
+     "pic": "🔴🍓",
+     "notes": "G4:2 G4:1 E4:1 A4:1 G4:1 E4:1 C4:2"
+    },
+    {
+     "ar": "أصفر أصفر، متل الشمس",
+     "tr": "Sarı sarı, güneş gibi",
+     "pic": "🟡☀️",
+     "notes": "A4:2 A4:1 F4:1 B4:1 A4:1 F4:1 D4:2"
+    },
+    {
+     "ar": "أخضر أخضر، متل الشجرة",
+     "tr": "Yeşil yeşil, ağaç gibi",
+     "pic": "🟢🌳",
+     "notes": "G4:2 G4:1 E4:1 A4:1 G4:1 E4:1 C4:2"
+    },
+    {
+     "ar": "أزرق أزرق، متل السما",
+     "tr": "Mavi mavi, gökyüzü gibi",
+     "pic": "🔵🌤️",
+     "notes": "A4:2 A4:1 F4:1 B4:1 A4:1 F4:1 D4:2"
+    },
+    {
+     "ar": "برتقاني، متل البرتقانة",
+     "tr": "Turuncu, portakal gibi",
+     "pic": "🟠🍊",
+     "notes": "C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:2"
+    },
+    {
+     "ar": "كل الألوان بقوس قزح",
+     "tr": "Bütün renkler gökkuşağında",
+     "pic": "🌈",
+     "notes": "C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:2"
+    },
+    {
+     "ar": "يلّا يا كرم، لوّن معنا",
+     "tr": "Hadi Kerem, bizimle boya",
+     "pic": "🖍️👦",
+     "notes": "E4:1 G4:1 C5:1 G4:1 E4:1 D4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m06",
+   "title": "شو لونه؟",
+   "title_tr": "Rengi ne?",
+   "topic": "colors",
+   "pic": "🎨",
+   "bpm": 104,
+   "lines": [
+    {
+     "ar": "شو لون الموزة؟ أصفر!",
+     "tr": "Muzun rengi ne? Sarı!",
+     "pic": "🍌🟡",
+     "notes": "A4:1 A4:1 G4:1 E4:1 G4:1 A4:1 R:1 C5:2"
+    },
+    {
+     "ar": "شو لون البحر؟ أزرق!",
+     "tr": "Denizin rengi ne? Mavi!",
+     "pic": "🌊🔵",
+     "notes": "G4:1 G4:1 E4:1 D4:1 E4:1 G4:1 R:1 A4:2"
+    },
+    {
+     "ar": "شو لون العشب؟ أخضر!",
+     "tr": "Çimenin rengi ne? Yeşil!",
+     "pic": "🌿🟢",
+     "notes": "A4:1 A4:1 G4:1 E4:1 G4:1 A4:1 R:1 C5:2"
+    },
+    {
+     "ar": "شو لون البندورة؟ أحمر!",
+     "tr": "Domatesin rengi ne? Kırmızı!",
+     "pic": "🍅🔴",
+     "notes": "G4:1 G4:1 E4:1 D4:1 E4:1 G4:1 R:1 A4:2"
+    },
+    {
+     "ar": "شو لون الغيمة؟ أبيض!",
+     "tr": "Bulutun rengi ne? Beyaz!",
+     "pic": "☁️⚪",
+     "notes": "A4:1 A4:1 G4:1 E4:1 G4:1 A4:1 R:1 C5:2"
+    },
+    {
+     "ar": "شو لون الليل؟ أسود!",
+     "tr": "Gecenin rengi ne? Siyah!",
+     "pic": "🌙⚫",
+     "notes": "G4:1 G4:1 E4:1 D4:1 E4:1 G4:1 R:1 A4:2"
+    },
+    {
+     "ar": "برافو كرم، بتعرف الألوان",
+     "tr": "Aferin Kerem, renkleri biliyorsun",
+     "pic": "👏🎨",
+     "notes": "C5:1 A4:1 G4:1 E4:1 G4:1 E4:1 D4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m07",
+   "title": "بالمزرعة",
+   "title_tr": "Çiftlikte",
+   "topic": "animals",
+   "pic": "🐄",
+   "bpm": 116,
+   "lines": [
+    {
+     "ar": "بالمزرعة في بقرة، مووو مووو",
+     "tr": "Çiftlikte bir inek var, mööö mööö",
+     "pic": "🐄",
+     "notes": "G4:1 E4:1 G4:1 E4:1 A4:1 G4:1 C5:2 C5:2"
+    },
+    {
+     "ar": "وفي خاروف صغير، ماااع ماااع",
+     "tr": "Küçük bir kuzu var, meee meee",
+     "pic": "🐑",
+     "notes": "F4:1 D4:1 F4:1 D4:1 G4:1 F4:1 E4:2 E4:2"
+    },
+    {
+     "ar": "والجاجة بتقول، كاك كاك كاك",
+     "tr": "Tavuk diyor ki, gıt gıt gıt",
+     "pic": "🐔",
+     "notes": "E4:1 E4:1 D4:1 E4:1 G4:1 R:1 G4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "والبسّة بتقول، مياو مياو",
+     "tr": "Kedi diyor ki, miyav miyav",
+     "pic": "🐱",
+     "notes": "G4:1 E4:1 G4:1 E4:1 A4:1 G4:1 C5:2 C5:2"
+    },
+    {
+     "ar": "والكلب بيقول، هاو هاو هاو",
+     "tr": "Köpek diyor ki, hav hav hav",
+     "pic": "🐶",
+     "notes": "E4:1 E4:1 D4:1 E4:1 G4:1 R:1 G4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "والبطّة بتقول، كواك كواك",
+     "tr": "Ördek diyor ki, vak vak",
+     "pic": "🦆",
+     "notes": "F4:1 D4:1 F4:1 D4:1 G4:1 F4:1 E4:2 E4:2"
+    },
+    {
+     "ar": "يلّا يا كرم، نغنّي سوا",
+     "tr": "Hadi Kerem, birlikte söyleyelim",
+     "pic": "👦🎶",
+     "notes": "C5:1 A4:1 G4:1 E4:1 D4:1 E4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m08",
+   "title": "حيوانات الغابة",
+   "title_tr": "Orman hayvanları",
+   "topic": "animals",
+   "pic": "🦁",
+   "bpm": 92,
+   "lines": [
+    {
+     "ar": "الأسد ملك الغابة",
+     "tr": "Aslan ormanın kralı",
+     "pic": "🦁👑",
+     "notes": "A3:1 C4:1 E4:1 A4:2 G4:1 E4:1 D4:1 E4:2"
+    },
+    {
+     "ar": "الفيل عنده خرطوم طويل",
+     "tr": "Filin uzun bir hortumu var",
+     "pic": "🐘",
+     "notes": "C4:1 E4:1 G4:1 C5:2 B4:1 G4:1 A4:2"
+    },
+    {
+     "ar": "القرد بينطّ عالشجرة",
+     "tr": "Maymun ağaca zıplıyor",
+     "pic": "🐒🌳",
+     "notes": "E4:1 E4:1 G4:1 A4:1 G4:1 E4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "الزرافة رقبتها طويلة",
+     "tr": "Zürafanın boynu uzun",
+     "pic": "🦒",
+     "notes": "A3:1 C4:1 E4:1 A4:2 G4:1 E4:1 D4:1 E4:2"
+    },
+    {
+     "ar": "الحيّة بتمشي، سسس سسس",
+     "tr": "Yılan sürünüyor, sss sss",
+     "pic": "🐍",
+     "notes": "E4:1 E4:1 G4:1 A4:1 G4:1 E4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "بنحبّ كل الحيوانات",
+     "tr": "Bütün hayvanları seviyoruz",
+     "pic": "❤️🐾",
+     "notes": "G4:1 A4:1 C5:1 A4:1 G4:1 E4:1 A4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m09",
+   "title": "عيلتي الحلوة",
+   "title_tr": "Güzel ailem",
+   "topic": "family",
+   "pic": "👨‍👩‍👦",
+   "bpm": 90,
+   "lines": [
+    {
+     "ar": "هاد بابا، بحبّه كتير",
+     "tr": "Bu babam, onu çok seviyorum",
+     "pic": "👨❤️",
+     "notes": "Bb4:1 A4:1 G4:1 F4:1 G4:1 A4:1 F4:2"
+    },
+    {
+     "ar": "هاي ماما، أحلى ماما",
+     "tr": "Bu annem, en güzel anne",
+     "pic": "👩💐",
+     "notes": "Bb4:1 A4:1 G4:1 F4:1 G4:1 A4:1 F4:2"
+    },
+    {
+     "ar": "هاد جدّو، بيحكيلي حكايات",
+     "tr": "Bu dedem, bana masal anlatıyor",
+     "pic": "👴📖",
+     "notes": "D5:1 C5:1 Bb4:1 A4:1 Bb4:1 C5:1 A4:2"
+    },
+    {
+     "ar": "هاي تيتا، بتعمللي كعكة",
+     "tr": "Bu ninem, bana kek yapıyor",
+     "pic": "👵🍰",
+     "notes": "D5:1 C5:1 Bb4:1 A4:1 Bb4:1 C5:1 A4:2"
+    },
+    {
+     "ar": "وأنا كرم، الصبي الصغير",
+     "tr": "Ben de Kerem, küçük oğlan",
+     "pic": "👦",
+     "notes": "Bb4:1 A4:1 G4:1 F4:1 G4:1 A4:1 F4:2"
+    },
+    {
+     "ar": "عيلتي الحلوة، بحبّكن كلّكن",
+     "tr": "Güzel ailem, hepinizi seviyorum",
+     "pic": "👨‍👩‍👦❤️",
+     "notes": "F4:1 G4:1 A4:1 Bb4:1 C5:1 A4:1 G4:1 F4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m10",
+   "title": "بوسة لماما",
+   "title_tr": "Anneme öpücük",
+   "topic": "family",
+   "pic": "😘",
+   "bpm": 100,
+   "lines": [
+    {
+     "ar": "بوسة لماما، صباح الخير",
+     "tr": "Anneme öpücük, günaydın",
+     "pic": "😘👩",
+     "notes": "E4:1 G4:1 G4:1 R:1 A4:1 G4:1 E4:2"
+    },
+    {
+     "ar": "بوسة لبابا، صباح الخير",
+     "tr": "Babama öpücük, günaydın",
+     "pic": "😘👨",
+     "notes": "D4:1 F4:1 F4:1 R:1 G4:1 F4:1 D4:2"
+    },
+    {
+     "ar": "حضنة لجدّو، حضنة لتيتا",
+     "tr": "Dedeme sarılma, nineme sarılma",
+     "pic": "🤗👴👵",
+     "notes": "C4:1 E4:1 G4:1 C5:1 B4:1 G4:1 A4:2"
+    },
+    {
+     "ar": "وللبيت كلّه، حبّ كتير",
+     "tr": "Bütün eve, çok sevgi",
+     "pic": "🏠❤️",
+     "notes": "E4:1 G4:1 G4:1 R:1 A4:1 G4:1 E4:2"
+    },
+    {
+     "ar": "عيلتي معي، أنا مبسوط",
+     "tr": "Ailem yanımda, mutluyum",
+     "pic": "😊",
+     "notes": "G4:1 E4:1 D4:1 E4:1 D4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m11",
+   "title": "هاد راسي",
+   "title_tr": "Bu benim başım",
+   "topic": "body",
+   "pic": "👦",
+   "bpm": 108,
+   "lines": [
+    {
+     "ar": "هاد راسي، بهزّ راسي",
+     "tr": "Bu başım, başımı sallıyorum",
+     "pic": "👦",
+     "notes": "G4:1 G4:1 A4:1 G4:1 R:1 E4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "هدول عيوني، بشوف فيهن",
+     "tr": "Bunlar gözlerim, onlarla görüyorum",
+     "pic": "👀",
+     "notes": "A4:1 A4:1 B4:1 A4:1 R:1 F4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "وهاد أنفي، بشمّ الوردة",
+     "tr": "Bu burnum, gülü kokluyorum",
+     "pic": "👃🌹",
+     "notes": "G4:1 G4:1 A4:1 G4:1 R:1 E4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "وهاد تمّي، باكل فيه",
+     "tr": "Bu ağzım, onunla yiyorum",
+     "pic": "👄🍎",
+     "notes": "A4:1 A4:1 B4:1 A4:1 R:1 F4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "هدول إدنيّ، بسمع فيهن",
+     "tr": "Bunlar kulaklarım, onlarla duyuyorum",
+     "pic": "👂🎵",
+     "notes": "G4:1 G4:1 A4:1 G4:1 R:1 E4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "هدول إيديّ، بصفّق فيهن",
+     "tr": "Bunlar ellerim, onlarla alkışlıyorum",
+     "pic": "👏",
+     "notes": "A4:1 A4:1 B4:1 A4:1 R:1 F4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "هدول إجريّ، بنطّ فيهن",
+     "tr": "Bunlar bacaklarım, onlarla zıplıyorum",
+     "pic": "🦵🦘",
+     "notes": "C5:1 C5:1 G4:1 G4:1 E4:1 D4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m12",
+   "title": "حرّك جسمك",
+   "title_tr": "Vücudunu oynat",
+   "topic": "body",
+   "pic": "🤸",
+   "bpm": 124,
+   "lines": [
+    {
+     "ar": "حرّك راسك يمين وشمال",
+     "tr": "Başını sağa sola oynat",
+     "pic": "👦↔️",
+     "notes": "D4:0.5 D4:0.5 F#4:1 A4:1 A4:1 B4:1 A4:2"
+    },
+    {
+     "ar": "ارفع إيديك لفوق لفوق",
+     "tr": "Ellerini yukarı kaldır",
+     "pic": "🙌⬆️",
+     "notes": "E4:0.5 E4:0.5 G4:1 B4:1 B4:1 C#5:1 B4:2"
+    },
+    {
+     "ar": "دقّ بإجريك عالأرض",
+     "tr": "Ayaklarınla yere vur",
+     "pic": "🦶",
+     "notes": "A4:1 F#4:1 A4:1 F#4:1 E4:1 D4:1 E4:2"
+    },
+    {
+     "ar": "لفّ لفّة متل الطيّارة",
+     "tr": "Uçak gibi bir tur dön",
+     "pic": "✈️🔄",
+     "notes": "E4:0.5 E4:0.5 G4:1 B4:1 B4:1 C#5:1 B4:2"
+    },
+    {
+     "ar": "وهلّق اقعد وارتاح",
+     "tr": "Şimdi otur ve dinlen",
+     "pic": "🧘😌",
+     "notes": "F#4:1 E4:1 D4:1 E4:1 F#4:1 D4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m13",
+   "title": "صباح الخير يا شمس",
+   "title_tr": "Günaydın güneş",
+   "topic": "routine",
+   "pic": "🌅",
+   "bpm": 98,
+   "lines": [
+    {
+     "ar": "فقت الصبح، صباح الخير",
+     "tr": "Sabah uyandım, günaydın",
+     "pic": "☀️😊",
+     "notes": "C4:1 E4:1 G4:1 G4:1 R:1 A4:1 G4:2"
+    },
+    {
+     "ar": "بغسّل وجّي بالمي",
+     "tr": "Yüzümü suyla yıkıyorum",
+     "pic": "💧😊",
+     "notes": "F4:1 A4:1 C5:1 C5:1 B4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "بلبس تيابي لحالي",
+     "tr": "Kıyafetlerimi kendim giyiyorum",
+     "pic": "👕👖",
+     "notes": "E4:1 G4:1 A4:1 G4:1 F4:1 D4:1 E4:2"
+    },
+    {
+     "ar": "بفطر وبشرب حليب",
+     "tr": "Kahvaltı yapıp süt içiyorum",
+     "pic": "🥛🍞",
+     "notes": "F4:1 A4:1 C5:1 C5:1 B4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "وبروح ألعب مبسوط",
+     "tr": "Mutlu mutlu oynamaya gidiyorum",
+     "pic": "🧸😄",
+     "notes": "G4:1 F4:1 E4:1 D4:1 D4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m14",
+   "title": "فرشاية سناني",
+   "title_tr": "Diş fırçam",
+   "topic": "routine",
+   "pic": "🪥",
+   "bpm": 120,
+   "lines": [
+    {
+     "ar": "فرشاية ومعجون، يلّا نبلّش",
+     "tr": "Fırça ve macun, hadi başlayalım",
+     "pic": "🪥",
+     "notes": "G4:1 A4:1 B4:1 G4:1 D5:1 B4:1 G4:2"
+    },
+    {
+     "ar": "فوق وتحت، فوق وتحت",
+     "tr": "Yukarı aşağı, yukarı aşağı",
+     "pic": "⬆️⬇️",
+     "notes": "D5:1 D4:1 D5:1 D4:1 R:1 G4:2"
+    },
+    {
+     "ar": "لقدّام ولورا، لفّ لفّ",
+     "tr": "İleri geri, döndür döndür",
+     "pic": "🔄",
+     "notes": "E4:0.5 F#4:0.5 G4:1 A4:1 B4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "تفّ المي، شطّف تمّك",
+     "tr": "Suyu tükür, ağzını çalkala",
+     "pic": "💧",
+     "notes": "B4:1 A4:1 G4:1 F#4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "سناني بيضا وبتلمع",
+     "tr": "Dişlerim bembeyaz parlıyor",
+     "pic": "✨😁",
+     "notes": "G4:1 A4:1 B4:1 G4:1 D5:1 B4:1 G4:2"
+    },
+    {
+     "ar": "كل يوم الصبح والمسا",
+     "tr": "Her gün sabah ve akşam",
+     "pic": "☀️🌙",
+     "notes": "G4:1 B4:1 D5:1 B4:1 A4:1 F#4:1 G4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m15",
+   "title": "نام يا كرم",
+   "title_tr": "Uyu Kerem",
+   "topic": "routine",
+   "pic": "🌙",
+   "bpm": 68,
+   "lines": [
+    {
+     "ar": "نام يا كرم، القمر طلع",
+     "tr": "Uyu Kerem, ay doğdu",
+     "pic": "🌙",
+     "notes": "E4:2 G4:1 A4:1 G4:2 E4:1 D4:3"
+    },
+    {
+     "ar": "النجوم عم تلمع بالسما",
+     "tr": "Yıldızlar gökyüzünde parlıyor",
+     "pic": "⭐✨",
+     "notes": "E4:1 G4:1 A4:1 C5:1 B4:1 A4:1 G4:3"
+    },
+    {
+     "ar": "سكّر عيونك يا حبيبي",
+     "tr": "Gözlerini kapat canım",
+     "pic": "😴",
+     "notes": "E4:2 G4:1 A4:1 G4:2 E4:1 D4:3"
+    },
+    {
+     "ar": "ماما جنبك، وبابا كمان",
+     "tr": "Annen yanında, baban da",
+     "pic": "👩👨",
+     "notes": "E4:1 G4:1 A4:1 C5:1 B4:1 A4:1 G4:3"
+    },
+    {
+     "ar": "بكرا منلعب، تصبح على خير",
+     "tr": "Yarın oynarız, iyi geceler",
+     "pic": "🛏️💤",
+     "notes": "A4:2 G4:1 E4:1 D4:1 E4:1 C4:4"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m16",
+   "title": "صحتين",
+   "title_tr": "Afiyet olsun",
+   "topic": "food",
+   "pic": "🍎",
+   "bpm": 110,
+   "lines": [
+    {
+     "ar": "تفّاحة حمرا، طعمها طيّب",
+     "tr": "Kırmızı elma, tadı güzel",
+     "pic": "🍎",
+     "notes": "A4:1 C5:1 A4:1 E4:1 F4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "موزة صفرا، بقشّرها لحالي",
+     "tr": "Sarı muz, kendim soyuyorum",
+     "pic": "🍌",
+     "notes": "D4:1 F4:1 A4:1 G4:1 F4:1 E4:1 A4:2"
+    },
+    {
+     "ar": "خيارة خضرا، كرمش كرمش",
+     "tr": "Yeşil salatalık, kıtır kıtır",
+     "pic": "🥒",
+     "notes": "C5:0.5 C5:0.5 A4:1 C5:0.5 C5:0.5 A4:1 G4:2"
+    },
+    {
+     "ar": "خبزة وجبنة، ولبنة كمان",
+     "tr": "Ekmek ve peynir, labne de",
+     "pic": "🍞🧀",
+     "notes": "A4:1 C5:1 A4:1 E4:1 F4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "بشرب مي، وبقول الحمد لله",
+     "tr": "Su içiyorum ve elhamdülillah diyorum",
+     "pic": "💧🙏",
+     "notes": "D4:1 F4:1 A4:1 G4:1 F4:1 E4:1 A4:2"
+    },
+    {
+     "ar": "صحتين صحتين يا كرم",
+     "tr": "Afiyet olsun Kerem",
+     "pic": "😋👦",
+     "notes": "F4:1 E4:1 D4:1 E4:1 C4:1 D4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m17",
+   "title": "بيب بيب",
+   "title_tr": "Düt düt",
+   "topic": "cars",
+   "pic": "🚗",
+   "bpm": 126,
+   "lines": [
+    {
+     "ar": "السيّارة بتمشي، بيب بيب",
+     "tr": "Araba gidiyor, düt düt",
+     "pic": "🚗",
+     "notes": "C4:1 C4:1 E4:1 G4:1 R:1 C5:1 C5:2"
+    },
+    {
+     "ar": "الباص الكبير، فيه ولاد كتير",
+     "tr": "Büyük otobüste çok çocuk var",
+     "pic": "🚌👧👦",
+     "notes": "D4:1 F4:1 A4:1 G4:1 F4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "سيّارة الإطفاء، ني نو ني نو",
+     "tr": "İtfaiye arabası, viu viu",
+     "pic": "🚒",
+     "notes": "A4:1 F4:1 A4:1 F4:1 A4:1 F4:1 A4:2"
+    },
+    {
+     "ar": "الضوّ الأحمر، وقّف!",
+     "tr": "Kırmızı ışık, dur!",
+     "pic": "🚦🔴",
+     "notes": "G4:1 G4:1 E4:1 R:1 G4:2"
+    },
+    {
+     "ar": "الضوّ الأخضر، يلّا امشي!",
+     "tr": "Yeşil ışık, hadi git!",
+     "pic": "🟢🚗",
+     "notes": "G4:1 G4:1 E4:1 R:1 G4:2"
+    },
+    {
+     "ar": "الشاحنة بتحمل أغراض",
+     "tr": "Kamyon eşya taşıyor",
+     "pic": "🚚📦",
+     "notes": "D4:1 F4:1 A4:1 G4:1 F4:1 E4:1 D4:2"
+    },
+    {
+     "ar": "كرم بيسوق، بيب بيب بيب",
+     "tr": "Kerem sürüyor, düt düt düt",
+     "pic": "👦🚗",
+     "notes": "E4:1 G4:1 C5:1 C5:1 G4:1 E4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m18",
+   "title": "مرحبا مرحبا",
+   "title_tr": "Merhaba merhaba",
+   "topic": "greetings",
+   "pic": "👋",
+   "bpm": 104,
+   "lines": [
+    {
+     "ar": "مرحبا مرحبا، كيفك اليوم؟",
+     "tr": "Merhaba merhaba, bugün nasılsın?",
+     "pic": "👋😊",
+     "notes": "G4:1 E4:1 G4:1 E4:1 C5:1 B4:1 A4:2"
+    },
+    {
+     "ar": "منيح الحمد لله، وإنت كيفك؟",
+     "tr": "İyiyim çok şükür, sen nasılsın?",
+     "pic": "👍",
+     "notes": "F4:1 D4:1 F4:1 D4:1 B4:1 A4:1 G4:2"
+    },
+    {
+     "ar": "صباح الخير، صباح النور",
+     "tr": "Günaydın, sana da günaydın",
+     "pic": "☀️",
+     "notes": "E4:1 F4:1 G4:2 A4:1 B4:1 C5:2"
+    },
+    {
+     "ar": "مسا الخير، مسا النور",
+     "tr": "İyi akşamlar, sana da iyi akşamlar",
+     "pic": "🌆",
+     "notes": "E4:1 F4:1 G4:2 A4:1 B4:1 C5:2"
+    },
+    {
+     "ar": "شكراً كتير، أهلاً وسهلاً",
+     "tr": "Çok teşekkürler, rica ederim",
+     "pic": "🙏",
+     "notes": "G4:1 E4:1 G4:1 E4:1 C5:1 B4:1 A4:2"
+    },
+    {
+     "ar": "باي باي، مع السلامة",
+     "tr": "Bay bay, güle güle",
+     "pic": "👋🚪",
+     "notes": "C5:1 A4:1 G4:1 E4:1 D4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m19",
+   "title": "غسّل إيديك",
+   "title_tr": "Ellerini yıka",
+   "topic": "cleaning",
+   "pic": "🧼",
+   "bpm": 112,
+   "lines": [
+    {
+     "ar": "فتّح الحنفية، شوي شوي",
+     "tr": "Musluğu aç, yavaş yavaş",
+     "pic": "🚰",
+     "notes": "E4:1 E4:1 F#4:1 G#4:1 A4:1 B4:2"
+    },
+    {
+     "ar": "حطّ الصابون، فرك فرك فرك",
+     "tr": "Sabunu koy, ovala ovala",
+     "pic": "🧼👐",
+     "notes": "A4:1 B4:1 C#5:1 R:0.5 C#5:0.5 C#5:0.5 C#5:0.5 B4:2"
+    },
+    {
+     "ar": "بين الأصابيع، وعلى الضهر",
+     "tr": "Parmakların arası ve elin üstü",
+     "pic": "🖐️",
+     "notes": "B4:1 A4:1 G#4:1 A4:1 B4:1 G#4:1 E4:2"
+    },
+    {
+     "ar": "شطّف بالمي، راحت الرغوة",
+     "tr": "Suyla durula, köpük gitti",
+     "pic": "💧🫧",
+     "notes": "E4:1 E4:1 F#4:1 G#4:1 A4:1 B4:2"
+    },
+    {
+     "ar": "نشّف بالمنشفة، إيديك نضاف",
+     "tr": "Havluyla kurula, ellerin tertemiz",
+     "pic": "✨🙌",
+     "notes": "B4:1 A4:1 G#4:1 A4:1 B4:1 G#4:1 E4:2"
+    },
+    {
+     "ar": "هيك منغسّل قبل الأكل",
+     "tr": "Yemekten önce böyle yıkarız",
+     "pic": "🍽️👏",
+     "notes": "F#4:1 A4:1 B4:1 A4:1 G#4:1 F#4:1 E4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "m20",
+   "title": "شو حاسس؟",
+   "title_tr": "Ne hissediyorsun?",
+   "topic": "feelings",
+   "pic": "😊",
+   "bpm": 88,
+   "lines": [
+    {
+     "ar": "أنا مبسوط، وجّي عم يضحك",
+     "tr": "Mutluyum, yüzüm gülüyor",
+     "pic": "😄",
+     "notes": "C4:1 D4:1 E4:1 G4:1 E4:1 D4:1 E4:2"
+    },
+    {
+     "ar": "أنا زعلان، بدّي حضنة",
+     "tr": "Üzgünüm, sarılmak istiyorum",
+     "pic": "😢🤗",
+     "notes": "C4:1 D4:1 Eb4:1 F4:1 Eb4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "أنا خايف، ماما معي",
+     "tr": "Korkuyorum, annem yanımda",
+     "pic": "😨👩",
+     "notes": "C4:1 D4:1 Eb4:1 F4:1 Eb4:1 D4:1 C4:2"
+    },
+    {
+     "ar": "أنا معصّب، بتنفّس شوي",
+     "tr": "Kızgınım, biraz nefes alıyorum",
+     "pic": "😠🌬️",
+     "notes": "G4:1 F4:1 E4:1 D4:1 E4:1 F4:1 G4:2"
+    },
+    {
+     "ar": "أنا تعبان، بدّي نام",
+     "tr": "Yorgunum, uyumak istiyorum",
+     "pic": "😴",
+     "notes": "G4:1 F4:1 E4:1 D4:1 E4:1 F4:1 G4:2"
+    },
+    {
+     "ar": "كل المشاعر، منحكي عنها",
+     "tr": "Bütün duygular hakkında konuşuruz",
+     "pic": "💬❤️",
+     "notes": "C4:1 D4:1 E4:1 G4:1 E4:1 D4:1 E4:2"
+    },
+    {
+     "ar": "وهلّق كرم مبسوط كتير",
+     "tr": "Şimdi Kerem çok mutlu",
+     "pic": "😊👦",
+     "notes": "E4:1 G4:1 A4:1 G4:1 E4:1 D4:1 C4:3"
+    }
+   ],
+   "review": "needs_native_review"
+  }
+ ]
+}

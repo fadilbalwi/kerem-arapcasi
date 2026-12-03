@@ -1,0 +1,2518 @@
+{
+ "stories": [
+  {
+   "id": "s01",
+   "title": "كرم والسيارة الحمرا",
+   "title_tr": "Kerem ve kırmızı araba",
+   "cover": "🚗",
+   "level": 1,
+   "scenes": [
+    {
+     "pic": "👦🚗",
+     "text": "كرم عندو سيارة حمرا زغيرة.",
+     "tr": "Kerem'in küçük kırmızı bir arabası var."
+    },
+    {
+     "pic": "🚗💨",
+     "text": "السيارة بتمشي: بيب بيب! السيارة سريعة.",
+     "tr": "Araba gidiyor: düt düt! Araba hızlı."
+    },
+    {
+     "pic": "🚗🛋️",
+     "text": "السيارة الحمرا بتروح تحت الكنباية.",
+     "tr": "Kırmızı araba kanepenin altına gidiyor."
+    },
+    {
+     "pic": "👦❓",
+     "text": "كرم بيقول: وين سيارتي؟ وين السيارة الحمرا؟",
+     "tr": "Kerem diyor: Arabam nerede? Kırmızı araba nerede?"
+    },
+    {
+     "pic": "👩🚗",
+     "text": "ماما بتلاقي السيارة. هي هي، تحت الكنباية!",
+     "tr": "Annem arabayı buluyor. İşte orada, kanepenin altında!"
+    },
+    {
+     "pic": "👦🚗🏠",
+     "text": "كرم بيحطّ السيارة الحمرا جنب تختو. تصبحي على خير يا سيارة!",
+     "tr": "Kerem kırmızı arabayı yatağının yanına koyuyor. İyi geceler araba!"
+    },
+    {
+     "pic": "👦🚗😄",
+     "text": "كرم مبسوط كتير. شكراً ماما! بيب بيب!",
+     "tr": "Kerem çok mutlu. Teşekkürler anne! Düt düt!"
+    }
+   ],
+   "words": [
+    "سيارة",
+    "أحمر",
+    "زغير",
+    "سريع",
+    "وين"
+   ],
+   "questions": [
+    {
+     "q": "شو لون سيارة كرم؟",
+     "q_tr": "Kerem'in arabası ne renk?",
+     "options": [
+      {
+       "pic": "🔵",
+       "ar": "أزرق"
+      },
+      {
+       "pic": "🔴",
+       "ar": "أحمر"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مين لاقى السيارة؟",
+     "q_tr": "Arabayı kim buldu?",
+     "options": [
+      {
+       "pic": "👩",
+       "ar": "ماما"
+      },
+      {
+       "pic": "👴",
+       "ar": "جدو"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s02",
+   "title": "كرم بحديقة الحيوانات",
+   "title_tr": "Kerem hayvanat bahçesinde",
+   "cover": "🦁",
+   "level": 2,
+   "scenes": [
+    {
+     "pic": "👦👨🦓",
+     "text": "كرم وبابا رايحين على حديقة الحيوانات. يلّا!",
+     "tr": "Kerem ve babası hayvanat bahçesine gidiyorlar. Haydi!"
+    },
+    {
+     "pic": "🐘",
+     "text": "هاد فيل. الفيل كبير كتير، وعندو خرطوم طويل.",
+     "tr": "Bu bir fil. Fil çok büyük ve uzun bir hortumu var."
+    },
+    {
+     "pic": "🦒",
+     "text": "هاي زرافة. رقبتها طويلة طويلة!",
+     "tr": "Bu bir zürafa. Boynu upuzun!"
+    },
+    {
+     "pic": "🐒🍌",
+     "text": "القرد عم ياكل موزة. القرد بيضحّك كرم.",
+     "tr": "Maymun muz yiyor. Maymun Kerem'i güldürüyor."
+    },
+    {
+     "pic": "🦁😴",
+     "text": "الأسد نايم تحت الشجرة. هس هس، الأسد نايم.",
+     "tr": "Aslan ağacın altında uyuyor. Şşş, aslan uyuyor."
+    },
+    {
+     "pic": "👦👋",
+     "text": "كرم بيقول: باي باي يا فيل، باي باي يا قرد!",
+     "tr": "Kerem diyor: Hoşça kal fil, hoşça kal maymun!"
+    }
+   ],
+   "words": [
+    "فيل",
+    "زرافة",
+    "قرد",
+    "أسد",
+    "طويل"
+   ],
+   "questions": [
+    {
+     "q": "شو عم ياكل القرد؟",
+     "q_tr": "Maymun ne yiyor?",
+     "options": [
+      {
+       "pic": "🍎",
+       "ar": "تفاحة"
+      },
+      {
+       "pic": "🥕",
+       "ar": "جزرة"
+      },
+      {
+       "pic": "🍌",
+       "ar": "موزة"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "مين رقبتو طويلة؟",
+     "q_tr": "Kimin boynu uzun?",
+     "options": [
+      {
+       "pic": "🦒",
+       "ar": "الزرافة"
+      },
+      {
+       "pic": "🐒",
+       "ar": "القرد"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "شو عم يعمل الأسد؟",
+     "q_tr": "Aslan ne yapıyor?",
+     "options": [
+      {
+       "pic": "🍌",
+       "ar": "عم ياكل"
+      },
+      {
+       "pic": "😴",
+       "ar": "نايم"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s03",
+   "title": "كرم وماما بالسوق",
+   "title_tr": "Kerem ve annesi pazarda",
+   "cover": "🧺",
+   "level": 3,
+   "scenes": [
+    {
+     "pic": "👩👦🧺",
+     "text": "ماما وكرم رايحين عالسوق. ماما معها سلّة كبيرة.",
+     "tr": "Annesi ve Kerem pazara gidiyorlar. Annesinin büyük bir sepeti var."
+    },
+    {
+     "pic": "🍅🥒",
+     "text": "بالسوق في بندورة حمرا وخيار أخضر.",
+     "tr": "Pazarda kırmızı domates ve yeşil salatalık var."
+    },
+    {
+     "pic": "👩🍅",
+     "text": "ماما بتقول: بدّي كيلو بندورة لو سمحت.",
+     "tr": "Annesi diyor: Bir kilo domates istiyorum lütfen."
+    },
+    {
+     "pic": "👦🍊",
+     "text": "كرم بيشوف البرتقان. بيقول: ماما، بدّي برتقان!",
+     "tr": "Kerem portakalları görüyor. Diyor: Anne, portakal istiyorum!"
+    },
+    {
+     "pic": "👨‍🌾🍊🎁",
+     "text": "البيّاع بيعطي كرم برتقانة زغيرة هدية. كرم بيقول: شكراً عمّو!",
+     "tr": "Satıcı Kerem'e hediye olarak küçük bir portakal veriyor. Kerem diyor: Teşekkürler amca!"
+    },
+    {
+     "pic": "🧺🍅🍊🥒",
+     "text": "السلّة صارت مليانة. ماما وكرم راجعين عالبيت مبسوطين.",
+     "tr": "Sepet doldu. Annesi ve Kerem mutlu bir şekilde eve dönüyorlar."
+    }
+   ],
+   "words": [
+    "سوق",
+    "بندورة",
+    "خيار",
+    "برتقان",
+    "سلّة",
+    "بدّي"
+   ],
+   "questions": [
+    {
+     "q": "شو بدّو كرم من السوق؟",
+     "q_tr": "Kerem pazardan ne istiyor?",
+     "options": [
+      {
+       "pic": "🍌",
+       "ar": "موز"
+      },
+      {
+       "pic": "🍊",
+       "ar": "برتقان"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو لون الخيار؟",
+     "q_tr": "Salatalık ne renk?",
+     "options": [
+      {
+       "pic": "🟢",
+       "ar": "أخضر"
+      },
+      {
+       "pic": "🔴",
+       "ar": "أحمر"
+      },
+      {
+       "pic": "🟡",
+       "ar": "أصفر"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s04",
+   "title": "كرم وبابا بالمطار",
+   "title_tr": "Kerem ve babası havalimanında",
+   "cover": "✈️",
+   "level": 5,
+   "scenes": [
+    {
+     "pic": "👨👦🧳",
+     "text": "اليوم كرم وبابا رايحين عالمطار. جدو وتيتا جايين بالطيارة!",
+     "tr": "Bugün Kerem ve babası havalimanına gidiyor. Dedesi ve babaannesi uçakla geliyor!"
+    },
+    {
+     "pic": "🏢✈️",
+     "text": "المطار كبير كتير. في ناس كتير، وكل واحد معو شنطة.",
+     "tr": "Havalimanı çok büyük. Çok insan var ve herkesin bir çantası var."
+    },
+    {
+     "pic": "👦🪟✈️",
+     "text": "كرم بيطلّع من الشبّاك. بيشوف طيارة بيضا كبيرة عم تنزل.",
+     "tr": "Kerem pencereden bakıyor. İnen büyük beyaz bir uçak görüyor."
+    },
+    {
+     "pic": "👨⏰",
+     "text": "بابا بيقول: هي طيارة جدو وتيتا! لازم نستنّى شوي.",
+     "tr": "Babası diyor: İşte dedemle babaannenin uçağı! Biraz beklememiz lazım."
+    },
+    {
+     "pic": "👦🎈",
+     "text": "كرم عم يستنّى، ومعو بالون أزرق لتيتا.",
+     "tr": "Kerem bekliyor, babaannesi için mavi bir balonu var."
+    },
+    {
+     "pic": "👴👵🧳",
+     "text": "هلّق الباب بيفتح. جدو وتيتا طالعين ومعهم شنطة حمرا.",
+     "tr": "Şimdi kapı açılıyor. Dedesi ve babaannesi kırmızı bir çantayla çıkıyorlar."
+    },
+    {
+     "pic": "👦🏃🤗",
+     "text": "كرم بيركض وبيعبّط جدو وتيتا. أهلا وسهلا!",
+     "tr": "Kerem koşuyor ve dedesine ve babaannesine sarılıyor. Hoş geldiniz!"
+    },
+    {
+     "pic": "🚗🏠❤️",
+     "text": "كلّن راجعين عالبيت بالسيارة، وكرم ماسك إيد تيتا.",
+     "tr": "Hepsi arabayla eve dönüyor, Kerem babaannesinin elini tutuyor."
+    }
+   ],
+   "words": [
+    "مطار",
+    "طيارة",
+    "شنطة",
+    "بيستنّى",
+    "شبّاك"
+   ],
+   "questions": [
+    {
+     "q": "مين جاي بالطيارة؟",
+     "q_tr": "Uçakla kim geliyor?",
+     "options": [
+      {
+       "pic": "👴",
+       "ar": "جدو وتيتا"
+      },
+      {
+       "pic": "🐱",
+       "ar": "البسّة"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "شو لون البالون؟",
+     "q_tr": "Balon ne renk?",
+     "options": [
+      {
+       "pic": "🔴",
+       "ar": "أحمر"
+      },
+      {
+       "pic": "🟢",
+       "ar": "أخضر"
+      },
+      {
+       "pic": "🔵",
+       "ar": "أزرق"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "شو عمل كرم لمّا شاف جدو وتيتا؟",
+     "q_tr": "Kerem dedesiyle babaannesini görünce ne yaptı?",
+     "options": [
+      {
+       "pic": "😴",
+       "ar": "نام"
+      },
+      {
+       "pic": "🤗",
+       "ar": "عبّطهن"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s05",
+   "title": "كرم والبسّة الزغيرة",
+   "title_tr": "Kerem ve küçük kedi",
+   "cover": "🐱",
+   "level": 1,
+   "scenes": [
+    {
+     "pic": "🐱",
+     "text": "في بسّة زغيرة بالجنينة. البسّة بيضا.",
+     "tr": "Bahçede küçük bir kedi var. Kedi beyaz."
+    },
+    {
+     "pic": "🐱🗣️",
+     "text": "البسّة بتقول: مياو، مياو.",
+     "tr": "Kedi diyor: miyav, miyav."
+    },
+    {
+     "pic": "👦🐱",
+     "text": "كرم بيقول: مرحبا يا بسّة! شو بدّك؟",
+     "tr": "Kerem diyor: Merhaba kedicik! Ne istiyorsun?"
+    },
+    {
+     "pic": "👩🥛",
+     "text": "ماما بتجيب حليب. كرم بيعطي الحليب للبسّة.",
+     "tr": "Annesi süt getiriyor. Kerem sütü kediye veriyor."
+    },
+    {
+     "pic": "🐱🥛",
+     "text": "البسّة عم تشرب الحليب. البسّة جوعانة.",
+     "tr": "Kedi sütü içiyor. Kedi aç."
+    },
+    {
+     "pic": "👦🐱😊",
+     "text": "البسّة بتقول: مياو! يعني شكراً كرم. كرم مبسوط.",
+     "tr": "Kedi diyor: Miyav! Yani teşekkürler Kerem. Kerem mutlu."
+    },
+    {
+     "pic": "🐱😴",
+     "text": "البسّة الزغيرة بتنام جنب كرم. نامي يا بسّة.",
+     "tr": "Küçük kedi Kerem'in yanında uyuyor. Uyu kedicik."
+    }
+   ],
+   "words": [
+    "بسّة",
+    "زغير",
+    "حليب",
+    "أبيض"
+   ],
+   "questions": [
+    {
+     "q": "شو بتشرب البسّة؟",
+     "q_tr": "Kedi ne içiyor?",
+     "options": [
+      {
+       "pic": "💧",
+       "ar": "مي"
+      },
+      {
+       "pic": "🥛",
+       "ar": "حليب"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو بتقول البسّة؟",
+     "q_tr": "Kedi ne diyor?",
+     "options": [
+      {
+       "pic": "🐱",
+       "ar": "مياو"
+      },
+      {
+       "pic": "🐶",
+       "ar": "هاو هاو"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s06",
+   "title": "كرم عند الدكتور",
+   "title_tr": "Kerem doktorda",
+   "cover": "🩺",
+   "level": 4,
+   "scenes": [
+    {
+     "pic": "👩👦🏥",
+     "text": "اليوم كرم وماما رايحين لعند الدكتور. كرم مو مريض، بس بدّو يشوف إذا كبران.",
+     "tr": "Bugün Kerem ve annesi doktora gidiyor. Kerem hasta değil, sadece ne kadar büyüdüğüne bakılacak."
+    },
+    {
+     "pic": "👨‍⚕️😊",
+     "text": "الدكتور بيضحك وبيقول: أهلين كرم! كيفك يا بطل؟",
+     "tr": "Doktor gülümsüyor ve diyor: Merhaba Kerem! Nasılsın kahraman?"
+    },
+    {
+     "pic": "📏👦",
+     "text": "الدكتور بيقيس طول كرم. واو، كرم صار طويل!",
+     "tr": "Doktor Kerem'in boyunu ölçüyor. Vay, Kerem uzamış!"
+    },
+    {
+     "pic": "🩺❤️",
+     "text": "الدكتور بيسمع قلب كرم بالسمّاعة: دُم دُم، دُم دُم.",
+     "tr": "Doktor stetoskopla Kerem'in kalbini dinliyor: güm güm, güm güm."
+    },
+    {
+     "pic": "👦👄",
+     "text": "الدكتور بيقول: افتح تمّك وقول آآآ. كرم بيفتح تمّو كبير.",
+     "tr": "Doktor diyor: Ağzını aç ve aaa de. Kerem ağzını kocaman açıyor."
+    },
+    {
+     "pic": "👨‍⚕️👍",
+     "text": "الدكتور بيقول: كرم شاطر كتير، وصحتو منيحة!",
+     "tr": "Doktor diyor: Kerem çok akıllı ve sağlığı çok iyi!"
+    },
+    {
+     "pic": "👦⭐",
+     "text": "الدكتور بيعطي كرم نجمة لزّيقة. كرم بيقول: شكراً دكتور!",
+     "tr": "Doktor Kerem'e yapışkanlı bir yıldız veriyor. Kerem diyor: Teşekkürler doktor!"
+    }
+   ],
+   "words": [
+    "دكتور",
+    "قلب",
+    "تم",
+    "طويل",
+    "شاطر"
+   ],
+   "questions": [
+    {
+     "q": "شو سمع الدكتور بالسمّاعة؟",
+     "q_tr": "Doktor stetoskopla neyi dinledi?",
+     "options": [
+      {
+       "pic": "❤️",
+       "ar": "القلب"
+      },
+      {
+       "pic": "🦶",
+       "ar": "الإجر"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "شو أعطى الدكتور لكرم؟",
+     "q_tr": "Doktor Kerem'e ne verdi?",
+     "options": [
+      {
+       "pic": "🍬",
+       "ar": "سكّرة"
+      },
+      {
+       "pic": "🎈",
+       "ar": "بالون"
+      },
+      {
+       "pic": "⭐",
+       "ar": "نجمة"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s07",
+   "title": "كرم بالمزرعة",
+   "title_tr": "Kerem çiftlikte",
+   "cover": "🐄",
+   "level": 3,
+   "scenes": [
+    {
+     "pic": "👦👴🚜",
+     "text": "كرم وجدو بالمزرعة. جدو عندو تراكتور أخضر.",
+     "tr": "Kerem ve dedesi çiftlikte. Dedesinin yeşil bir traktörü var."
+    },
+    {
+     "pic": "🐄",
+     "text": "هي البقرة. البقرة بتقول: مووو. البقرة بتعطينا حليب.",
+     "tr": "İşte inek. İnek diyor: möö. İnek bize süt veriyor."
+    },
+    {
+     "pic": "🐔🥚",
+     "text": "هي الجاجة. الجاجة بتقول: بق بق. الجاجة بتعطينا بيض.",
+     "tr": "İşte tavuk. Tavuk diyor: gıt gıt. Tavuk bize yumurta veriyor."
+    },
+    {
+     "pic": "🐑",
+     "text": "هاد الخاروف. الخاروف بيقول: ماااع. صوفو أبيض ونعم.",
+     "tr": "Bu koyun. Koyun diyor: meee. Yünü beyaz ve yumuşak."
+    },
+    {
+     "pic": "👦🥚🧺",
+     "text": "كرم بيجمع البيض بالسلّة. واحدة، تنتين، تلاتة. شوي شوي!",
+     "tr": "Kerem yumurtaları sepete topluyor. Bir, iki, üç. Yavaş yavaş!"
+    },
+    {
+     "pic": "👴👍",
+     "text": "جدو بيقول: برافو كرم، إنت مزارع شاطر!",
+     "tr": "Dedesi diyor: Aferin Kerem, sen akıllı bir çiftçisin!"
+    }
+   ],
+   "words": [
+    "مزرعة",
+    "بقرة",
+    "جاجة",
+    "خاروف",
+    "بيض"
+   ],
+   "questions": [
+    {
+     "q": "مين بتعطينا بيض؟",
+     "q_tr": "Bize kim yumurta veriyor?",
+     "options": [
+      {
+       "pic": "🐄",
+       "ar": "البقرة"
+      },
+      {
+       "pic": "🐔",
+       "ar": "الجاجة"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو بيقول الخاروف؟",
+     "q_tr": "Koyun ne diyor?",
+     "options": [
+      {
+       "pic": "🐄",
+       "ar": "مووو"
+      },
+      {
+       "pic": "🐱",
+       "ar": "مياو"
+      },
+      {
+       "pic": "🐑",
+       "ar": "ماااع"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "شو لون التراكتور تبع جدو؟",
+     "q_tr": "Dedesinin traktörü ne renk?",
+     "options": [
+      {
+       "pic": "🟢",
+       "ar": "أخضر"
+      },
+      {
+       "pic": "🔴",
+       "ar": "أحمر"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s08",
+   "title": "كرم والتران السريع",
+   "title_tr": "Kerem ve hızlı tren",
+   "cover": "🚆",
+   "level": 2,
+   "scenes": [
+    {
+     "pic": "👦👨🚉",
+     "text": "كرم وبابا بالمحطة. بدّن يركبوا التران.",
+     "tr": "Kerem ve babası istasyonda. Trene binmek istiyorlar."
+    },
+    {
+     "pic": "🚆💨",
+     "text": "هي التران جاي! التران طويل وسريع. تشو تشو!",
+     "tr": "İşte tren geliyor! Tren uzun ve hızlı. Çuf çuf!"
+    },
+    {
+     "pic": "👦🪑",
+     "text": "كرم بيطلع عالتران وبيقعد جنب الشبّاك.",
+     "tr": "Kerem trene biniyor ve pencerenin yanına oturuyor."
+    },
+    {
+     "pic": "🌳🐄🏠",
+     "text": "كرم بيشوف شجر وبقرات وبيوت. كلّو عم يركض!",
+     "tr": "Kerem ağaçlar, inekler ve evler görüyor. Hepsi koşuyor gibi!"
+    },
+    {
+     "pic": "👦😄",
+     "text": "كرم بيقول: بابا، التران سريع كتير! بحبّ التران.",
+     "tr": "Kerem diyor: Baba, tren çok hızlı! Treni seviyorum."
+    },
+    {
+     "pic": "🚆🛑",
+     "text": "التران بيوقف. وصلنا! باي باي يا تران.",
+     "tr": "Tren duruyor. Vardık! Hoşça kal tren."
+    }
+   ],
+   "words": [
+    "تران",
+    "سريع",
+    "محطة",
+    "شبّاك",
+    "طويل"
+   ],
+   "questions": [
+    {
+     "q": "مين راكب التران مع كرم؟",
+     "q_tr": "Kerem'le trene kim biniyor?",
+     "options": [
+      {
+       "pic": "👩",
+       "ar": "ماما"
+      },
+      {
+       "pic": "👨",
+       "ar": "بابا"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "وين بيقعد كرم؟",
+     "q_tr": "Kerem nereye oturuyor?",
+     "options": [
+      {
+       "pic": "🪟",
+       "ar": "جنب الشبّاك"
+      },
+      {
+       "pic": "🚪",
+       "ar": "جنب الباب"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s09",
+   "title": "كرم بيساعد رفقاتو",
+   "title_tr": "Kerem arkadaşlarına yardım ediyor",
+   "cover": "🤝",
+   "level": 6,
+   "scenes": [
+    {
+     "pic": "👦👦🏫",
+     "text": "كرم ورفقاتو عم يلعبوا بالروضة. الكل مبسوط.",
+     "tr": "Kerem ve arkadaşları anaokulunda oynuyorlar. Herkes mutlu."
+    },
+    {
+     "pic": "🧱🧱🏰",
+     "text": "رفيقو سامي عم يعمّر برج من المكعبات. البرج عالي، بس بيوقع!",
+     "tr": "Arkadaşı Sami küplerden bir kule yapıyor. Kule yüksek ama düşüyor!"
+    },
+    {
+     "pic": "👦🤝🧱",
+     "text": "كرم بيقول: ولا يهمّك سامي، تعا نعمّرو سوا. كرم بيعطيه المكعبات الحمرا.",
+     "tr": "Kerem diyor: Dert etme Sami, gel birlikte yapalım. Kerem ona kırmızı küpleri veriyor."
+    },
+    {
+     "pic": "🏰😄",
+     "text": "البرج صار عالي كتير، وما وقع. سامي بيضحك.",
+     "tr": "Kule çok yükseldi ve düşmedi. Sami gülüyor."
+    },
+    {
+     "pic": "👧🖍️",
+     "text": "رفيقة تانية عم ترسم، بس ما عندها قلم أصفر.",
+     "tr": "Başka bir arkadaşı resim yapıyor ama sarı kalemi yok."
+    },
+    {
+     "pic": "👦🖍️💛",
+     "text": "كرم بيعطيها قلمو الأصفر. هي بترسم شمس كبيرة صفرا.",
+     "tr": "Kerem ona sarı kalemini veriyor. O kocaman sarı bir güneş çiziyor."
+    },
+    {
+     "pic": "👩‍🏫👍",
+     "text": "المعلمة بتقول: يا سلام يا كرم! إنت بتساعد رفقاتك. هاد كتير حلو.",
+     "tr": "Öğretmen diyor: Harika Kerem! Arkadaşlarına yardım ediyorsun. Bu çok güzel."
+    },
+    {
+     "pic": "👦❤️👦",
+     "text": "كرم بيحسّ قلبو مبسوط. لمّا منساعد بعض، كلّنا منفرح.",
+     "tr": "Kerem'in kalbi mutlu. Birbirimize yardım edince hepimiz seviniriz."
+    }
+   ],
+   "words": [
+    "رفيق",
+    "بيساعد",
+    "سوا",
+    "مكعبات",
+    "عالي"
+   ],
+   "questions": [
+    {
+     "q": "شو عم يعمّر سامي؟",
+     "q_tr": "Sami ne yapıyor?",
+     "options": [
+      {
+       "pic": "🚗",
+       "ar": "سيارة"
+      },
+      {
+       "pic": "🏰",
+       "ar": "برج"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو لون القلم اللي أعطاه كرم؟",
+     "q_tr": "Kerem'in verdiği kalem ne renk?",
+     "options": [
+      {
+       "pic": "🔵",
+       "ar": "أزرق"
+      },
+      {
+       "pic": "🟡",
+       "ar": "أصفر"
+      },
+      {
+       "pic": "🟢",
+       "ar": "أخضر"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو رسمت رفيقة كرم؟",
+     "q_tr": "Kerem'in arkadaşı ne çizdi?",
+     "options": [
+      {
+       "pic": "☀️",
+       "ar": "شمس"
+      },
+      {
+       "pic": "🌙",
+       "ar": "قمر"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s10",
+   "title": "عيد ميلاد كرم",
+   "title_tr": "Kerem'in doğum günü",
+   "cover": "🎂",
+   "level": 7,
+   "scenes": [
+    {
+     "pic": "👦🎉",
+     "text": "اليوم عيد ميلاد كرم! كرم صار عمرو أربع سنين.",
+     "tr": "Bugün Kerem'in doğum günü! Kerem dört yaşına girdi."
+    },
+    {
+     "pic": "👩🎈🏠",
+     "text": "الصبح ماما وبابا عم يعلّقوا بالونات ملوّنة بالبيت: أحمر، أزرق، وأصفر.",
+     "tr": "Sabah annesi ve babası evi renkli balonlarla süslüyor: kırmızı, mavi ve sarı."
+    },
+    {
+     "pic": "👵🎂",
+     "text": "تيتا عملت قالب كاتو كبير بالشوكولا، وفوقو أربع شمعات.",
+     "tr": "Babaannesi çikolatalı büyük bir pasta yaptı, üstünde dört mum var."
+    },
+    {
+     "pic": "👴🎁",
+     "text": "جدو جاب هدية مغلّفة بورق أخضر. كرم بدّو يعرف شو جوّاتها!",
+     "tr": "Dedesi yeşil kâğıda sarılı bir hediye getirdi. Kerem içinde ne olduğunu merak ediyor!"
+    },
+    {
+     "pic": "👦👦👧🥳",
+     "text": "رفقات كرم إجوا كمان. الكل عم يغنّي: سنة حلوة يا جميل!",
+     "tr": "Kerem'in arkadaşları da geldi. Herkes şarkı söylüyor: İyi ki doğdun!"
+    },
+    {
+     "pic": "👦🎂🕯️",
+     "text": "كرم بياخد نفس كبير، وبينفخ الشمعات: فووو! الكل بيصفّق.",
+     "tr": "Kerem derin bir nefes alıyor ve mumları üflüyor: fuuu! Herkes alkışlıyor."
+    },
+    {
+     "pic": "🎁🚂",
+     "text": "كرم بيفتح هدية جدو. واو! تران زغير عندو سكّة طويلة.",
+     "tr": "Kerem dedesinin hediyesini açıyor. Vay! Uzun rayı olan küçük bir tren."
+    },
+    {
+     "pic": "👦❤️👨‍👩‍👦",
+     "text": "كرم بيقول: شكراً لكلّ حدا! هاد أحلى عيد ميلاد.",
+     "tr": "Kerem diyor: Herkese teşekkürler! Bu en güzel doğum günü."
+    }
+   ],
+   "words": [
+    "عيد ميلاد",
+    "قالب كاتو",
+    "شمعة",
+    "هدية",
+    "بالون",
+    "أربعة"
+   ],
+   "questions": [
+    {
+     "q": "قدّيش عمر كرم هلّق؟",
+     "q_tr": "Kerem şimdi kaç yaşında?",
+     "options": [
+      {
+       "pic": "2️⃣",
+       "ar": "تنين"
+      },
+      {
+       "pic": "4️⃣",
+       "ar": "أربعة"
+      },
+      {
+       "pic": "6️⃣",
+       "ar": "ستّة"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مين عمل قالب الكاتو؟",
+     "q_tr": "Pastayı kim yaptı?",
+     "options": [
+      {
+       "pic": "👵",
+       "ar": "تيتا"
+      },
+      {
+       "pic": "👨",
+       "ar": "بابا"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "شو كان بهدية جدو؟",
+     "q_tr": "Dedesinin hediyesinde ne vardı?",
+     "options": [
+      {
+       "pic": "⚽",
+       "ar": "طابة"
+      },
+      {
+       "pic": "🧸",
+       "ar": "دبدوب"
+      },
+      {
+       "pic": "🚂",
+       "ar": "تران"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s11",
+   "title": "كرم والألوان",
+   "title_tr": "Kerem ve renkler",
+   "cover": "🎨",
+   "level": 1,
+   "scenes": [
+    {
+     "pic": "👦🎨",
+     "text": "كرم عم يرسم. كرم عندو ألوان كتير.",
+     "tr": "Kerem resim yapıyor. Kerem'in bir sürü boyası var."
+    },
+    {
+     "pic": "☀️💛",
+     "text": "كرم بيرسم شمس. الشمس صفرا.",
+     "tr": "Kerem güneş çiziyor. Güneş sarı."
+    },
+    {
+     "pic": "🌳💚",
+     "text": "كرم بيرسم شجرة. الشجرة خضرا.",
+     "tr": "Kerem ağaç çiziyor. Ağaç yeşil."
+    },
+    {
+     "pic": "🍎❤️",
+     "text": "كرم بيرسم تفاحة. التفاحة حمرا.",
+     "tr": "Kerem elma çiziyor. Elma kırmızı."
+    },
+    {
+     "pic": "🌊💙",
+     "text": "كرم بيرسم بحر. البحر أزرق.",
+     "tr": "Kerem deniz çiziyor. Deniz mavi."
+    },
+    {
+     "pic": "🍌💛",
+     "text": "كرم بيرسم موزة. الموزة صفرا متل الشمس!",
+     "tr": "Kerem muz çiziyor. Muz güneş gibi sarı!"
+    },
+    {
+     "pic": "👩🖼️😍",
+     "text": "ماما بتقول: يا سلام! رسمة حلوة كتير يا كرم.",
+     "tr": "Annesi diyor: Harika! Çok güzel bir resim Kerem."
+    }
+   ],
+   "words": [
+    "أصفر",
+    "أخضر",
+    "أحمر",
+    "أزرق",
+    "لون"
+   ],
+   "questions": [
+    {
+     "q": "شو لون الشمس؟",
+     "q_tr": "Güneş ne renk?",
+     "options": [
+      {
+       "pic": "🔵",
+       "ar": "أزرق"
+      },
+      {
+       "pic": "🟡",
+       "ar": "أصفر"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو لون الشجرة؟",
+     "q_tr": "Ağaç ne renk?",
+     "options": [
+      {
+       "pic": "🟢",
+       "ar": "أخضر"
+      },
+      {
+       "pic": "🔴",
+       "ar": "أحمر"
+      },
+      {
+       "pic": "🟡",
+       "ar": "أصفر"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "شو الأحمر؟",
+     "q_tr": "Kırmızı olan ne?",
+     "options": [
+      {
+       "pic": "🌊",
+       "ar": "البحر"
+      },
+      {
+       "pic": "🍎",
+       "ar": "التفاحة"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s12",
+   "title": "كرم بيعدّ للخمسة",
+   "title_tr": "Kerem beşe kadar sayıyor",
+   "cover": "🖐️",
+   "level": 2,
+   "scenes": [
+    {
+     "pic": "👦🖐️",
+     "text": "كرم بيعرف يعدّ. يلّا نعدّ مع كرم!",
+     "tr": "Kerem saymayı biliyor. Haydi Kerem'le sayalım!"
+    },
+    {
+     "pic": "☀️",
+     "text": "شمس وحدة. واحد!",
+     "tr": "Bir güneş. Bir!"
+    },
+    {
+     "pic": "👀",
+     "text": "عند كرم عينين. تنين!",
+     "tr": "Kerem'in iki gözü var. İki!"
+    },
+    {
+     "pic": "🐥🐥🐥",
+     "text": "تلات صيصان زغار. تلاتة!",
+     "tr": "Üç küçük civciv. Üç!"
+    },
+    {
+     "pic": "🐶",
+     "text": "الكلب عندو أربع إجرين. أربعة!",
+     "tr": "Köpeğin dört bacağı var. Dört!"
+    },
+    {
+     "pic": "✋",
+     "text": "بإيد كرم خمس أصابع. خمسة!",
+     "tr": "Kerem'in elinde beş parmak var. Beş!"
+    },
+    {
+     "pic": "👦🙌",
+     "text": "يلّا نعدّ مرّة تانية سوا: واحد، تنين، تلاتة!",
+     "tr": "Haydi birlikte tekrar sayalım: bir, iki, üç!"
+    },
+    {
+     "pic": "👦⭐",
+     "text": "واحد، تنين، تلاتة، أربعة، خمسة. برافو كرم!",
+     "tr": "Bir, iki, üç, dört, beş. Aferin Kerem!"
+    }
+   ],
+   "words": [
+    "واحد",
+    "تنين",
+    "تلاتة",
+    "أربعة",
+    "خمسة"
+   ],
+   "questions": [
+    {
+     "q": "قدّيش صوص في؟",
+     "q_tr": "Kaç civciv var?",
+     "options": [
+      {
+       "pic": "3️⃣",
+       "ar": "تلاتة"
+      },
+      {
+       "pic": "5️⃣",
+       "ar": "خمسة"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "قدّيش إصبع بإيد كرم؟",
+     "q_tr": "Kerem'in elinde kaç parmak var?",
+     "options": [
+      {
+       "pic": "2️⃣",
+       "ar": "تنين"
+      },
+      {
+       "pic": "4️⃣",
+       "ar": "أربعة"
+      },
+      {
+       "pic": "5️⃣",
+       "ar": "خمسة"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "قدّيش عين عند كرم؟",
+     "q_tr": "Kerem'in kaç gözü var?",
+     "options": [
+      {
+       "pic": "1️⃣",
+       "ar": "واحد"
+      },
+      {
+       "pic": "2️⃣",
+       "ar": "تنين"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s13",
+   "title": "كرم بيغسّل إيديه",
+   "title_tr": "Kerem ellerini yıkıyor",
+   "cover": "🧼",
+   "level": 3,
+   "scenes": [
+    {
+     "pic": "👦🌳🟫",
+     "text": "كرم لعب بالجنينة بالتراب. إيديه وسخانين!",
+     "tr": "Kerem bahçede toprakla oynadı. Elleri kirli!"
+    },
+    {
+     "pic": "👩🚰",
+     "text": "ماما بتقول: يلّا كرم، تعا نغسّل إيديك قبل الأكل.",
+     "tr": "Annesi diyor: Haydi Kerem, yemekten önce ellerini yıkayalım."
+    },
+    {
+     "pic": "🚰💧",
+     "text": "كرم بيفتح الحنفية. المي عم تنزل: شششش.",
+     "tr": "Kerem musluğu açıyor. Su akıyor: şşşş."
+    },
+    {
+     "pic": "🧼🫧",
+     "text": "كرم بيحطّ صابون. في رغوة بيضا كتير!",
+     "tr": "Kerem sabun sürüyor. Bir sürü beyaz köpük var!"
+    },
+    {
+     "pic": "✋🫧",
+     "text": "كرم بيغسّل إيديه، وأصابيعو، ووجّو، وتمّو.",
+     "tr": "Kerem ellerini, parmaklarını, yüzünü ve ağzını yıkıyor."
+    },
+    {
+     "pic": "🧺👦",
+     "text": "كرم بينشّف إيديه بالمنشفة. هلّق إيديه نضاف!",
+     "tr": "Kerem ellerini havluyla kuruluyor. Şimdi elleri temiz!"
+    },
+    {
+     "pic": "👩👍",
+     "text": "ماما بتقول: برافو يا كرم، إنت نضيف وشاطر.",
+     "tr": "Annesi diyor: Aferin Kerem, sen temiz ve akıllısın."
+    }
+   ],
+   "words": [
+    "إيد",
+    "وج",
+    "صابون",
+    "مي",
+    "نضيف",
+    "وسخ"
+   ],
+   "questions": [
+    {
+     "q": "كيف كانت إيدين كرم بالأول؟",
+     "q_tr": "Kerem'in elleri başta nasıldı?",
+     "options": [
+      {
+       "pic": "✨",
+       "ar": "نضاف"
+      },
+      {
+       "pic": "🟫",
+       "ar": "وسخانين"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "بشو كرم بيغسّل إيديه؟",
+     "q_tr": "Kerem ellerini neyle yıkıyor?",
+     "options": [
+      {
+       "pic": "🧼",
+       "ar": "صابون"
+      },
+      {
+       "pic": "🥛",
+       "ar": "حليب"
+      },
+      {
+       "pic": "🍯",
+       "ar": "عسل"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s14",
+   "title": "ترويقة كرم",
+   "title_tr": "Kerem'in kahvaltısı",
+   "cover": "🍳",
+   "level": 4,
+   "scenes": [
+    {
+     "pic": "🌅👦",
+     "text": "صباح الخير يا كرم! كرم فاق من النوم، وبطنو جوعان.",
+     "tr": "Günaydın Kerem! Kerem uyandı ve karnı aç."
+    },
+    {
+     "pic": "👩🍳",
+     "text": "ماما عم تحضّر الترويقة. في بيض مسلوق وجبنة بيضا.",
+     "tr": "Annesi kahvaltı hazırlıyor. Haşlanmış yumurta ve beyaz peynir var."
+    },
+    {
+     "pic": "🫒🍅🥒",
+     "text": "وعالطاولة في زيتون أسود، وبندورة، وخيار.",
+     "tr": "Masada da siyah zeytin, domates ve salatalık var."
+    },
+    {
+     "pic": "🥖🫓",
+     "text": "وفي خبز سخن، وزيت وزعتر. ريحتو طيبة كتير!",
+     "tr": "Sıcak ekmek, zeytinyağı ve kekik de var. Kokusu çok güzel!"
+    },
+    {
+     "pic": "👨🥛",
+     "text": "بابا بيصبّ لكرم كاسة حليب. كرم بيقول: شكراً بابا.",
+     "tr": "Babası Kerem'e bir bardak süt dolduruyor. Kerem diyor: Teşekkürler baba."
+    },
+    {
+     "pic": "👦😋",
+     "text": "كرم بياكل خبز بزعتر وبيشرب الحليب. ممم، طيب!",
+     "tr": "Kerem kekikli ekmek yiyor ve sütünü içiyor. Mmm, lezzetli!"
+    },
+    {
+     "pic": "👦💪",
+     "text": "هلّق كرم شبعان وعندو طاقة كتير. يلّا نلعب!",
+     "tr": "Şimdi Kerem tok ve çok enerjisi var. Haydi oynayalım!"
+    }
+   ],
+   "words": [
+    "ترويقة",
+    "بيض",
+    "جبنة",
+    "زيتون",
+    "خبز",
+    "حليب"
+   ],
+   "questions": [
+    {
+     "q": "شو شرب كرم؟",
+     "q_tr": "Kerem ne içti?",
+     "options": [
+      {
+       "pic": "🧃",
+       "ar": "عصير"
+      },
+      {
+       "pic": "🥛",
+       "ar": "حليب"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو لون الزيتون؟",
+     "q_tr": "Zeytin ne renk?",
+     "options": [
+      {
+       "pic": "🔴",
+       "ar": "أحمر"
+      },
+      {
+       "pic": "⚫",
+       "ar": "أسود"
+      },
+      {
+       "pic": "🟡",
+       "ar": "أصفر"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مين عم يحضّر الترويقة؟",
+     "q_tr": "Kahvaltıyı kim hazırlıyor?",
+     "options": [
+      {
+       "pic": "👩",
+       "ar": "ماما"
+      },
+      {
+       "pic": "👴",
+       "ar": "جدو"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s15",
+   "title": "كرم ويوم الشتي",
+   "title_tr": "Kerem ve yağmurlu gün",
+   "cover": "🌧️",
+   "level": 5,
+   "scenes": [
+    {
+     "pic": "🌧️🏠",
+     "text": "اليوم عم تشتي برّا. الغيم رمادي، والمي عم تنزل: طق طق طق.",
+     "tr": "Bugün dışarıda yağmur yağıyor. Bulutlar gri, su yağıyor: tıp tıp tıp."
+    },
+    {
+     "pic": "👦🪟",
+     "text": "كرم واقف جنب الشبّاك. بدّو يطلع يلعب برّا.",
+     "tr": "Kerem pencerenin yanında duruyor. Dışarı çıkıp oynamak istiyor."
+    },
+    {
+     "pic": "👩☂️",
+     "text": "ماما بتقول: يلّا نلبس الجزمة والجاكيت، وناخد الشمسية.",
+     "tr": "Annesi diyor: Haydi çizmeleri ve montu giyelim, şemsiyeyi alalım."
+    },
+    {
+     "pic": "👦🥾☂️",
+     "text": "كرم لابس جزمة صفرا، وماسك شمسية زرقا.",
+     "tr": "Kerem sarı çizme giymiş ve mavi bir şemsiye tutuyor."
+    },
+    {
+     "pic": "👦💦",
+     "text": "كرم بينطّ بالبركة: طرطش! المي بتطير. كرم عم يضحك.",
+     "tr": "Kerem su birikintisine zıplıyor: şlap! Su sıçrıyor. Kerem gülüyor."
+    },
+    {
+     "pic": "🌈",
+     "text": "بعدين الشتي بيوقف، وبتطلع الشمس. شوف! في قوس قزح بالسما.",
+     "tr": "Sonra yağmur duruyor ve güneş çıkıyor. Bak! Gökyüzünde gökkuşağı var."
+    },
+    {
+     "pic": "🏠☕👦",
+     "text": "كرم وماما راجعين عالبيت. ماما بتعمل لكرم حليب سخن. شو هالنهار الحلو!",
+     "tr": "Kerem ve annesi eve dönüyor. Annesi Kerem'e sıcak süt yapıyor. Ne güzel bir gün!"
+    }
+   ],
+   "words": [
+    "شتي",
+    "شمسية",
+    "جزمة",
+    "غيم",
+    "قوس قزح"
+   ],
+   "questions": [
+    {
+     "q": "شو لون جزمة كرم؟",
+     "q_tr": "Kerem'in çizmesi ne renk?",
+     "options": [
+      {
+       "pic": "🟡",
+       "ar": "أصفر"
+      },
+      {
+       "pic": "🟢",
+       "ar": "أخضر"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "شو طلع بالسما بعد الشتي؟",
+     "q_tr": "Yağmurdan sonra gökyüzünde ne çıktı?",
+     "options": [
+      {
+       "pic": "🌙",
+       "ar": "القمر"
+      },
+      {
+       "pic": "⭐",
+       "ar": "نجمة"
+      },
+      {
+       "pic": "🌈",
+       "ar": "قوس قزح"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "وين نطّ كرم؟",
+     "q_tr": "Kerem nereye zıpladı?",
+     "options": [
+      {
+       "pic": "🛏️",
+       "ar": "عالتخت"
+      },
+      {
+       "pic": "💦",
+       "ar": "بالبركة"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s16",
+   "title": "كرم عالبحر",
+   "title_tr": "Kerem denizde",
+   "cover": "🏖️",
+   "level": 6,
+   "scenes": [
+    {
+     "pic": "☀️🏖️",
+     "text": "الدنيا شوب، والعيلة كلها رايحة عالبحر. كرم مبسوط كتير!",
+     "tr": "Hava sıcak ve bütün aile denize gidiyor. Kerem çok mutlu!"
+    },
+    {
+     "pic": "🌊💙",
+     "text": "البحر كبير وأزرق، والموج عم يجي ويروح: شوو، شوو.",
+     "tr": "Deniz büyük ve mavi, dalgalar gelip gidiyor: şuu, şuu."
+    },
+    {
+     "pic": "👨🧴👦",
+     "text": "بابا بيحطّ كريم شمس على وجّ كرم، وكرم بيلبس قبعتو.",
+     "tr": "Babası Kerem'in yüzüne güneş kremi sürüyor, Kerem şapkasını takıyor."
+    },
+    {
+     "pic": "👦🪣🏰",
+     "text": "كرم عم يعمّر قلعة من الرمل بالسطل والرفش.",
+     "tr": "Kerem kova ve kürekle kumdan bir kale yapıyor."
+    },
+    {
+     "pic": "🐚✨",
+     "text": "كرم بيلاقي صدفة حلوة على الرمل. بيحطّها فوق القلعة.",
+     "tr": "Kerem kumda güzel bir deniz kabuğu buluyor. Onu kalenin üstüne koyuyor."
+    },
+    {
+     "pic": "🦀",
+     "text": "في سلطعون زغير عم يمشي عالجنب. كرم بيقول: مرحبا يا سلطعون!",
+     "tr": "Yana doğru yürüyen küçük bir yengeç var. Kerem diyor: Merhaba yengeç!"
+    },
+    {
+     "pic": "👨👦🌊",
+     "text": "كرم وبابا بيلعبوا بالمي عالشط. بابا ماسك إيد كرم منيح.",
+     "tr": "Kerem ve babası kıyıda suda oynuyor. Babası Kerem'in elini sıkı tutuyor."
+    },
+    {
+     "pic": "🌅🍉",
+     "text": "المسا، الكل بياكل بطيخ بارد. يا سلام عالبحر!",
+     "tr": "Akşam herkes soğuk karpuz yiyor. Deniz ne güzel!"
+    }
+   ],
+   "words": [
+    "بحر",
+    "رمل",
+    "موج",
+    "صدفة",
+    "سلطعون",
+    "قلعة"
+   ],
+   "questions": [
+    {
+     "q": "شو عمّر كرم من الرمل؟",
+     "q_tr": "Kerem kumdan ne yaptı?",
+     "options": [
+      {
+       "pic": "🚗",
+       "ar": "سيارة"
+      },
+      {
+       "pic": "🏰",
+       "ar": "قلعة"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو لاقى كرم على الرمل؟",
+     "q_tr": "Kerem kumda ne buldu?",
+     "options": [
+      {
+       "pic": "🐚",
+       "ar": "صدفة"
+      },
+      {
+       "pic": "⚽",
+       "ar": "طابة"
+      },
+      {
+       "pic": "🍎",
+       "ar": "تفاحة"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "شو أكلوا المسا؟",
+     "q_tr": "Akşam ne yediler?",
+     "options": [
+      {
+       "pic": "🍕",
+       "ar": "بيتزا"
+      },
+      {
+       "pic": "🍉",
+       "ar": "بطيخ"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s17",
+   "title": "كرم والقمر",
+   "title_tr": "Kerem ve ay",
+   "cover": "🌙",
+   "level": 4,
+   "scenes": [
+    {
+     "pic": "🌙✨",
+     "text": "صار المسا. الشمس راحت تنام، وطلع القمر.",
+     "tr": "Akşam oldu. Güneş uyumaya gitti ve ay çıktı."
+    },
+    {
+     "pic": "👦🪟🌙",
+     "text": "كرم بيطلّع من الشبّاك. القمر أبيض ومدوّر، وحوليه نجوم كتير.",
+     "tr": "Kerem pencereden bakıyor. Ay beyaz ve yuvarlak, etrafında bir sürü yıldız var."
+    },
+    {
+     "pic": "👦🪥",
+     "text": "كرم بيغسّل سنانو وبيلبس بيجامتو الزرقا.",
+     "tr": "Kerem dişlerini fırçalıyor ve mavi pijamasını giyiyor."
+    },
+    {
+     "pic": "👦🛏️🧸",
+     "text": "كرم بيطلع عالتخت، ومعو الدبدوب تبعو.",
+     "tr": "Kerem yatağa çıkıyor, oyuncak ayısı da yanında."
+    },
+    {
+     "pic": "👩📖",
+     "text": "ماما بتحكيلو قصة زغيرة، وبتبوسو عراسو.",
+     "tr": "Annesi ona küçük bir hikâye anlatıyor ve başını öpüyor."
+    },
+    {
+     "pic": "👦👋🌙",
+     "text": "كرم بيقول: تصبح على خير يا قمر! تصبحي على خير يا ماما!",
+     "tr": "Kerem diyor: İyi geceler ay! İyi geceler anne!"
+    },
+    {
+     "pic": "😴💤",
+     "text": "كرم بيسكّر عيونو، والقمر بيضوّي من بعيد. نام يا كرم، نام.",
+     "tr": "Kerem gözlerini kapatıyor, ay uzaktan parlıyor. Uyu Kerem, uyu."
+    }
+   ],
+   "words": [
+    "قمر",
+    "نجوم",
+    "تخت",
+    "بيجامة",
+    "نام",
+    "مسا"
+   ],
+   "questions": [
+    {
+     "q": "شو لون بيجامة كرم؟",
+     "q_tr": "Kerem'in pijaması ne renk?",
+     "options": [
+      {
+       "pic": "🔴",
+       "ar": "أحمر"
+      },
+      {
+       "pic": "🟢",
+       "ar": "أخضر"
+      },
+      {
+       "pic": "🔵",
+       "ar": "أزرق"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "شو أخد كرم معو عالتخت؟",
+     "q_tr": "Kerem yatağa ne götürdü?",
+     "options": [
+      {
+       "pic": "🧸",
+       "ar": "الدبدوب"
+      },
+      {
+       "pic": "🚗",
+       "ar": "السيارة"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s18",
+   "title": "كرم والأشكال",
+   "title_tr": "Kerem ve şekiller",
+   "cover": "🔺",
+   "level": 5,
+   "scenes": [
+    {
+     "pic": "👦🔍",
+     "text": "كرم وبابا عم يلعبوا لعبة: مين بيلاقي أشكال بالبيت؟",
+     "tr": "Kerem ve babası bir oyun oynuyor: Evde şekilleri kim bulacak?"
+    },
+    {
+     "pic": "⚪⏰",
+     "text": "كرم بيأشّر عالساعة: هي دايرة! الساعة مدوّرة.",
+     "tr": "Kerem saati gösteriyor: İşte daire! Saat yuvarlak."
+    },
+    {
+     "pic": "🟥🪟",
+     "text": "بابا بيأشّر عالشبّاك: وهاد مربّع! عندو أربع جوانب.",
+     "tr": "Babası pencereyi gösteriyor: Bu da kare! Dört kenarı var."
+    },
+    {
+     "pic": "🔺🍕",
+     "text": "كرم بيشوف قطعة بيتزا: هي مثلّث! عندو تلات زوايا.",
+     "tr": "Kerem bir dilim pizza görüyor: İşte üçgen! Üç köşesi var."
+    },
+    {
+     "pic": "⭐",
+     "text": "وبالسما في نجمة. النجمة كمان شكل حلو!",
+     "tr": "Gökyüzünde bir yıldız var. Yıldız da güzel bir şekil!"
+    },
+    {
+     "pic": "❤️👩",
+     "text": "ماما بترسم قلب أحمر وبتقول: وهاد قلب، لإلك يا كرم!",
+     "tr": "Annesi kırmızı bir kalp çiziyor ve diyor: Bu da kalp, senin için Kerem!"
+    },
+    {
+     "pic": "👦🏆",
+     "text": "كرم لاقى دايرة، ومربّع، ومثلّث، ونجمة. برافو يا شاطر!",
+     "tr": "Kerem daire, kare, üçgen ve yıldız buldu. Aferin akıllı çocuk!"
+    }
+   ],
+   "words": [
+    "دايرة",
+    "مربّع",
+    "مثلّث",
+    "نجمة",
+    "شكل"
+   ],
+   "questions": [
+    {
+     "q": "شو شكل الساعة؟",
+     "q_tr": "Saat ne şekilde?",
+     "options": [
+      {
+       "pic": "🔺",
+       "ar": "مثلّث"
+      },
+      {
+       "pic": "⚪",
+       "ar": "دايرة"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو شكل قطعة البيتزا؟",
+     "q_tr": "Pizza dilimi ne şekilde?",
+     "options": [
+      {
+       "pic": "🟥",
+       "ar": "مربّع"
+      },
+      {
+       "pic": "⭐",
+       "ar": "نجمة"
+      },
+      {
+       "pic": "🔺",
+       "ar": "مثلّث"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "شو رسمت ماما؟",
+     "q_tr": "Annesi ne çizdi?",
+     "options": [
+      {
+       "pic": "❤️",
+       "ar": "قلب"
+      },
+      {
+       "pic": "⚪",
+       "ar": "دايرة"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s19",
+   "title": "أول يوم بالروضة",
+   "title_tr": "Anaokulunda ilk gün",
+   "cover": "🎒",
+   "level": 7,
+   "scenes": [
+    {
+     "pic": "👦🎒",
+     "text": "اليوم أول يوم لكرم بالروضة. كرم لابس شنطة جديدة عليها صورة تران.",
+     "tr": "Bugün Kerem'in anaokulundaki ilk günü. Kerem'in üstünde tren resmi olan yeni bir çanta var."
+    },
+    {
+     "pic": "👦🤔",
+     "text": "كرم شوي ساكت. بيسأل ماما: مين رح يلعب معي؟",
+     "tr": "Kerem biraz sessiz. Annesine soruyor: Benimle kim oynayacak?"
+    },
+    {
+     "pic": "👩🤗",
+     "text": "ماما بتعبّطو وبتقول: بالروضة في رفقات كتير، وأنا راجعة آخدك بعد الغدا.",
+     "tr": "Annesi ona sarılıyor ve diyor: Anaokulunda bir sürü arkadaş var, ben de öğleden sonra seni almaya geleceğim."
+    },
+    {
+     "pic": "👩‍🏫😊",
+     "text": "المعلمة بتستقبل كرم بابتسامة حلوة: أهلا وسهلا يا كرم! نوّرت.",
+     "tr": "Öğretmen Kerem'i güzel bir gülümsemeyle karşılıyor: Hoş geldin Kerem!"
+    },
+    {
+     "pic": "🧱🚂👦",
+     "text": "بالصف في ألعاب كتير: مكعبات، وتران، وألوان. كرم بيقعد يلعب بالتران.",
+     "tr": "Sınıfta çok oyuncak var: küpler, tren ve boyalar. Kerem oturup trenle oynuyor."
+    },
+    {
+     "pic": "👦👦🚂",
+     "text": "ولد زغير بيقرّب وبيقول: فيني إلعب معك؟ كرم بيقول: أكيد، تعا!",
+     "tr": "Küçük bir çocuk yaklaşıp diyor: Seninle oynayabilir miyim? Kerem diyor: Tabii, gel!"
+    },
+    {
+     "pic": "🎶👩‍🏫👦👧",
+     "text": "بعدين الكل بيغنّي مع المعلمة، وبياكلوا تفاح سوا.",
+     "tr": "Sonra herkes öğretmenle şarkı söylüyor ve birlikte elma yiyorlar."
+    },
+    {
+     "pic": "👩👦😄",
+     "text": "ماما بتجي. كرم بيركض لعندها وبيقول: ماما، الروضة حلوة كتير! بكرا كمان بدّي إجي!",
+     "tr": "Annesi geliyor. Kerem ona koşup diyor: Anne, anaokulu çok güzel! Yarın yine gelmek istiyorum!"
+    }
+   ],
+   "words": [
+    "روضة",
+    "معلمة",
+    "صف",
+    "شنطة",
+    "رفقات",
+    "بكرا"
+   ],
+   "questions": [
+    {
+     "q": "شو الصورة على شنطة كرم؟",
+     "q_tr": "Kerem'in çantasında ne resmi var?",
+     "options": [
+      {
+       "pic": "✈️",
+       "ar": "طيارة"
+      },
+      {
+       "pic": "🚂",
+       "ar": "تران"
+      },
+      {
+       "pic": "🐱",
+       "ar": "بسّة"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو أكلوا الولاد سوا؟",
+     "q_tr": "Çocuklar birlikte ne yedi?",
+     "options": [
+      {
+       "pic": "🍎",
+       "ar": "تفاح"
+      },
+      {
+       "pic": "🍌",
+       "ar": "موز"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "كيف كان كرم آخر النهار؟",
+     "q_tr": "Kerem günün sonunda nasıldı?",
+     "options": [
+      {
+       "pic": "😴",
+       "ar": "نعسان"
+      },
+      {
+       "pic": "😄",
+       "ar": "مبسوط"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s20",
+   "title": "كرم وبزرة الوردة",
+   "title_tr": "Kerem ve çiçek tohumu",
+   "cover": "🌱",
+   "level": 8,
+   "scenes": [
+    {
+     "pic": "👴🌰👦",
+     "text": "جدو بيعطي كرم بزرة زغيرة كتير وبيقول: إذا زرعناها واهتمّينا فيها، رح تصير وردة.",
+     "tr": "Dedesi Kerem'e çok küçük bir tohum veriyor ve diyor: Onu eker ve bakarsak, çiçek olacak."
+    },
+    {
+     "pic": "🪴🟫",
+     "text": "كرم بيعبّي الأصيص تراب، وبيعمل جورة زغيرة بإصبعو.",
+     "tr": "Kerem saksıyı toprakla dolduruyor ve parmağıyla küçük bir çukur açıyor."
+    },
+    {
+     "pic": "🌰🪴",
+     "text": "بيحطّ البزرة بالجورة، وبيغطّيها بالتراب بشويش بشويش.",
+     "tr": "Tohumu çukura koyuyor ve yavaşça toprakla örtüyor."
+    },
+    {
+     "pic": "👦🚿💧",
+     "text": "كرم بيسقيها مي كل يوم الصبح، وبيحطّ الأصيص بالشمس.",
+     "tr": "Kerem her sabah onu suluyor ve saksıyı güneşe koyuyor."
+    },
+    {
+     "pic": "👦⏳",
+     "text": "يوم، يومين، تلات أيام... كرم بيستنّى وبيقول: إيمتى رح تطلع؟ جدو بيقول: صبرك، النبتة بدها وقت.",
+     "tr": "Bir gün, iki gün, üç gün... Kerem bekliyor ve diyor: Ne zaman çıkacak? Dedesi diyor: Sabret, bitkinin zamana ihtiyacı var."
+    },
+    {
+     "pic": "🌱😮",
+     "text": "وبيوم من الأيام، كرم بيشوف ورقة خضرا زغيرة طالعة من التراب. واو!",
+     "tr": "Ve bir gün Kerem topraktan çıkan küçük yeşil bir yaprak görüyor. Vay!"
+    },
+    {
+     "pic": "🌿🌷",
+     "text": "النبتة عم تكبر وتطول، وبعد كم يوم بتفتح وردة حمرا حلوة.",
+     "tr": "Bitki büyüyüp uzuyor ve birkaç gün sonra güzel kırmızı bir çiçek açıyor."
+    },
+    {
+     "pic": "👦🌷👴",
+     "text": "كرم بيقول لجدو: شوف! أنا زرعتها وهي كبرت. جدو بيبوسو: إنت مزارع شاطر!",
+     "tr": "Kerem dedesine diyor: Bak! Ben ektim ve büyüdü. Dedesi onu öpüyor: Sen akıllı bir çiftçisin!"
+    }
+   ],
+   "words": [
+    "بزرة",
+    "تراب",
+    "مي",
+    "شمس",
+    "نبتة",
+    "وردة"
+   ],
+   "questions": [
+    {
+     "q": "مين أعطى البزرة لكرم؟",
+     "q_tr": "Tohumu Kerem'e kim verdi?",
+     "options": [
+      {
+       "pic": "👩",
+       "ar": "ماما"
+      },
+      {
+       "pic": "👨",
+       "ar": "بابا"
+      },
+      {
+       "pic": "👴",
+       "ar": "جدو"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "شو بدّها النبتة لتكبر؟",
+     "q_tr": "Bitkinin büyümesi için ne lazım?",
+     "options": [
+      {
+       "pic": "💧",
+       "ar": "مي وشمس"
+      },
+      {
+       "pic": "🍬",
+       "ar": "سكّر"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "شو لون الوردة؟",
+     "q_tr": "Çiçek ne renk?",
+     "options": [
+      {
+       "pic": "🔵",
+       "ar": "أزرق"
+      },
+      {
+       "pic": "🔴",
+       "ar": "أحمر"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s21",
+   "title": "كرم وتيتا عم يخبزوا",
+   "title_tr": "Kerem ve babaannesi pişiriyor",
+   "cover": "🍪",
+   "level": 8,
+   "scenes": [
+    {
+     "pic": "👵👦🍪",
+     "text": "كرم عند تيتا. تيتا بتقول: شو رأيك نعمل كعك سوا؟ كرم بيصرخ: إي، يلّا!",
+     "tr": "Kerem babaannesinde. Babaannesi diyor: Birlikte kurabiye yapalım mı? Kerem bağırıyor: Evet, haydi!"
+    },
+    {
+     "pic": "👦👕",
+     "text": "أوّل شي، كرم بيلبس مريول زغير وبيغسّل إيديه منيح.",
+     "tr": "Önce Kerem küçük bir önlük takıyor ve ellerini güzelce yıkıyor."
+    },
+    {
+     "pic": "🥣🌾🥚",
+     "text": "تيتا بتحطّ طحين بالجاط الكبير، وكرم بيكسر بيضة جوّا. تك!",
+     "tr": "Babaannesi büyük kaseye un koyuyor, Kerem içine bir yumurta kırıyor. Çıt!"
+    },
+    {
+     "pic": "🧈🍯🥄",
+     "text": "بعدين بيحطّوا زبدة وسكّر، وكرم بيخلط بالمعلقة: لفّ ولفّ ولفّ.",
+     "tr": "Sonra tereyağı ve şeker koyuyorlar, Kerem kaşıkla karıştırıyor: döndür döndür döndür."
+    },
+    {
+     "pic": "👦⭐❤️",
+     "text": "كرم بيعمل من العجينة أشكال: نجمة، وقلب، ودايرة. تيتا بتقول: يا عيني، شو حلوين!",
+     "tr": "Kerem hamurdan şekiller yapıyor: yıldız, kalp ve daire. Babaannesi diyor: Canım, ne güzeller!"
+    },
+    {
+     "pic": "👵🔥",
+     "text": "تيتا بتحطّ الصينية بالفرن. الفرن سخن، فكرم بيتفرّج من بعيد.",
+     "tr": "Babaannesi tepsiyi fırına koyuyor. Fırın sıcak, bu yüzden Kerem uzaktan izliyor."
+    },
+    {
+     "pic": "🏠👃🍪",
+     "text": "شوي شوي، ريحة الكعك الطيبة بتعبّي البيت كلّو. ممممم!",
+     "tr": "Yavaş yavaş kurabiyelerin güzel kokusu bütün evi dolduruyor. Mmmm!"
+    },
+    {
+     "pic": "👦👵👴🍪",
+     "text": "الكعك جاهز! كرم بيعطي أول كعكة لجدو، وبعدين بياكلوا كلّن سوا مع الحليب.",
+     "tr": "Kurabiyeler hazır! Kerem ilk kurabiyeyi dedesine veriyor, sonra hep birlikte sütle yiyorlar."
+    }
+   ],
+   "words": [
+    "طحين",
+    "بيضة",
+    "سكّر",
+    "فرن",
+    "عجينة",
+    "كعك"
+   ],
+   "questions": [
+    {
+     "q": "شو كسر كرم بالجاط؟",
+     "q_tr": "Kerem kaseye ne kırdı?",
+     "options": [
+      {
+       "pic": "🥚",
+       "ar": "بيضة"
+      },
+      {
+       "pic": "🥜",
+       "ar": "جوزة"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "لمين أعطى كرم أول كعكة؟",
+     "q_tr": "Kerem ilk kurabiyeyi kime verdi?",
+     "options": [
+      {
+       "pic": "🐱",
+       "ar": "للبسّة"
+      },
+      {
+       "pic": "👩",
+       "ar": "لماما"
+      },
+      {
+       "pic": "👴",
+       "ar": "لجدو"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ليش كرم بيتفرّج من بعيد؟",
+     "q_tr": "Kerem neden uzaktan izliyor?",
+     "options": [
+      {
+       "pic": "😴",
+       "ar": "لأنو نعسان"
+      },
+      {
+       "pic": "🔥",
+       "ar": "لأنو الفرن سخن"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s22",
+   "title": "كرم بالحديقة والمرجوحة",
+   "title_tr": "Kerem parkta ve salıncakta",
+   "cover": "🛝",
+   "level": 9,
+   "scenes": [
+    {
+     "pic": "☀️🌳👦",
+     "text": "النهار حلو والشمس طالعة، فبابا بيقول: شو رأيك نروح عالحديقة؟ كرم بيلبس صبّاطو بسرعة.",
+     "tr": "Gün güzel ve güneş açmış, babası diyor: Parka gidelim mi? Kerem ayakkabılarını hemen giyiyor."
+    },
+    {
+     "pic": "🛝👦",
+     "text": "أول شي، كرم بيطلع عالسلّم وبيتزحلق عالزحليطة: ويييي! وبيرجع بيطلع مرّة تانية.",
+     "tr": "Önce Kerem merdivenden çıkıp kaydıraktan kayıyor: Viii! Ve tekrar çıkıyor."
+    },
+    {
+     "pic": "👦👧⏳",
+     "text": "بعدين كرم بدّو يركب عالمرجوحة، بس في بنت زغيرة قاعدة عليها. كرم بيستنّى دورو بهدوء.",
+     "tr": "Sonra Kerem salıncağa binmek istiyor ama üstünde küçük bir kız oturuyor. Kerem sırasını sakince bekliyor."
+    },
+    {
+     "pic": "👧👋👦",
+     "text": "البنت بتنزل وبتقول: تفضّل، هلّق دورك! كرم بيقول: ميرسي كتير.",
+     "tr": "Kız iniyor ve diyor: Buyur, şimdi senin sıran! Kerem diyor: Çok teşekkürler."
+    },
+    {
+     "pic": "👨👦🎠",
+     "text": "كرم بيقعد عالمرجوحة وبيمسك الحبال منيح. بابا بيدفشو بشويش: لفوق... ولتحت...",
+     "tr": "Kerem salıncağa oturuyor ve ipleri sıkı tutuyor. Babası onu yavaşça itiyor: Yukarı... ve aşağı..."
+    },
+    {
+     "pic": "👦☁️😄",
+     "text": "كرم حاسس حالو عم يطير متل العصفور. بيقول: أعلى يا بابا، شوي كمان!",
+     "tr": "Kerem kuş gibi uçuyormuş gibi hissediyor. Diyor: Daha yükseğe baba, biraz daha!"
+    },
+    {
+     "pic": "🍦👨👦",
+     "text": "بعد اللعب، بابا بيشتري لكرم بوظة بالفريز. باردة وطيبة!",
+     "tr": "Oyundan sonra babası Kerem'e çilekli dondurma alıyor. Soğuk ve lezzetli!"
+    },
+    {
+     "pic": "🏠👦💤",
+     "text": "بآخر النهار، كرم تعبان ومبسوط. بيقول: بكرا كمان بدّي إجي عالحديقة!",
+     "tr": "Günün sonunda Kerem yorgun ve mutlu. Diyor: Yarın yine parka gelmek istiyorum!"
+    }
+   ],
+   "words": [
+    "حديقة",
+    "مرجوحة",
+    "زحليطة",
+    "دور",
+    "لفوق",
+    "لتحت"
+   ],
+   "questions": [
+    {
+     "q": "شو عمل كرم لمّا كانت البنت عالمرجوحة؟",
+     "q_tr": "Kız salıncaktayken Kerem ne yaptı?",
+     "options": [
+      {
+       "pic": "⏳",
+       "ar": "استنّى دورو"
+      },
+      {
+       "pic": "🏃",
+       "ar": "راح عالبيت"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "مين دفش كرم عالمرجوحة؟",
+     "q_tr": "Salıncakta Kerem'i kim itti?",
+     "options": [
+      {
+       "pic": "👵",
+       "ar": "تيتا"
+      },
+      {
+       "pic": "👨",
+       "ar": "بابا"
+      },
+      {
+       "pic": "👧",
+       "ar": "البنت"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو أكل كرم بعد اللعب؟",
+     "q_tr": "Kerem oyundan sonra ne yedi?",
+     "options": [
+      {
+       "pic": "🍪",
+       "ar": "كعك"
+      },
+      {
+       "pic": "🍦",
+       "ar": "بوظة"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s23",
+   "title": "وين راحت طابة كرم؟",
+   "title_tr": "Kerem'in topu nereye gitti?",
+   "cover": "⚽",
+   "level": 9,
+   "scenes": [
+    {
+     "pic": "👦⚽",
+     "text": "كرم عندو طابة ملوّنة، أحمر وأزرق وأصفر. هي أحلى طابة عندو، وبيلعب فيها كل يوم.",
+     "tr": "Kerem'in kırmızı, mavi ve sarı renkli bir topu var. Onun en sevdiği top ve her gün onunla oynuyor."
+    },
+    {
+     "pic": "👦🦶⚽💨",
+     "text": "اليوم كرم عم يشوط الطابة بالجنينة. بيشوطها قوي قوي... والطابة بتطير بعيد!",
+     "tr": "Bugün Kerem bahçede topa vuruyor. Çok güçlü vuruyor... ve top uzağa uçuyor!"
+    },
+    {
+     "pic": "👦❓🌳",
+     "text": "كرم بيدوّر عليها: وين راحت الطابة؟ مو ورا الشجرة، ومو تحت الكرسي.",
+     "tr": "Kerem onu arıyor: Top nereye gitti? Ağacın arkasında değil, sandalyenin altında da değil."
+    },
+    {
+     "pic": "👦😕",
+     "text": "كرم شوي زعلان. بس جدو بيقول: ولا يهمّك يا حبيبي، تعا ندوّر سوا. أكيد رح نلاقيها.",
+     "tr": "Kerem biraz üzgün. Ama dedesi diyor: Dert etme canım, gel birlikte arayalım. Mutlaka buluruz."
+    },
+    {
+     "pic": "👴👦🔍",
+     "text": "جدو وكرم بيدوّروا بين الورد، وجنب البيت، وورا الحيط.",
+     "tr": "Dedesi ve Kerem çiçeklerin arasında, evin yanında ve duvarın arkasında arıyorlar."
+    },
+    {
+     "pic": "🐶⚽",
+     "text": "فجأة بيسمعوا: هاو هاو! كلب الجيران الزغير جاي، والطابة بتمّو!",
+     "tr": "Birden duyuyorlar: Hav hav! Komşunun küçük köpeği geliyor, top ağzında!"
+    },
+    {
+     "pic": "🐶👦⚽",
+     "text": "الكلب بيحطّ الطابة قدّام كرم وبيهزّ دنبو. كرم بيضحك: شكراً يا كلب، إنت لقيتها!",
+     "tr": "Köpek topu Kerem'in önüne bırakıyor ve kuyruğunu sallıyor. Kerem gülüyor: Teşekkürler köpekçik, sen buldun!"
+    },
+    {
+     "pic": "👦🐶👴😄",
+     "text": "هلّق كرم والكلب وجدو عم يلعبوا بالطابة سوا. والكل مبسوط!",
+     "tr": "Şimdi Kerem, köpek ve dedesi birlikte topla oynuyor. Herkes mutlu!"
+    }
+   ],
+   "words": [
+    "طابة",
+    "بيدوّر",
+    "بعيد",
+    "ورا",
+    "تحت",
+    "لقى"
+   ],
+   "questions": [
+    {
+     "q": "مين ساعد كرم يدوّر عالطابة؟",
+     "q_tr": "Topu aramakta Kerem'e kim yardım etti?",
+     "options": [
+      {
+       "pic": "👴",
+       "ar": "جدو"
+      },
+      {
+       "pic": "👩",
+       "ar": "ماما"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "مين لاقى الطابة؟",
+     "q_tr": "Topu kim buldu?",
+     "options": [
+      {
+       "pic": "🐱",
+       "ar": "البسّة"
+      },
+      {
+       "pic": "🐦",
+       "ar": "العصفور"
+      },
+      {
+       "pic": "🐶",
+       "ar": "الكلب"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كيف صار كرم بالآخر؟",
+     "q_tr": "Kerem sonunda nasıl oldu?",
+     "options": [
+      {
+       "pic": "😕",
+       "ar": "زعلان"
+      },
+      {
+       "pic": "😄",
+       "ar": "مبسوط"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s24",
+   "title": "كرم وقلبو الفرحان",
+   "title_tr": "Kerem ve mutlu kalbi",
+   "cover": "😊",
+   "level": 10,
+   "scenes": [
+    {
+     "pic": "👦😄🧱",
+     "text": "الصبح كرم فرحان كتير. عمّر برج عالي من المكعبات، وصار يصفّق ويضحك.",
+     "tr": "Sabah Kerem çok mutlu. Küplerden yüksek bir kule yaptı, alkışlayıp gülmeye başladı."
+    },
+    {
+     "pic": "🧱💥👦😢",
+     "text": "بس فجأة البرج وقع، والمكعبات تفرّطت عالأرض. كرم صار زعلان، ودمعة زغيرة نزلت من عينو.",
+     "tr": "Ama birden kule yıkıldı ve küpler yere dağıldı. Kerem üzüldü, gözünden küçük bir damla yaş geldi."
+    },
+    {
+     "pic": "👩🤗👦",
+     "text": "ماما قعدت جنبو وعبّطتو. قالتلو: شايفة إنك زعلان. عادي نزعل أحياناً، أنا هون معك.",
+     "tr": "Annesi yanına oturdu ve ona sarıldı. Dedi ki: Üzgün olduğunu görüyorum. Bazen üzülmek normal, ben buradayım."
+    },
+    {
+     "pic": "👦😮‍💨",
+     "text": "ماما قالت: تعا ناخد نفس كبير سوا. شمّ الوردة... ونفّخ الشمعة. كرم عمل هيك تلات مرّات.",
+     "tr": "Annesi dedi: Gel birlikte derin nefes alalım. Çiçeği kokla... ve mumu üfle. Kerem bunu üç kez yaptı."
+    },
+    {
+     "pic": "👦🙂",
+     "text": "شوي شوي، قلب كرم صار هادي. كرم قال: ماما، بدّي عمّر البرج من جديد.",
+     "tr": "Yavaş yavaş Kerem'in kalbi sakinleşti. Kerem dedi: Anne, kuleyi yeniden yapmak istiyorum."
+    },
+    {
+     "pic": "👩👦🧱🏰",
+     "text": "هالمرّة حطّوا المكعبات الكبار تحت، والزغار فوق. البرج صار أعلى وأقوى من قبل!",
+     "tr": "Bu sefer büyük küpleri alta, küçükleri üste koydular. Kule öncekinden daha yüksek ve sağlam oldu!"
+    },
+    {
+     "pic": "👦😄🎉",
+     "text": "كرم رجع فرحان، وقال: كنت زعلان، وهلّق أنا مبسوط!",
+     "tr": "Kerem yine mutlu oldu ve dedi: Üzgündüm, şimdi mutluyum!"
+    },
+    {
+     "pic": "👩❤️👦",
+     "text": "ماما قالت: برافو عليك يا كرم. لمّا منزعل، منحكي، ومناخد نفس، ومنحاول مرّة تانية.",
+     "tr": "Annesi dedi: Aferin sana Kerem. Üzülünce konuşuruz, nefes alırız ve tekrar deneriz."
+    }
+   ],
+   "words": [
+    "فرحان",
+    "زعلان",
+    "مبسوط",
+    "هادي",
+    "نفس",
+    "قلب"
+   ],
+   "questions": [
+    {
+     "q": "ليش كرم صار زعلان؟",
+     "q_tr": "Kerem neden üzüldü?",
+     "options": [
+      {
+       "pic": "🧱",
+       "ar": "البرج وقع"
+      },
+      {
+       "pic": "🍦",
+       "ar": "خلصت البوظة"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "شو عملت ماما لمّا كرم زعل؟",
+     "q_tr": "Kerem üzülünce annesi ne yaptı?",
+     "options": [
+      {
+       "pic": "📺",
+       "ar": "شغّلت التلفزيون"
+      },
+      {
+       "pic": "🛏️",
+       "ar": "نيّمتو"
+      },
+      {
+       "pic": "🤗",
+       "ar": "عبّطتو"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كيف صار كرم بالآخر؟",
+     "q_tr": "Kerem sonunda nasıl oldu?",
+     "options": [
+      {
+       "pic": "😢",
+       "ar": "زعلان"
+      },
+      {
+       "pic": "😄",
+       "ar": "مبسوط"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "review": "needs_native_review"
+  },
+  {
+   "id": "s25",
+   "title": "كبير وزغير",
+   "title_tr": "Büyük ve küçük",
+   "cover": "🐘",
+   "level": 10,
+   "scenes": [
+    {
+     "pic": "👦👴🌳",
+     "text": "كرم وجدو قاعدين بالجنينة، وعم يلعبوا لعبة الأضداد. جدو بيقول كلمة، وكرم بيقول عكسها.",
+     "tr": "Kerem ve dedesi bahçede oturmuş, zıtlıklar oyunu oynuyor. Dedesi bir kelime söylüyor, Kerem tersini söylüyor."
+    },
+    {
+     "pic": "🐘🐭",
+     "text": "جدو بيقول: الفيل كبير. كرم بيضحك وبيقول: والفارة زغيرة!",
+     "tr": "Dedesi diyor: Fil büyük. Kerem gülüyor ve diyor: Fare de küçük!"
+    },
+    {
+     "pic": "🦒🐢",
+     "text": "جدو بيقول: الزرافة طويلة. كرم بيقول: والسلحفاة قصيرة، وكمان بطيئة كتير!",
+     "tr": "Dedesi diyor: Zürafa uzun. Kerem diyor: Kaplumbağa da kısa, ve çok yavaş!"
+    },
+    {
+     "pic": "🐇🐌",
+     "text": "جدو بيقول: الأرنب سريع. كرم بيقول: والحلزونة بطيئة، شوي شوي شوي.",
+     "tr": "Dedesi diyor: Tavşan hızlı. Kerem diyor: Salyangoz da yavaş, yavaş yavaş yavaş."
+    },
+    {
+     "pic": "🔥🧊",
+     "text": "جدو بيقول: الشاي سخن. كرم بيقول: والتلج بارد! برررر.",
+     "tr": "Dedesi diyor: Çay sıcak. Kerem diyor: Buz da soğuk! Brrrr."
+    },
+    {
+     "pic": "☀️🌙",
+     "text": "جدو بيقول: بالنهار في شمس. كرم بيقول: وبالليل في قمر!",
+     "tr": "Dedesi diyor: Gündüz güneş var. Kerem diyor: Gece de ay var!"
+    },
+    {
+     "pic": "👴👦",
+     "text": "بعدين كرم بيقول: جدو، إنت كبير، وأنا زغير! جدو بيضحك: بس إنت عم تكبر كل يوم يا حبيبي.",
+     "tr": "Sonra Kerem diyor: Dede, sen büyüksün, ben küçüğüm! Dedesi gülüyor: Ama sen her gün büyüyorsun canım."
+    },
+    {
+     "pic": "👴🤗👦",
+     "text": "جدو بيعبّط كرم وبيقول: كبير أو زغير، أنا بحبّك قدّ الدنيا.",
+     "tr": "Dedesi Kerem'e sarılıyor ve diyor: Büyük ya da küçük, seni dünyalar kadar seviyorum."
+    }
+   ],
+   "words": [
+    "كبير",
+    "زغير",
+    "طويل",
+    "قصير",
+    "سريع",
+    "بطيء"
+   ],
+   "questions": [
+    {
+     "q": "مين الزغير: الفيل ولا الفارة؟",
+     "q_tr": "Hangisi küçük: fil mi fare mi?",
+     "options": [
+      {
+       "pic": "🐘",
+       "ar": "الفيل"
+      },
+      {
+       "pic": "🐭",
+       "ar": "الفارة"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "شو البارد؟",
+     "q_tr": "Soğuk olan ne?",
+     "options": [
+      {
+       "pic": "☕",
+       "ar": "الشاي"
+      },
+      {
+       "pic": "☀️",
+       "ar": "الشمس"
+      },
+      {
+       "pic": "🧊",
+       "ar": "التلج"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "مين السريع؟",
+     "q_tr": "Hızlı olan kim?",
+     "options": [
+      {
+       "pic": "🐇",
+       "ar": "الأرنب"
+      },
+      {
+       "pic": "🐌",
+       "ar": "الحلزونة"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "review": "needs_native_review"
+  }
+ ]
+}

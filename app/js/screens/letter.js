@@ -1,4 +1,4 @@
-import { content, letterClip, letterForms } from "../core/content.js";
+import { content, letterClip, letterForms, letterHarakat } from "../core/content.js";
 import { audio } from "../core/audio.js";
 import { db } from "../core/db.js";
 import { progress } from "../engines/progress.js";
@@ -21,6 +21,9 @@ export async function render(root, { arg }) {
       <div class="forms" aria-label="أشكال الحرف">
         ${letterForms(l).map((f) => `<div class="form-box ${f.ok ? "" : "is-off"}"><span class="form-char">${f.ok ? esc(f.text) : "—"}</span><span class="form-label">${esc(f.label)}</span></div>`).join("")}
       </div>
+      <div class="harakat" aria-label="الحركات">
+        ${letterHarakat(l).map((h, i) => `<button class="haraka" data-h="${i}" aria-label="${esc(h.label)}"><span class="haraka-char">${esc(h.text)}</span><span class="form-label">${esc(h.label)}</span></button>`).join("")}
+      </div>
       <button class="word-card" id="lp-word" aria-label="${esc(l.word.ar)}">
         <span class="word-pic" aria-hidden="true">${esc(l.word.emoji)}</span>
         <span class="word-ar">${word}</span>
@@ -38,6 +41,8 @@ export async function render(root, { arg }) {
   root.querySelector("#lp-slow").addEventListener("click", () => audio.play(letterClip.name(l), { slow: true }));
   root.querySelector("#lp-sound").addEventListener("click", () => audio.play(letterClip.sound(l)));
   root.querySelector("#lp-word").addEventListener("click", () => audio.play(letterClip.word(l)));
+  const hs = letterHarakat(l);
+  root.querySelectorAll(".haraka").forEach((b) => b.addEventListener("click", () => audio.play(hs[+b.dataset.h].clip)));
   root.querySelector("#lp-prev").addEventListener("click", () => go("letter-" + prev.id));
   root.querySelector("#lp-next").addEventListener("click", () => go("letter-" + next.id));
   say();

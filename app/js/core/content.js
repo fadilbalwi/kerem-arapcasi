@@ -59,3 +59,18 @@ export function letterForms(l) {
     { key: "final", label: "بالآخر", text: TATWEEL + l.char, ok: true },
   ];
 }
+
+/** Harekeler: fetha, kesra, damme, sükûn. Elif için hemze taşıyıcısı kullanılır. */
+export const HARAKAT = [
+  { key: "fatha", mark: "َ", label: "فتحة" },
+  { key: "kasra", mark: "ِ", label: "كسرة" },
+  { key: "damma", mark: "ُ", label: "ضمة" },
+  { key: "sukun", mark: "ْ", label: "سكون" },
+];
+export function letterHarakat(l) {
+  return HARAKAT.map((h) => {
+    const base = l.char === "ا" ? (h.key === "kasra" ? "إ" : "أ") : l.char;
+    const text = base + h.mark;
+    return { ...h, text, clip: { file: `letters/${l.id}-${h.key}.mp3`, text: h.key === "sukun" ? "اَ" + text : text } };
+  });
+}

@@ -14,7 +14,7 @@ writeFileSync(join(APP, "content/audio-index.json"), JSON.stringify({ files: aud
 
 // 2) Önbellek listesi (sürüm = tüm dosyaların özeti)
 const SKIP = new Set(["sw.js", "precache-manifest.js"]);
-const files = walk(APP).map(rel).filter((f) => !SKIP.has(f) && !/(^|\/)(README|\.)/.test(f) && !/LICENSE/.test(f)).sort();
+const files = walk(APP).map(rel).filter((f) => !SKIP.has(f) && !/(^|\/)(README|\.)/.test(f) && !/LICENSE/.test(f) && !/^content\/words\//.test(f)).sort();
 const h = createHash("sha256");
 for (const f of files) h.update(f).update(readFileSync(join(APP, f)));
 h.update(readFileSync(join(APP, "sw.js")));

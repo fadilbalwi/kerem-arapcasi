@@ -13,8 +13,15 @@ import * as Hunt from "./screens/hunt.js";
 import * as Trace from "./screens/trace.js";
 import * as Parent from "./screens/parent.js";
 import * as Splash from "./screens/splash.js";
+import * as Journey from "./screens/journey.js";
+import * as Lesson from "./screens/lesson.js";
+import * as Words from "./screens/words.js";
+import * as Review from "./screens/review.js";
+import * as Placement from "./screens/placement.js";
+import { vocab, loadVocab } from "./core/vocab.js";
 
-const ROUTES = { home: Home, letters: Letters, letter: Letter, games: Games, hunt: Hunt, trace: Trace, parent: Parent };
+const ROUTES = { home: Home, letters: Letters, letter: Letter, games: Games, hunt: Hunt, trace: Trace, parent: Parent,
+  journey: Journey, lesson: Lesson, words: Words, review: Review, placement: Placement };
 const root = document.getElementById("app");
 let cleanup = null;
 let started = false;
@@ -55,7 +62,7 @@ function registerSW() {
 
 async function boot() {
   await settings.load();
-  await loadContent();
+  await Promise.all([loadContent(), loadVocab()]);
   await audio.init();
   requestPersistence();
   registerSW();
@@ -69,5 +76,5 @@ async function boot() {
 }
 
 // Testler ve hata ayıklama için (kişisel veri içermez).
-window.__kerem = { CONFIG, db, content, progress, audio, settings };
+window.__kerem = { CONFIG, db, content, vocab, progress, audio, settings };
 boot();

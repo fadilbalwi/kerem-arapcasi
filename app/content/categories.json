@@ -1,5 +1,5 @@
 {
-  "_note": "20 kategori. target = hedef kelime sayısı (toplam 1000). building = şehirde açtığı yapı.",
+  "_note": "20 kategori. target = hedef kelime sayısı (toplam 1000). building = şehirde açtığı yapı. pictureQuiz=false: resim yalnızca ipucu, «وين...؟» resimli sorusu sorulmaz (kartla öğretilir).",
   "categories": [
     {"id":"family","ar":"العيلة والقرايب","msa":"العائلة والأقارب","tr":"Aile ve akrabalar","emoji":"👨‍👩‍👦","color":"#E5533D","target":45,"building":"family_house"},
     {"id":"body","ar":"جسمي","msa":"جسم الإنسان","tr":"Vücudumuz","emoji":"🖐️","color":"#FF7A59","target":50,"building":"hospital"},
@@ -18,8 +18,8 @@
     {"id":"jobs","ar":"المهن","msa":"المهن","tr":"Meslekler","emoji":"👩‍⚕️","color":"#64748B","target":45,"building":"fire_station"},
     {"id":"school","ar":"المدرسة والروضة","msa":"المدرسة والروضة","tr":"Okul ve kreş","emoji":"🎒","color":"#7C3AED","target":45,"building":"school"},
     {"id":"city","ar":"المدينة والأماكن","msa":"المدينة والأماكن","tr":"Şehir ve çevre","emoji":"🏙️","color":"#2563EB","target":50,"building":"police_station"},
-    {"id":"time","ar":"الوقت وشو منعمل كل يوم","msa":"الوقت والروتين اليومي","tr":"Zaman ve günlük rutin","emoji":"⏰","color":"#0891B2","target":45,"building":"train_station"},
-    {"id":"adjectives","ar":"الصفات والأضداد","msa":"الصفات والأضداد","tr":"Sıfatlar ve zıt anlamlar","emoji":"⚖️","color":"#DB2777","target":55,"building":"airport"},
-    {"id":"talk","ar":"منحكي مع بعض","msa":"التواصل اليومي","tr":"Günlük iletişim","emoji":"💬","color":"#16A34A","target":50,"building":"store"}
+    {"id":"time","ar":"الوقت وشو منعمل كل يوم","msa":"الوقت والروتين اليومي","tr":"Zaman ve günlük rutin","emoji":"⏰","color":"#0891B2","target":45,"building":"train_station","pictureQuiz":false},
+    {"id":"adjectives","ar":"الصفات والأضداد","msa":"الصفات والأضداد","tr":"Sıfatlar ve zıt anlamlar","emoji":"⚖️","color":"#DB2777","target":55,"building":"airport","pictureQuiz":false},
+    {"id":"talk","ar":"منحكي مع بعض","msa":"التواصل اليومي","tr":"Günlük iletişim","emoji":"💬","color":"#16A34A","target":50,"building":"store","pictureQuiz":false}
   ]
 }

@@ -6,11 +6,11 @@ Bu dosya projenin kalıcı planıdır. Her aşamanın sonunda güncellenir.
 |---|---|---|
 | 1 | Mevcut proje analizi, yedek, yol haritası | **Tamamlandı** (2 Aralık 2026) |
 | 2 | Temel altyapı: PWA, Arapça RTL arayüz, navigasyon, veri modeli, yerel depolama, ses altyapısı | **Büyük ölçüde tamamlandı** (2 Aralık 2026). Açık: yayın adresi, gerçek ses dosyaları, gerçek iPhone testi |
-| 3 | Eğitim sistemi (1.000 kelime, 10 seviye, seviye belirleme, harekeler, ders motoru) | Bekliyor. Tekrar algoritması Aşama 2'de hazırlandı. |
+| 3 | Eğitim sistemi (1.000 kelime, 10 seviye, seviye belirleme, harekeler, ders motoru) | **Tamamlandı** (3 Aralık 2026). Kelimeler Suriyeli kontrolcü onayı bekliyor (K4). |
 | 4 | 20 oyun (ortak oyun motoru) | Bekliyor. Oyun 12 (Harf avı) hazır. |
 | 5 | Kerem'in dünyası (avatar, şehir, rozetler) | Bekliyor. Geçici avatar var. |
-| 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | Bekliyor |
-| 7 | Ebeveyn paneli | Kısmen. PIN, harf istatistikleri, ayarlar, yedek hazır. |
+| 6 | İçerik kütüphanesi (hikâye, şarkı, aile, ses) | Metinler hazır: 50 hikâye, 20 özgün şarkı (kontrol bekliyor). Ekranlar ve aile bölümü bekliyor. |
+| 7 | Ebeveyn paneli | Kısmen. PIN, harf ve kelime istatistikleri, seviye ayarı, ayarlar, yedek hazır. |
 | 8 | İnternetsiz çalışma ve optimizasyon | Kısmen. Çevrimdışı çalışma ve yedekleme hazır ve test edildi. |
 | 9 | Son testler | Bekliyor. Otomatik test altyapısı hazır. |
 
@@ -101,10 +101,46 @@ Testler sırasında bulunan ve düzeltilen hata: Çocuk çok hızlı art arda do
 
 | No | Karar | Durum |
 |---|---|---|
-| K1 | Platform | PWA ile ilerlendi (önerilen). Yayın için GitHub deposu ve ücretsiz barındırma gerekiyor. |
-| K2 | Seslendirme | **Onayınızı bekliyor.** Önerim: Avatar cümleleri ve harfleri Suriyeli bir yakınınız kaydeder. Kelime ve hikâyeler Azure'un Suriye Arapçası (ar-SY) nöral sesiyle bir kez üretilir. Lisanslı Suriye lehçesi çocuk sesi bildiğim kadarıyla yok. Azure ücretli bir servis, ama tahmini hacim ücretsiz kotaya sığabilir; hesap açılırken doğrulanmalı. |
-| K3 | İsmin yazılışı | Brifteki **كريم** kullanıldı. Türkçedeki "Kerem"in Arapça karşılığı genelde **كرم**'dir. Değiştirmek için `app/js/config.js` içinde tek satır yeterli. Ses kaydından önce netleşmeli. |
+| K1 | Platform | PWA. Depo: `fadilbalwi/kerem-arapcasi`. Yayın: GitHub Pages (ücretsiz), adres https://fadilbalwi.github.io/kerem-arapcasi/. Depo herkese açık yapılacak (kararınız). Açmak için Settings'te iki elle ayar gerekiyor (README). |
+| K2 | Seslendirme | **Karar verildi:** Ücretli servis yok. Şimdilik cihazın Arapça sesi kullanılıyor. Kayıt metinleri ve dosya adları hazır; kayıt eklenince uygulama otomatik olarak kaydı çalar. |
+| K3 | İsmin yazılışı | **Karar verildi:** كرم. |
 | K4 | Suriyeli içerik kontrolcüsü | Bekliyor. 1.000 kelime 100'lük paketlerle kontrol edilecek. |
+
+---
+
+## 2b. Aşama 3 – Yapılanlar (3 Aralık 2026)
+
+- **1.000 kelime**, 20 kategori, Suriye günlük dili (`app/content/words/*.json`). Her kelimede harekeli yazım, Türkçe anlam, örnek cümle, fasih karşılığı ve zorluk var. Tümü `needs_native_review`.
+- `tools/check-words.mjs`: sayılar, alanlar ve 1.000 kelimenin benzersizliği. 17 kategori arası tekrar bulundu ve yenileriyle değiştirildi.
+- `tools/build-vocab.mjs`: zorluğa göre sıralayıp kategorileri karıştırarak **10 seviye × 100 kelime** üretir (`content/vocab.json`).
+- **رحلتي (yolculuk):** 10 seviyelik yol. Her ders 5 yeni kelime kartı (resim, kelime, cümle, yavaş okuma), ardından resimli kontrol ve en fazla 3 tekrar sorusu. Seviye, tüm kelimeleri çalışılıp resimli olanların %80'i en az bir kez doğru bilinince açılır.
+- **Seviye testi:** her seviyeden 3 resimli soru, 2/3 doğruyla devam eder. Doğru ya da yanlış gösterilmez. Atlanan seviyelerdeki kelimeler öğrenildi **sayılmaz**.
+- **كلماتي:** 20 kategori ve tüm kelimeler. İlk dokunuşta kelime, ikincide cümle okunur. Çalışılmış kelimeler renkli görünür.
+- **المراجعة:** tekrar zamanı gelen kelime ve harfler. Tekrar yoksa öğrenilen kelimelerle alıştırma yapılır.
+- **Harekeler:** her harf sayfasında fetha, kesra, damme ve sükûn; dokununca okunur.
+- **Ortak soru bileşeni** (`ui/quiz.js`): süre ve ceza yok; yalnızca ilk deneme kaydedilir. Aşama 4 oyunları da bunu kullanacak.
+- **Resim kuralı:** sıfatlar, konuşma kalıpları ve zaman kelimelerinde emoji yalnızca ipucu (örneğin her gün 📅). Bu üç kategori kartla öğretilir, "وين...؟" sorusuna girmez. Emojisi olmayan 140 kelime de kartla öğretilir.
+- **Ebeveyn paneli:** "Kelimeler" sekmesi eklendi: seviye, durum dağılımı, seviye ve kategori tabloları, seviye testi ve seviyeyi elle değiştirme.
+- **Hazırlanan içerik:** 50 hikâye (`content/stories/`) ve 20 özgün şarkı (`content/songs/`), `tools/check-library.mjs` ile doğrulandı. Ekranları Aşama 6'da gelecek.
+
+### Aşama 3 test sonuçları
+- İçerik doğrulama: harfler, 1.000 kelime, 50 hikâye ve 20 şarkıda sorun yok.
+- Birim testleri: 17/17. Yeni testler seviye atama, ders seçimi, seviye tamamlama, tekrar listesi, çeldiriciler, seviye testi ve resimsiz kelimeleri kapsıyor.
+- Uçtan uca testler: 35/35 (Aşama 2) ve 31/31 (Aşama 3). Kontroller:
+  - ders akışı ve doğru/yanlış kaydı
+  - yıldızlar
+  - tekrar
+  - kategoriler
+  - harekeler
+  - seviye testi ve atlanan seviyeler
+  - ebeveyn sekmesi
+  - 320 ve 390 piksel genişlikte taşma olmaması
+  - konsol hatası olmaması
+- **Gerçek iPhone'da test edilemeyenler:** cihazın Arapça sesinin kelimeleri nasıl okuduğu (özellikle Suriye lehçesindeki "-ِة" sonları), emojilerin iOS'taki görünüşü, dokunma hissi.
+
+**Bilinen sınırlar:**
+- Kelimeler, cümleler ve lehçe tercihleri yapay zekâ taslağıdır; Suriyeli bir kontrolcü 100'lük paketlerle onaylamalı (K4). Ajanların kuşkulu bulduğu örnekler: دينة، منخار، جانرك، إدعش…تسعطعش، كازية، مريول، شاليمو.
+- Fiiller emojiyle kabaca gösteriliyor. Daha iyi öğretim için özel çizim gerekir.
 
 ---
 
@@ -163,13 +199,11 @@ tests/           birim ve uçtan uca testler
 
 | # | Materyal | Ne zaman |
 |---|---|---|
-| 1 | K2 onayı ve K3 kararı | Aşama 6 öncesi (K3 daha erken olursa iyi) |
-| 2 | GitHub hesabı ve bu oturuma bağlı, boş, özel bir depo (örnek ad: `kerem-arabic`) | **Şimdi.** Kodun kalıcı saklanması ve iPhone'a kurulum için |
+| 2 | GitHub'da depoyu herkese açık yapmak ve Pages kaynağını "GitHub Actions" seçmek (README'de adım adım) | **Şimdi.** iPhone'a kurulum için |
 | 3 | Suriyeli içerik kontrolcüsü | Aşama 3 |
 | 4 | Avatar referansı: yüz fotoğrafı veya tarif (saç, göz, sevdiği renkler ve kıyafet) | Aşama 5 |
 | 5 | Aile listesi: kişinin adı, Kerem'in ona nasıl seslendiği (بابا، تيتا، خالو…), birer fotoğraf. Fotoğraflar yalnızca iPhone'a ebeveyn panelinden yüklenecek. | Aşama 6 |
 | 6 | Ses kayıtları: avatar cümleleri ve 28 harf. Metin listesi `app/content/voice-lines.json` ve `letters.json` içinde, dosya adları `app/assets/audio/README.md` içinde. | Ne kadar erken, o kadar iyi |
-| 7 | Azure Speech anahtarı (K2 onaylanırsa; sohbete yazılmaz, güvenli form ile istenir) | Aşama 6 |
 | 8 | Kerem'in sevdiği şeyler (oyuncak, hayvan, yemek, çizgi film) | Aşama 3 ve 6 |
 
 ---
@@ -187,3 +221,8 @@ tests/           birim ve uçtan uca testler
 - Çevrimdışı önbellek ve yerel yazı tipleri.
 - Testler: içerik doğrulama geçti, 10/10 birim testi, 35/35 uçtan uca kontrol.
 - Açık işler: yayın adresi (GitHub deposu gerekli), ses dosyaları (K2), gerçek iPhone testi.
+
+**3 Aralık 2026 – Depo ve Aşama 3**
+- Kod `fadilbalwi/kerem-arapcasi` deposuna gönderildi. GitHub Pages yayın iş akışı eklendi; depo ayarı bekleniyor.
+- İsim كرم, ses için cihazın sesi (ücretsiz) kullanılıyor.
+- Aşama 3 tamamlandı (yukarıda 2b). Hikâye ve şarkı metinleri hazırlandı.

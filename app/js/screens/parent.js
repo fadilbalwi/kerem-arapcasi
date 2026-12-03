@@ -5,6 +5,8 @@ import { audio } from "../core/audio.js";
 import { settings } from "../core/settings.js";
 import { content } from "../core/content.js";
 import { statusOf, STATUS } from "../engines/srs.js";
+import { vocab, wordsOfLevel, wordsOfCat } from "../core/vocab.js";
+import { levelStats, dueWords } from "../engines/lesson.js";
 import { makeBackup, shareBackupFile, validateBackup, restoreBackup } from "../core/backup.js";
 import { esc, go } from "../ui/dom.js";
 
@@ -68,6 +70,13 @@ async function panel(root) {
   const letterItems = new Map(items.filter((i) => i.kind === "letter").map((i) => [i.id, i]));
   const counts = Object.fromEntries(Object.keys(STATUS).map((k) => [k, 0]));
   content.letters.forEach((l) => counts[statusOf(letterItems.get("letter:" + l.id), now)]++);
+  const wordItems = new Map(items.filter((i) => i.kind === "word").map((i) => [i.id, i]));
+  const wc = Object.fromEntries(Object.keys(STATUS).map((k) => [k, 0]));
+  vocab.words.forEach((w) => wc[statusOf(wordItems.get("word:" + w.id), now)]++);
+  const wordLearned = vocab.words.filter((w) => wordItems.get("word:" + w.id)?.correct > 0).length;
+  const vLevel = await db.get("vocabLevel", 1), placed = await db.get("placedLevel", 0);
+  const placement = events.filter((e) => e.type === "placement").pop();
+  const lessons = events.filter((e) => e.type === "lesson_done").length;
   const answers = events.filter((e) => e.type === "answer");
   const correct = answers.filter((e) => e.correct).length;
   const usage = (days) => events.filter((e) => e.type === "usage" && e.t > now - days * 864e5).reduce((s, e) => s + e.ms, 0);
@@ -81,7 +90,7 @@ async function panel(root) {
   root.innerHTML = `<div class="parent">
     <header class="parent-head"><h1>Ebeveyn paneli</h1><button class="btn" id="p-exit">Çocuk ekranına dön</button></header>
     <nav class="tabs" role="tablist">
-      ${["Özet", "Harfler", "Ayarlar", "Yedek", "İçerik"].map((t, i) => `<button role="tab" data-tab="${i}" aria-selected="${i === 0}">${t}</button>`).join("")}
+      ${[["Özet", 0], ["Harfler", 1], ["Kelimeler", 5], ["Ayarlar", 2], ["Yedek", 3], ["İçerik", 4]].map(([t, i]) => `<button role="tab" data-tab="${i}" aria-selected="${i === 0}">${t}</button>`).join("")}
     </nav>
 
     <section data-panel="0">
@@ -89,14 +98,16 @@ async function panel(root) {
         <div class="kpi"><b>${28 - counts.unseen}/28</b><span>Görülen harf</span></div>
         <div class="kpi"><b>${counts.good + counts.mastered}</b><span>İyi bilinen harf</span></div>
         <div class="kpi"><b>${counts.review}</b><span>Tekrar gereken</span></div>
+        <div class="kpi"><b>${wordLearned}/${vocab.words.length}</b><span>En az bir kez doğru bilinen kelime</span></div>
+        <div class="kpi"><b>${vLevel}/${vocab.levels}</b><span>Kelime seviyesi</span></div>
         <div class="kpi"><b>${answers.length ? Math.round((correct / answers.length) * 100) + "%" : "—"}</b><span>Doğru cevap oranı (${correct}/${answers.length})</span></div>
       </div>
       <h2>Harflerin durumu</h2>
       <div class="bars">${Object.entries(STATUS).map(([k, label]) => `<div class="bar-row"><span>${label}</span><div class="bar"><i class="st-${k}" style="width:${(counts[k] / 28) * 100}%"></i></div><b>${counts[k]}</b></div>`).join("")}</div>
       <h2>Kullanım</h2>
       <table class="tbl"><tr><td>Bugün</td><td>${fmtMin(usage(1))}</td></tr><tr><td>Son 7 gün</td><td>${fmtMin(usage(7))}</td></tr><tr><td>Son 30 gün</td><td>${fmtMin(usage(30))}</td></tr>
-        <tr><td>Tamamlanan harf avı oyunu</td><td>${games}</td></tr><tr><td>Harf çizme</td><td>${traces}</td></tr></table>
-      <p class="note">Bu sürümde yalnızca harf bölümü ölçülüyor. Kelime, hikâye, şehir ve haftalık rapor ekranları ilgili bölümlerle birlikte eklenecek. Kullanım süresi, uygulama ekranda açıkken ölçülür.</p>
+        <tr><td>Tamamlanan harf avı oyunu</td><td>${games}</td></tr><tr><td>Harf çizme</td><td>${traces}</td></tr><tr><td>Tamamlanan kelime dersi</td><td>${lessons}</td></tr></table>
+      <p class="note">Bu sürümde harf ve kelime bölümleri ölçülüyor. Hikâye, şehir ve haftalık rapor ekranları ilgili aşamalarla eklenecek. Kullanım süresi, uygulama ekranda açıkken ölçülür.</p>
     </section>
 
     <section data-panel="1" hidden>
@@ -106,6 +117,25 @@ async function panel(root) {
           return `<tr><td><span class="ar">${esc(l.char)}</span> ${esc(l.name_tr)}</td><td><span class="pill st-${st}">${STATUS[st]}</span></td><td>${it?.shown ?? 0}</td><td>${it?.correct ?? 0}</td><td>${it?.wrong ?? 0}</td><td>${fmtDate(it?.last)}</td><td>${it?.correct ? fmtDate(it.next) : "—"}</td></tr>`; }).join("")}</tbody>
       </table></div>
       <p class="note">"İyi biliniyor" için en az 2 farklı günde ve 2 farklı oyun türünde doğru cevap gerekir. Bu sürümde tek harf oyunu olduğu için bu durum Aşama 4'teki yeni oyunlarla oluşmaya başlayacak.</p>
+    </section>
+
+    <section data-panel="5" hidden>
+      <p>Şu anki seviye: <b>${vLevel}</b>. ${placement ? `Seviye testi: ${fmtDate(placement.t)} → seviye ${placement.level}.` : "Seviye testi henüz yapılmadı."}
+        ${placed ? `Seviye 1–${placed} test sonucuna göre atlandı; bu seviyelerdeki kelimeler <b>öğrenildi sayılmaz</b>, yalnızca çalışıldıkça sayılır.` : ""}</p>
+      <button class="btn primary" id="w-place">Seviye testini başlat (çocukla birlikte)</button>
+      <label class="row">Seviyeyi elle ayarla <select id="w-level">${Array.from({ length: vocab.levels }, (_, i) => `<option value="${i + 1}" ${vLevel === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label>
+      <h2>Kelimelerin durumu</h2>
+      <div class="bars">${Object.entries(STATUS).map(([k, label]) => `<div class="bar-row"><span>${label}</span><div class="bar"><i class="st-${k}" style="width:${(wc[k] / Math.max(vocab.words.length, 1)) * 100}%"></i></div><b>${wc[k]}</b></div>`).join("")}</div>
+      <h2>Seviyeler</h2>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Seviye</th><th>Derste çalışılan</th><th>Doğru bilinen</th><th>İyi/kalıcı</th><th>Tekrar gereken</th></tr></thead>
+        <tbody>${Array.from({ length: vocab.levels }, (_, i) => { const st = levelStats(wordsOfLevel(i + 1), wordItems, now);
+          return `<tr><td>${i + 1}${st.done ? " ✓" : ""}</td><td>${st.studied}/${st.total}</td><td>${st.learned}</td><td>${st.good}</td><td>${st.review}</td></tr>`; }).join("")}</tbody></table></div>
+      <h2>Kategoriler</h2>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kategori</th><th>Doğru bilinen</th><th>Tekrar gereken</th></tr></thead>
+        <tbody>${vocab.cats.map((c) => { const ws = wordsOfCat(c.id);
+          return `<tr><td>${esc(c.emoji)} ${esc(c.tr)}</td><td>${ws.filter((w) => wordItems.get("word:" + w.id)?.correct > 0).length}/${ws.length}</td><td>${dueWords(ws, wordItems, now, 999).length}</td></tr>`; }).join("")}</tbody></table></div>
+      <p class="note">Seviye, o seviyedeki kelimelerin tamamı derste çalışılıp %80'i en az bir kez doğru bilinince otomatik ilerler. Resmi (emojisi) olmayan kelimeler kartta öğretilir ama resimli sorulara girmez.</p>
+      <p class="status" id="w-msg" role="status"></p>
     </section>
 
     <section data-panel="2" hidden>
@@ -133,6 +163,8 @@ async function panel(root) {
       <table class="tbl">
         <tr><td>Uygulama sürümü</td><td>${esc(CONFIG.appVersion)}</td></tr>
         <tr><td>Harf sayısı</td><td>${content.letters.length}</td></tr>
+        <tr><td>Kelime / seviye / kategori</td><td>${vocab.words.length} / ${vocab.levels} / ${vocab.cats.length}</td></tr>
+        <tr><td>Resmi (emojisi) olmayan kelime</td><td>${vocab.words.filter((w) => !w.emoji).length}</td></tr>
         <tr><td>İçerik doğrulama</td><td>${content.problems.length ? `<span class="warn">${content.problems.length} sorun</span><ul>${content.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "Sorun yok"}</td></tr>
         <tr><td>Uzman onayı bekleyen harf içeriği</td><td>${content.letters.filter((l) => l.review === "needs_native_review").length}/28</td></tr>
         <tr><td>Paketlenmiş ses dosyası</td><td>${audio.availableCount()}</td></tr>
@@ -157,6 +189,9 @@ async function panel(root) {
   $("#set-sfx").addEventListener("change", (e) => settings.update({ sfx: e.target.checked }).then(() => saved()));
   $("#set-motion").addEventListener("change", (e) => settings.update({ reduceMotion: e.target.checked }).then(() => saved()));
   $("#set-pin").addEventListener("click", async () => { await db.del("parentPin"); unlockedUntil = 0; pinScreen(root, null); });
+
+  $("#w-place").addEventListener("click", () => go("placement"));
+  $("#w-level").addEventListener("change", async (e) => { await db.set("vocabLevel", +e.target.value); await db.addEvent({ t: Date.now(), type: "level_set", level: +e.target.value }); $("#w-msg").textContent = "Seviye " + e.target.value + " olarak ayarlandı."; });
 
   const bkMsg = (m) => { $("#bk-msg").textContent = m; };
   $("#bk-save").addEventListener("click", async () => {

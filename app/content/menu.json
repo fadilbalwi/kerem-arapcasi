@@ -1,15 +1,105 @@
 {
-  "_note": "Ana menü. status=active açık bölümler, status=soon henüz geliştirilmedi (çocuğa 'قريباً' der).",
-  "items": [
-    {"id":"journey","label":"رحلتي","say":"رِحْلتي","tr":"Öğrenme yolculuğum","icon":"map","color":"#FF7A59","status":"soon","phase":3},
-    {"id":"city","label":"مدينتي","say":"مَدينتي","tr":"Şehrim","icon":"city","color":"#3D8BFF","status":"soon","phase":5},
-    {"id":"games","label":"ألعابي","say":"ألْعابي","tr":"Oyunlarım","icon":"game","color":"#22A96B","status":"active","route":"games"},
-    {"id":"stories","label":"قصصي","say":"قِصَصي","tr":"Hikâyelerim","icon":"book","color":"#8C5CF2","status":"soon","phase":6},
-    {"id":"songs","label":"أغانيّ","say":"أَغانِيّ","tr":"Şarkılarım","icon":"music","color":"#F25C9A","status":"soon","phase":6},
-    {"id":"letters","label":"حروفي","say":"حُروفي","tr":"Harflerim","icon":"letters","color":"#F2A516","status":"active","route":"letters"},
-    {"id":"words","label":"كلماتي","say":"كَلِماتي","tr":"Kelimelerim","icon":"words","color":"#14A3B8","status":"soon","phase":3},
-    {"id":"family","label":"عائلتي","say":"عيلْتي","tr":"Ailem","icon":"family","color":"#E5533D","status":"soon","phase":6},
-    {"id":"badges","label":"إنجازاتي","say":"إنْجازاتي","tr":"Başarılarım","icon":"trophy","color":"#D69A00","status":"soon","phase":5},
-    {"id":"review","label":"المراجعة","say":"المُراجَعة","tr":"Tekrar","icon":"repeat","color":"#5A6CE0","status":"soon","phase":3}
-  ]
+ "_note": "Ana menü. status=active açık bölümler, status=soon henüz geliştirilmedi (çocuğa 'قريباً' der).",
+ "items": [
+  {
+   "id": "journey",
+   "label": "رحلتي",
+   "say": "رِحْلتي",
+   "tr": "Öğrenme yolculuğum",
+   "icon": "map",
+   "color": "#FF7A59",
+   "status": "active",
+   "route": "journey"
+  },
+  {
+   "id": "city",
+   "label": "مدينتي",
+   "say": "مَدينتي",
+   "tr": "Şehrim",
+   "icon": "city",
+   "color": "#3D8BFF",
+   "status": "soon",
+   "phase": 5
+  },
+  {
+   "id": "games",
+   "label": "ألعابي",
+   "say": "ألْعابي",
+   "tr": "Oyunlarım",
+   "icon": "game",
+   "color": "#22A96B",
+   "status": "active",
+   "route": "games"
+  },
+  {
+   "id": "stories",
+   "label": "قصصي",
+   "say": "قِصَصي",
+   "tr": "Hikâyelerim",
+   "icon": "book",
+   "color": "#8C5CF2",
+   "status": "soon",
+   "phase": 6
+  },
+  {
+   "id": "songs",
+   "label": "أغانيّ",
+   "say": "أَغانِيّ",
+   "tr": "Şarkılarım",
+   "icon": "music",
+   "color": "#F25C9A",
+   "status": "soon",
+   "phase": 6
+  },
+  {
+   "id": "letters",
+   "label": "حروفي",
+   "say": "حُروفي",
+   "tr": "Harflerim",
+   "icon": "letters",
+   "color": "#F2A516",
+   "status": "active",
+   "route": "letters"
+  },
+  {
+   "id": "words",
+   "label": "كلماتي",
+   "say": "كَلِماتي",
+   "tr": "Kelimelerim",
+   "icon": "words",
+   "color": "#14A3B8",
+   "status": "active",
+   "route": "words"
+  },
+  {
+   "id": "family",
+   "label": "عائلتي",
+   "say": "عيلْتي",
+   "tr": "Ailem",
+   "icon": "family",
+   "color": "#E5533D",
+   "status": "soon",
+   "phase": 6
+  },
+  {
+   "id": "badges",
+   "label": "إنجازاتي",
+   "say": "إنْجازاتي",
+   "tr": "Başarılarım",
+   "icon": "trophy",
+   "color": "#D69A00",
+   "status": "soon",
+   "phase": 5
+  },
+  {
+   "id": "review",
+   "label": "المراجعة",
+   "say": "المُراجَعة",
+   "tr": "Tekrar",
+   "icon": "repeat",
+   "color": "#5A6CE0",
+   "status": "active",
+   "route": "review"
+  }
+ ]
 }

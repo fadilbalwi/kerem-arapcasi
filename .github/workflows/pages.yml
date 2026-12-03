@@ -23,9 +23,9 @@ jobs:
         with:
           node-version: 22
       - name: İçerik doğrulama ve birim testleri
-        run: node tools/check-content.mjs && node --test tests/*.test.mjs
+        run: node tools/check-content.mjs && node tools/check-words.mjs && node tools/check-library.mjs && node --test tests/*.test.mjs
       - name: Önbellek listesini üret
-        run: node tools/build.mjs
+        run: node tools/build-vocab.mjs && node tools/build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

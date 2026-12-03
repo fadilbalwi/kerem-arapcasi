@@ -29,7 +29,7 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
     await page.waitForSelector(".menu-grid");
     const tiles = await page.$$eval(".menu-tile", (els) => els.map((e) => ({ id: e.dataset.id, soon: e.classList.contains("is-soon") })));
     check("Ana menüde 10 bölüm", tiles.length === 10, tiles.map((t) => t.id).join(","));
-    check("Açık bölümler: harfler ve oyunlar", tiles.filter((t) => !t.soon).map((t) => t.id).sort().join() === "games,letters");
+    check("Açık bölümler: yolculuk, oyunlar, harfler, kelimeler, tekrar", tiles.filter((t) => !t.soon).map((t) => t.id).sort().join() === "games,journey,letters,review,words");
     const fontsOk = await page.evaluate(async () => (await document.fonts.load('700 40px "Noto Naskh Arabic"', "ب")).length > 0 && (await document.fonts.load('800 20px "Baloo Bhaijaan 2"', "ب")).length > 0);
     check("Arapça yazı tipleri yerel dosyadan yüklendi", fontsOk);
 
@@ -109,7 +109,7 @@ const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); c
     const seenLetters = new Set(["L01", "L02", "L03", ...plan.map((p) => p.target)]).size;
     check("Panel: görülen harf sayısı gerçek veriyle aynı", kpi[0] === `${seenLetters}/28`, kpi[0]);
     const total = plan.length, ok = 6; // her soruda yalnızca ilk deneme kaydedilir
-    check("Panel: doğru oranı gerçek veriyle aynı", kpi[3] === Math.round((ok / total) * 100) + "%", kpi[3]);
+    check("Panel: doğru oranı gerçek veriyle aynı", kpi[5] === Math.round((ok / total) * 100) + "%", kpi[5]);
 
     // Yedek al → sil → geri yükle
     await tap('[data-tab="3"]');
